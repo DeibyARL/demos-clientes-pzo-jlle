@@ -4,52 +4,350 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Benjamin Auto Peças | Demonstração</title>
+<title>Benjamin Auto Peças | Lataria e Acabamentos em Joinville</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="../../assets/demo.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--g:#23282e;--o:#b84a07}
-*{box-sizing:border-box}
-body{margin:0;background:#d9dde2;color:var(--g);font:1rem/1.5 "Trebuchet MS",system-ui,sans-serif}
-header{padding:2rem 1rem;color:#fff;background:linear-gradient(115deg,#23282e 40%,#68727d 52%,#23282e 64%);border-bottom:.5rem solid var(--o)}
-header div,main,footer{max-width:36rem;margin:auto}
-h1{font-size:clamp(2rem,9vw,3rem);line-height:1.05;font-style:italic;margin:0}
-main,footer{padding:1rem}
-.foto{padding:2.5rem 1rem;text-align:center;font-size:.8rem;border-radius:2rem .3rem;background:linear-gradient(135deg,#f6f7f8,#aeb6bf,#eef0f2)}
-form{margin-top:1.5rem;background:#fff;padding:1rem;border:2px solid var(--g);border-radius:1rem}
-form::before{content:"";display:block;width:1.2rem;height:1.2rem;margin:auto;border-radius:50%;background:#d9dde2;border:2px solid var(--g)}
-label{display:block;font-weight:700;margin-bottom:.75rem}
-input,select{display:block;width:100%;font:inherit;padding:.65rem;border:0;border-bottom:2px dashed #68727d;background:#f1f3f5}
-.btn{display:block;width:100%;margin-top:.75rem;padding:1rem;font:inherit;font-weight:700;text-align:center;text-decoration:none;border:2px solid var(--o);border-radius:.4rem;background:var(--o);color:#fff;cursor:pointer}
-.alt{background:#fff;color:var(--g);border-color:var(--g)}
-footer{font-size:.8rem}
+:root {
+  color-scheme: light;
+  --bg: #eef0f3;
+  --fg: #1d2228;
+  --card: #ffffff;
+  --line: #c7ced6;
+  --accent: #b8440a;
+  --accent-fg: #ffffff;
+  --soft: #f9ddd0;
+  --radius: .5rem;
+  --pill: .45rem;
+  --display: "Chakra Petch", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, sans-serif;
+}
+header {
+  background: #1d2228;
+  color: #f4f6f8;
+  border-bottom: 3px solid var(--accent);
+}
+header nav a:hover {
+  color: #ff9d6b;
+}
+header .btn {
+  border-color: #d95d1e;
+  background: #d95d1e;
+}
+h1 {
+  letter-spacing: -.01em;
+}
+.hero figure {
+  padding: .6rem;
+  border-radius: .75rem;
+  background: #1d2228;
+  color: #d8dee6;
+  border: 1px solid #38414c;
+  box-shadow: 0 1.2rem 2.4rem #1d222826;
+}
+.hero figure figcaption {
+  margin-top: .5rem;
+}
+#catalogo {
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+}
+#catalogo .icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  color: var(--accent);
+}
+.campos {
+  display: grid;
+  gap: 0 .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+}
+.ficha {
+  border-style: solid;
+  border-top: 5px solid var(--accent);
+  box-shadow: 0 .7rem 1.8rem #1d222814;
+}
+.ficha dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin: 0 0 1rem;
+}
+.ficha dt, .ficha dd {
+  margin: 0;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.ficha dt {
+  padding-right: 1rem;
+  color: #545f6d;
+  font-size: .9rem;
+}
+.ficha dd {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.ficha .btn {
+  width: 100%;
+  margin-top: .6rem;
+}
+.selo-duplo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
+  font-size: .85rem;
+  color: #46505c;
+}
 </style>
 </head>
 <body>
-<header><div>
-<h1>Benjamin Auto Peças</h1>
-<p>Lataria e acabamentos · Itaum, Joinville - SC</p>
-</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <span class="marca">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <path fill="#d95d1e" d="M6 4h30l4 8v18l-4 8H6l-4-8V12z"/>
+        <text x="21" y="27" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="15" fill="#fff">BA</text>
+      </svg>
+      Benjamin Auto Peças
+    </span>
+    <nav>
+      <a href="#pecas">Peças</a>
+      <a href="#orcamento">Orçamento</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <a class="btn" href="#orcamento">Orçar peça</a>
+  </div>
+</header>
+
 <main>
-<div class="foto">Foto ilustrativa — substituível pelas suas fotos reais</div>
-<form>
-<h2>Pré-orçamento de peça</h2>
-<label>Seu nome<input name="nome" required pattern=".*\S.*"></label>
-<label>Marca do carro<input name="marca" required pattern=".*\S.*"></label>
-<label>Modelo<input name="modelo" required pattern=".*\S.*"></label>
-<label>Ano<input name="ano" type="number" min="1950" max="2027" required></label>
-<label>Peça desejada<input name="peca" required pattern=".*\S.*"></label>
-<label>Lado<select name="lado"><option>Não se aplica</option><option>Dianteiro esquerdo</option><option>Dianteiro direito</option><option>Traseiro esquerdo</option><option>Traseiro direito</option><option>Esquerdo</option><option>Direito</option></select></label>
-<label>Cor ou referência (opcional)<input name="cor"></label>
-<button class="btn">Enviar pelo WhatsApp</button>
-<p>Valores e disponibilidade a confirmar.</p>
-</form>
-<a class="btn alt" href="https://wa.me/5547991967350">Chamar no WhatsApp</a>
-<a class="btn alt" href="tel:+554730264577">Ligar para (47) 3026-4577</a>
+  <section class="hero">
+    <div>
+      <span class="badge">Itaum, Joinville - SC</span>
+      <h1>Lataria e acabamento, do jeito certo na primeira mensagem.</h1>
+      <p>Informe carro, ano, lado e cor em um só lugar. Seu pré-orçamento chega organizado e quem responde é a equipe da loja, sem robôs.</p>
+      <div class="acciones">
+        <a class="btn" href="#orcamento"><svg class="icon"><use href="#i-chat"/></svg>Pedir pré-orçamento</a>
+        <a class="btn ghost" href="tel:+554730264577"><svg class="icon"><use href="#i-tel"/></svg>Ligar no fixo</a>
+      </div>
+      <div class="selo-duplo">
+        <span>Fixo: (47) 3026-4577</span>
+        <span>•</span>
+        <span>Atendimento direto no WhatsApp</span>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 420 320" role="img" aria-label="Ilustração técnica das peças de lataria e acabamento de um automóvel">
+        <defs>
+          <pattern id="malha-ba" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M24 0H0v24" fill="none" stroke="#2c343f" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="420" height="320" rx="8" fill="#181c22"/>
+        <rect width="420" height="320" rx="8" fill="url(#malha-ba)"/>
+        <!-- Silhueta de carroceria -->
+        <path d="M44 206c4-22 18-32 48-36l46-46c12-12 28-18 46-18h84c20 0 38 7 50 22l28 36c22 5 36 16 38 36v18H44z" fill="#2a323d" stroke="#c8d0da" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Janelas -->
+        <path d="M138 164l34-36h48v36zm94 0v-36h38c10 0 20 5 26 14l16 22z" fill="#181c22" stroke="#8592a2" stroke-width="2"/>
+        <!-- Destaque lataria e para-choque -->
+        <path d="M44 206c4-18 16-28 42-33v45H44z" fill="#d95d1e" opacity=".88"/>
+        <path d="M88 171l48-4h-12l-30 28v23H88z" fill="#d95d1e" opacity=".35"/>
+        <rect x="218" y="148" width="16" height="10" rx="3" fill="#d95d1e"/>
+        <path d="M350 180h36c2 8 2 18 2 26h-38z" fill="#d95d1e" opacity=".8"/>
+        <!-- Rodas -->
+        <g fill="#14181d" stroke="#9aa6b4" stroke-width="3">
+          <circle cx="122" cy="218" r="30"/><circle cx="308" cy="218" r="30"/>
+        </g>
+        <g fill="#535f6e">
+          <circle cx="122" cy="218" r="14"/><circle cx="308" cy="218" r="14"/>
+        </g>
+        <!-- Chamadas técnicas -->
+        <g stroke="#ff9d6b" stroke-width="1.8" fill="none">
+          <path d="M62 188 46 88H24"/>
+          <path d="M116 140 132 62h54"/>
+          <path d="M226 148l16-60h56"/>
+          <path d="M366 190l18-56h18"/>
+        </g>
+        <g fill="#ff9d6b">
+          <circle cx="62" cy="188" r="4"/><circle cx="116" cy="140" r="4"/>
+          <circle cx="226" cy="148" r="4"/><circle cx="366" cy="190" r="4"/>
+        </g>
+        <g fill="#f1f4f8" font-family="sans-serif" font-size="13" font-weight="600">
+          <text x="20" y="76">Para-choque</text>
+          <text x="136" y="54">Capô / Para-lama</text>
+          <text x="246" y="80">Retrovisor</text>
+          <text x="316" y="274">Lado • Ano • Cor</text>
+        </g>
+      </svg>
+      <figcaption>Foto ilustrativa — substituível pelas suas fotos reais</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Como funciona em 3 passos</h2>
+    <div class="grid">
+      <div class="card"><svg class="icon"><use href="#i-list"/></svg><h3>1. Escolha a linha</h3><p>Selecione o tipo de peça de lataria ou acabamento.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>2. Informe os detalhes</h3><p>Marca, modelo, ano, lado e cor ajudam a acertar de primeira.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>3. Envie para a loja</h3><p>Mande pronto no WhatsApp ou ligue no telefone fixo.</p></div>
+    </div>
+  </section>
+
+  <section id="pecas">
+    <h2>Linhas de peças</h2>
+    <p>Categorias de exemplo. Clique em uma para preencher seu pré-orçamento.</p>
+    <div class="grid" id="catalogo"></div>
+  </section>
+
+  <section id="orcamento">
+    <h2>Monte seu pré-orçamento</h2>
+    <div class="dos">
+      <form id="f">
+        <label>Categoria
+          <select name="categoria">
+            <option>A definir</option>
+            <option>Para-choques</option>
+            <option>Capô e para-lamas</option>
+            <option>Portas e maçanetas</option>
+            <option>Retrovisores</option>
+            <option>Grades e molduras</option>
+            <option>Faróis e lanternas</option>
+          </select>
+        </label>
+        <div class="campos">
+          <label>Marca<input name="marca" required pattern=".*\S.*"></label>
+          <label>Modelo<input name="modelo" required pattern=".*\S.*"></label>
+          <label>Ano<input name="ano" type="number" min="1950" max="2027" required></label>
+        </div>
+        <label>Peça desejada<input name="peca" required pattern=".*\S.*" placeholder="Ex.: para-choque dianteiro"></label>
+        <div class="campos">
+          <label>Lado / posição
+            <select name="lado">
+              <option>Não se aplica</option>
+              <option>Esquerdo (motorista)</option>
+              <option>Direito (passageiro)</option>
+              <option>Par (esquerdo e direito)</option>
+              <option>Dianteiro</option>
+              <option>Traseiro</option>
+            </select>
+          </label>
+          <label>Cor ou referência (opcional)<input name="ref" placeholder="Ex.: prata, sem pintura"></label>
+        </div>
+      </form>
+      <aside class="ticket ficha">
+        <h3>Ficha do pré-orçamento</h3>
+        <dl id="resumoDl"></dl>
+        <p class="nota">Preço e estoque a confirmar diretamente com a loja.</p>
+        <button class="btn" form="f"><svg class="icon"><use href="#i-chat"/></svg>Enviar pelo WhatsApp</button>
+        <button type="button" class="btn ghost" id="btnCopiar"><svg class="icon"><use href="#i-copy"/></svg>Copiar orçamento</button>
+        <a class="btn ghost" href="tel:+554730264577"><svg class="icon"><use href="#i-tel"/></svg>Ligar: (47) 3026-4577</a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="localizacao" class="grid">
+    <div class="card">
+      <svg class="icon"><use href="#i-pin"/></svg>
+      <h3>Onde estamos</h3>
+      <p>Itaum, Joinville - SC</p>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Benjamin+Auto+Pecas+Itaum+Joinville">Abrir no Google Maps</a>
+    </div>
+    <div class="card">
+      <svg class="icon"><use href="#i-tel"/></svg>
+      <h3>Fale com a equipe</h3>
+      <p>Fixo: +55 47 3026-4577. Horários a confirmar.</p>
+      <a class="btn" href="https://wa.me/5547991967350"><svg class="icon"><use href="#i-chat"/></svg>Abrir WhatsApp</a>
+    </div>
+    <div class="card">
+      <svg class="icon"><use href="#i-check"/></svg>
+      <h3>Sua vitrine real</h3>
+      <p>Espaço pronto para suas avaliações do Google e fotos reais da loja.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dúvidas frequentes</h2>
+    <details><summary>Como saber qual é o lado esquerdo e o lado direito?</summary><p>A referência padrão é sempre de quem está sentado dentro do carro: esquerdo é o lado do motorista e direito é o lado do passageiro.</p></details>
+    <details><summary>A peça já vem pintada na cor do meu carro?</summary><p>Depende da disponibilidade em estoque. Informe a cor desejada no campo opcional para a loja confirmar na resposta.</p></details>
+    <details><summary>O envio da ficha já reserva a peça?</summary><p>Não. O pré-orçamento organiza as informações; preço, estoque e prazo são confirmados pela equipe pelo WhatsApp ou telefone.</p></details>
+  </section>
 </main>
-<footer>Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+
+<footer class="wrap">Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+<a class="btn wa" href="https://wa.me/5547991967350" aria-label="Falar pelo WhatsApp"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+<div id="toast" role="status"></div>
+
+<script src="../../assets/demo.js"></script>
 <script>
-const f=document.querySelector('form');
-const v=n=>f.elements[n].value.trim();
-f.onsubmit=e=>{e.preventDefault();location.href='https://wa.me/5547991967350?text='+encodeURIComponent(`Olá! Gostaria de um pré-orçamento.\nNome: ${v('nome')}\nCarro: ${v('marca')} ${v('modelo')} ${v('ano')}\nPeça: ${v('peca')}\nLado: ${v('lado')}\nCor/referência: ${v('cor')||'Não informada'}`)};
+const categorias = [
+  { nome: 'Para-choques', detalhe: 'Dianteiros, traseiros e suportes.', desenho: '<path d="M3 14c2-4 5-6 9-6s7 2 9 6v3H3zM7 14h10"/>' },
+  { nome: 'Capô e para-lamas', detalhe: 'Chapas externas e alinhamento.', desenho: '<path d="M4 17l4-10h8l4 10zM9 11h6"/>' },
+  { nome: 'Portas e maçanetas', detalhe: 'Fechaduras, puxadores e folhas.', desenho: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 10h8M14 14h2"/>' },
+  { nome: 'Retrovisores', detalhe: 'Completos, capas e lentes.', desenho: '<path d="M4 18h5l2-4h6a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3h-5a3 3 0 0 0-3 3v3z"/>' },
+  { nome: 'Grades e molduras', detalhe: 'Frisos, grades e acabamentos.', desenho: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M3 14h18M9 6v12M15 6v12"/>' },
+  { nome: 'Faróis e lanternas', detalhe: 'Iluminação externa e lentes.', desenho: '<path d="M4 9a5 5 0 0 1 5-5h4v16H9a5 5 0 0 1-5-5zM16 8l4-2M16 12h4M16 16l4 2"/>' }
+];
+const campos = [
+  ['Categoria', 'categoria'],
+  ['Marca', 'marca'],
+  ['Modelo', 'modelo'],
+  ['Ano', 'ano'],
+  ['Peça', 'peca'],
+  ['Lado', 'lado'],
+  ['Cor / ref.', 'ref']
+];
+
+const form = document.getElementById('f');
+const resumoDl = document.getElementById('resumoDl');
+const catalogo = document.getElementById('catalogo');
+const btnCopiar = document.getElementById('btnCopiar');
+const val = n => form.elements[n].value.trim();
+
+catalogo.innerHTML = categorias.map(c => `
+  <button type="button" class="card" data-cat="${c.nome}">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${c.desenho}</svg>
+    <h3>${c.nome}</h3>
+    <p>${c.detalhe}</p>
+    <span class="badge">Preço e estoque a confirmar</span>
+  </button>`).join('');
+
+const cartoes = document.querySelectorAll('[data-cat]');
+
+const textoFicha = () => [
+  'Olá! Gostaria de um pré-orçamento na Benjamin Auto Peças:',
+  ...campos.map(([rotulo, n]) => `${rotulo}: ${val(n) || 'Não informado'}`)
+].join('\n');
+
+function atualizar() {
+  resumoDl.replaceChildren(...campos.flatMap(([rotulo, n]) => {
+    const dt = document.createElement('dt');
+    const dd = document.createElement('dd');
+    dt.textContent = rotulo;
+    dd.textContent = val(n) || 'A informar';
+    return [dt, dd];
+  }));
+  cartoes.forEach(t => t.setAttribute('aria-pressed', t.dataset.cat === val('categoria')));
+}
+
+cartoes.forEach(t => {
+  t.onclick = () => {
+    form.elements.categoria.value = t.dataset.cat;
+    atualizar();
+    document.getElementById('orcamento').scrollIntoView();
+  };
+});
+
+form.oninput = atualizar;
+form.onsubmit = e => {
+  e.preventDefault();
+  location.href = 'https://wa.me/5547991967350?text=' + encodeURIComponent(textoFicha());
+};
+btnCopiar.onclick = () => {
+  if (form.reportValidity()) copiar(textoFicha(), 'Orçamento copiado!');
+};
+atualizar();
 </script>
 </body>
 </html>

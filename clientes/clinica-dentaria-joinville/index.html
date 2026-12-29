@@ -4,64 +4,306 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Clínica Dentária Joinville | Demonstração</title>
+<title>Clínica Dentária Joinville | Triagem e Agendamento</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="../../assets/demo.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--i:#3730a3;--li:#eeecff}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:#1f1d3d;font:1rem/1.6 system-ui,sans-serif}
-header,main,footer{max-width:40rem;margin:auto;padding:1.25rem}
-h1{font-size:clamp(2rem,9vw,3rem);line-height:1.1;color:var(--i);margin:0}
-.foto{width:13rem;height:13rem;margin:1rem 0 0 auto;border-radius:50%;background:var(--li);border:.75rem solid #dad6ff;display:flex;align-items:center;text-align:center;padding:1rem;font-size:.75rem}
-form{background:var(--li);padding:1.25rem;border-radius:.5rem}
-.seg{display:flex;background:#fff;border:2px solid var(--i);border-radius:.5rem;overflow:hidden}
-.seg label{flex:1;margin:0;text-align:center;cursor:pointer}
-.seg input{position:absolute;opacity:0}
-.seg span{display:block;padding:.75rem .25rem}
-.seg :checked+span{background:var(--i);color:#fff}
-.seg :focus-visible+span{text-decoration:underline}
-label{display:block;margin-bottom:.8rem;font-weight:600}
-input,select,textarea{font:inherit}
-form>label>*{display:block;width:100%;padding:.7rem;border:1px solid #9b96cf;border-radius:.4rem}
-#alerta{border-left:4px solid #b42318;padding-left:.75rem;color:#8a1c13}
-button{width:100%;font:inherit;font-weight:700;padding:1rem;border:0;border-radius:.4rem;background:var(--i);color:#fff;cursor:pointer}
-a{color:var(--i)}
-footer{font-size:.8rem}
+:root {
+  color-scheme: light;
+  --bg: #f6f8fc;
+  --fg: #1b2438;
+  --card: #ffffff;
+  --line: #cfd8ea;
+  --accent: #3730a3;
+  --accent-fg: #ffffff;
+  --soft: #e0e7ff;
+  --radius: 1.1rem;
+  --pill: 3rem;
+  --display: Outfit, system-ui, sans-serif;
+  --body: Inter, system-ui, sans-serif;
+}
+header {
+  background: #f6f8fcf2;
+  backdrop-filter: blur(8px);
+}
+h1 {
+  letter-spacing: -.02em;
+}
+.hero figure {
+  padding: 1rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(145deg, #3730a3, #1e1b4b);
+  color: #e0e7ff;
+  box-shadow: 0 1.4rem 2.8rem #3730a326;
+}
+.hero figure figcaption {
+  margin-top: .6rem;
+}
+#triagem-cards .icon {
+  width: 2.15rem;
+  height: 2.15rem;
+  color: var(--accent);
+}
+.campos {
+  display: grid;
+  gap: 0 .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+}
+.resumo-clinica {
+  border-style: solid;
+  border-color: var(--line);
+  border-top: 5px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 .8rem 2rem #1b243812;
+}
+.resumo-clinica pre {
+  padding: 1rem;
+  border-radius: .8rem;
+  background: #f1f5fb;
+  border: 1px solid var(--line);
+  margin: .75rem 0 1rem;
+}
+.resumo-clinica .btn {
+  width: 100%;
+  margin-top: .6rem;
+}
+#alerta {
+  margin: 0 0 1rem;
+  padding: .85rem 1rem;
+  border-left: 4px solid #b42318;
+  border-radius: .5rem;
+  background: #fef3f2;
+  color: #7a271a;
+  font-size: .92rem;
+  font-weight: 500;
+}
+.canais-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1rem;
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+</svg>
+
 <header>
-<p>Centro, Joinville - SC</p>
-<h1>Clínica Dentária Joinville</h1>
-<p>Escolha o tipo de atendimento e envie sua mensagem pelo WhatsApp.</p>
-<div class="foto">Foto ilustrativa — substituível pelas suas fotos reais</div>
+  <div class="wrap">
+    <span class="marca">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <rect width="42" height="42" rx="12" fill="#3730a3"/>
+        <text x="21" y="27" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="#fff">CJ</text>
+      </svg>
+      Clínica Dentária Joinville
+    </span>
+    <nav>
+      <a href="#triagem">Triagem</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#localizacao">Contato</a>
+    </nav>
+    <a class="btn" href="#agendar">Marcar</a>
+  </div>
 </header>
+
 <main>
-<form>
-<p><b>Do que você precisa?</b></p>
-<div class="seg">
-<label><input type="radio" name="tipo" value="Avaliação" checked><span>Avaliação</span></label>
-<label><input type="radio" name="tipo" value="Urgência"><span>Urgência</span></label>
-<label><input type="radio" name="tipo" value="Retorno"><span>Retorno</span></label>
-</div>
-<p id="alerta" role="alert" hidden>Com dificuldade para respirar ou engolir, inchaço que aumenta ou sangramento que não para, procure um pronto-socorro ou ligue 192 (SAMU).</p>
-<p id="dica">Conte o que você gostaria de avaliar.</p>
-<label>Seu nome<input name="nome" required pattern=".*\S.*"></label>
-<label>Motivo<textarea name="motivo" rows="3" required></textarea></label>
-<label>Período preferido<select name="turno"><option>Qualquer</option><option>Manhã</option><option>Tarde</option></select></label>
-<button>Continuar no WhatsApp</button>
-</form>
-<p>Serviços, valores e horários a confirmar.</p>
-<p><a href="https://wa.me/5547988446018">Falar direto no WhatsApp</a></p>
-<p><a href="https://www.instagram.com/clinicadentariajoinville/" target="_blank" rel="noopener">Instagram @clinicadentariajoinville</a></p>
+  <section class="hero">
+    <div>
+      <span class="badge">Centro, Joinville - SC</span>
+      <h1>Atendimento ágil, claro e direto com a equipe.</h1>
+      <p>Escolha se você precisa de avaliação, urgência ou retorno. Sua mensagem chega organizada no WhatsApp e é respondida por uma pessoa, sem robôs.</p>
+      <div class="acciones">
+        <a class="btn" href="#agendar"><svg class="icon"><use href="#i-chat"/></svg>Iniciar triagem</a>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://www.instagram.com/clinicadentariajoinville/"><svg class="icon"><use href="#i-ig"/></svg>Ver Instagram</a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 420 315" role="img" aria-label="Ilustração de painel moderno de triagem odontológica para WhatsApp">
+        <rect x="14" y="14" width="392" height="287" rx="18" fill="#f8fafc"/>
+        <rect x="34" y="34" width="142" height="24" rx="12" fill="#e0e7ff"/>
+        <text x="48" y="50" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#3730a3">TRIAGEM RÁPIDA</text>
+        <!-- Cartão 1 -->
+        <rect x="34" y="74" width="212" height="58" rx="12" fill="#ffffff" stroke="#3730a3" stroke-width="2"/>
+        <circle cx="62" cy="103" r="14" fill="#e0e7ff"/>
+        <rect x="55" y="96" width="14" height="14" rx="3" fill="none" stroke="#3730a3" stroke-width="2"/>
+        <text x="86" y="100" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#1b2438">Avaliação</text>
+        <text x="86" y="117" font-family="sans-serif" font-size="11" fill="#52607a">Primeira consulta ou check-up</text>
+        <!-- Cartão 2 -->
+        <rect x="34" y="144" width="212" height="58" rx="12" fill="#ffffff" stroke="#cfd8ea"/>
+        <circle cx="62" cy="173" r="14" fill="#fee4e2"/>
+        <path d="M62 167v7M62 178h.01" stroke="#b42318" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="86" y="170" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#1b2438">Urgência</text>
+        <text x="86" y="187" font-family="sans-serif" font-size="11" fill="#52607a">Dor aguda ou imprevisto</text>
+        <!-- Cartão 3 -->
+        <rect x="34" y="214" width="212" height="58" rx="12" fill="#ffffff" stroke="#cfd8ea"/>
+        <circle cx="62" cy="243" r="14" fill="#e0f2fe"/>
+        <path d="M55 243h14M64 238l5 5-5 5" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/>
+        <text x="86" y="240" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#1b2438">Retorno</text>
+        <text x="86" y="257" font-family="sans-serif" font-size="11" fill="#52607a">Acompanhamento de cuidado</text>
+        <!-- Painel lateral -->
+        <rect x="262" y="74" width="124" height="198" rx="14" fill="#3730a3"/>
+        <circle cx="324" cy="126" r="28" fill="#4f46e5"/>
+        <path d="M312 126c0-9 5-14 12-14s12 5 12 14c0 6-3 10-4 15-1 4-2 8-4 8s-2-6-4-6-2 6-4 6-3-4-4-8c-1-5-4-9-4-15z" fill="#fff"/>
+        <rect x="282" y="176" width="84" height="8" rx="4" fill="#a5b4fc"/>
+        <rect x="282" y="194" width="66" height="8" rx="4" fill="#818cf8"/>
+        <rect x="282" y="224" width="84" height="28" rx="14" fill="#ffffff"/>
+        <text x="324" y="242" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#3730a3">WhatsApp</text>
+      </svg>
+      <figcaption>Foto ilustrativa — substituível pelas suas fotos reais</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Como funciona em 3 passos</h2>
+    <div class="grid">
+      <div class="card"><svg class="icon"><use href="#i-list"/></svg><h3>1. Escolha o motivo</h3><p>Indique se é avaliação, urgência ou retorno.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>2. Revise o resumo</h3><p>Você confere os dados antes de abrir o WhatsApp.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>3. Confirme com a equipe</h3><p>A clínica responde com as opções de dia e horário.</p></div>
+    </div>
+  </section>
+
+  <section id="triagem">
+    <h2>Qual é a sua necessidade hoje?</h2>
+    <p>Opções de exemplo para direcionar sua mensagem mais rápido.</p>
+    <div class="grid" id="triagem-cards">
+      <button type="button" class="card" data-motivo="Avaliação">
+        <svg class="icon"><use href="#i-cal"/></svg>
+        <h3>Avaliação</h3>
+        <p>Primeira consulta, limpeza ou dúvidas sobre tratamento.</p>
+        <span class="badge">Horário a confirmar</span>
+      </button>
+      <button type="button" class="card" data-motivo="Urgência">
+        <svg class="icon"><use href="#i-alert"/></svg>
+        <h3>Urgência</h3>
+        <p>Dor forte, dente quebrado ou incômodo imediato.</p>
+        <span class="badge">Prioridade a confirmar</span>
+      </button>
+      <button type="button" class="card" data-motivo="Retorno">
+        <svg class="icon"><use href="#i-repeat"/></svg>
+        <h3>Retorno</h3>
+        <p>Acompanhamento de atendimento já iniciado na clínica.</p>
+        <span class="badge">Agenda a confirmar</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="agendar">
+    <h2>Preencha sua triagem</h2>
+    <div class="dos">
+      <form id="f">
+        <label>Motivo do contato
+          <select name="motivo">
+            <option>Avaliação</option>
+            <option>Urgência</option>
+            <option>Retorno</option>
+          </select>
+        </label>
+        <p id="alerta" role="alert" hidden>Atenção: em caso de dificuldade para respirar ou engolir, inchaço que aumenta rapidamente ou sangramento intenso que não para, procure um pronto-socorro ou ligue 192 (SAMU). Não aguarde resposta pelo WhatsApp.</p>
+        <label>Seu nome<input name="nome" required pattern=".*\S.*" autocomplete="name"></label>
+        <div class="campos">
+          <label>Dia preferido (opcional)<input name="dia" type="date"></label>
+          <label>Turno preferido
+            <select name="turno">
+              <option>Qualquer</option>
+              <option>Manhã</option>
+              <option>Tarde</option>
+            </select>
+          </label>
+        </div>
+        <label>Conte brevemente o que você precisa (opcional)<textarea name="obs" rows="3" placeholder="Ex.: gostaria de agendar uma avaliação de rotina"></textarea></label>
+      </form>
+      <aside class="ticket resumo-clinica">
+        <h3>Mensagem pronta</h3>
+        <pre id="previa"></pre>
+        <p class="nota">Serviços, horários e valores são confirmados diretamente pela clínica.</p>
+        <button class="btn" form="f"><svg class="icon"><use href="#i-chat"/></svg>Enviar pelo WhatsApp</button>
+        <button type="button" class="btn ghost" id="btnCopiar"><svg class="icon"><use href="#i-copy"/></svg>Copiar mensagem</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="localizacao" class="grid">
+    <div class="card">
+      <svg class="icon"><use href="#i-pin"/></svg>
+      <h3>Onde estamos</h3>
+      <p>Centro, Joinville - SC</p>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Clinica+Dentaria+Joinville+Centro+Joinville">Abrir no Google Maps</a>
+    </div>
+    <div class="card">
+      <svg class="icon"><use href="#i-chat"/></svg>
+      <h3>Canais diretos</h3>
+      <p>WhatsApp: (47) 98844-6018. Horários a confirmar.</p>
+      <div class="canais-extras">
+        <a class="btn" href="https://wa.me/5547988446018"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://www.instagram.com/clinicadentariajoinville/"><svg class="icon"><use href="#i-ig"/></svg>Instagram</a>
+      </div>
+    </div>
+    <div class="card">
+      <svg class="icon"><use href="#i-check"/></svg>
+      <h3>Espaço da clínica</h3>
+      <p>Área reservada para suas avaliações do Google e fotos reais da equipe.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dúvidas frequentes</h2>
+    <details><summary>Enviar a triagem já garante o horário?</summary><p>Não. O horário só fica confirmado após o retorno da equipe pelo WhatsApp.</p></details>
+    <details><summary>Posso consultar valores antes de ir?</summary><p>Sim, descreva sua dúvida na observação; a avaliação exata e o orçamento são confirmados diretamente pela clínica.</p></details>
+    <details><summary>E se for uma dor muito forte fora do horário?</summary><p>Selecione Urgência para sinalizar a mensagem. Havendo inchaço intenso, febre alta ou dificuldade para respirar/engolir, procure atendimento médico de emergência (SAMU 192).</p></details>
+  </section>
 </main>
-<footer>Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+
+<footer class="wrap">Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+<a class="btn wa" href="https://wa.me/5547988446018" aria-label="Falar pelo WhatsApp"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+<div id="toast" role="status"></div>
+
+<script src="../../assets/demo.js"></script>
 <script>
-const f=document.querySelector('form');
-const v=n=>f.elements[n].value.trim();
-const dicas={'Avaliação':'Conte o que você gostaria de avaliar.','Urgência':'Conte o que está sentindo e desde quando.','Retorno':'Informe o motivo do retorno e quando foi o último atendimento.'};
-f.onchange=()=>{dica.textContent=dicas[v('tipo')];alerta.hidden=v('tipo')!=='Urgência'};
-f.onsubmit=e=>{e.preventDefault();location.href='https://wa.me/5547988446018?text='+encodeURIComponent(`[${v('tipo')}] Olá! Meu nome é ${v('nome')}.\nMotivo: ${v('motivo')}\nPeríodo preferido: ${v('turno')}`)};
-f.onchange();
+const form = document.getElementById('f');
+const alerta = document.getElementById('alerta');
+const previa = document.getElementById('previa');
+const btnCopiar = document.getElementById('btnCopiar');
+const cartoes = document.querySelectorAll('[data-motivo]');
+const val = n => form.elements[n].value.trim();
+
+const montarMensagem = () => [
+  `[${val('motivo').toUpperCase()}] Olá, equipe da Clínica Dentária Joinville!`,
+  `Nome: ${val('nome') || 'A informar'}`,
+  `Dia preferido: ${fechaTexto(val('dia'))}`,
+  `Turno: ${val('turno')}`,
+  `Observação: ${val('obs') || 'Sem observações'}`
+].join('\n');
+
+function atualizar() {
+  previa.textContent = montarMensagem();
+  alerta.hidden = val('motivo') !== 'Urgência';
+  cartoes.forEach(t => t.setAttribute('aria-pressed', t.dataset.motivo === val('motivo')));
+}
+
+cartoes.forEach(t => {
+  t.onclick = () => {
+    form.elements.motivo.value = t.dataset.motivo;
+    atualizar();
+    document.getElementById('agendar').scrollIntoView();
+  };
+});
+
+form.oninput = atualizar;
+form.onchange = atualizar;
+form.onsubmit = e => {
+  e.preventDefault();
+  location.href = 'https://wa.me/5547988446018?text=' + encodeURIComponent(montarMensagem());
+};
+btnCopiar.onclick = () => {
+  if (form.reportValidity()) copiar(montarMensagem(), 'Mensagem copiada!');
+};
+atualizar();
 </script>
 </body>
 </html>

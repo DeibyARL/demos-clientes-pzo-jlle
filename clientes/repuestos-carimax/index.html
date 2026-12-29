@@ -4,69 +4,244 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Repuestos Carimax | Demo</title>
+<title>Repuestos Carimax | Pre-cotización en Puerto Ordaz</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="../../assets/demo.css" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--y:#ffd000}
-*{box-sizing:border-box}
-body{margin:0;background:#141414;color:#fff;font:1rem/1.5 "Roboto Condensed","Arial Narrow",Arial,sans-serif}
-.franja{height:1rem;background:repeating-linear-gradient(135deg,var(--y) 0 14px,#000 14px 28px)}
-header,main,footer{max-width:36rem;margin:auto;padding:1rem}
-h1{font-size:clamp(2.4rem,12vw,4rem);line-height:.95;font-weight:900;color:var(--y);margin:.5rem 0}
-.foto{border:2px dashed #888;padding:2.5rem 1rem;text-align:center;font-size:.8rem;background:repeating-linear-gradient(45deg,#242424 0 10px,#1b1b1b 10px 20px)}
-label{display:block;font-weight:700;margin-bottom:.75rem}
-input,textarea{display:block;width:100%;font:inherit;padding:.75rem;background:#fff;color:#000;border:0;border-left:.5rem solid var(--y)}
-.btn{display:block;width:100%;margin-top:.6rem;padding:1rem;font:inherit;font-weight:900;text-align:center;text-decoration:none;background:var(--y);color:#000;border:2px solid var(--y);cursor:pointer}
-.alt{background:transparent;color:var(--y)}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}
-footer{font-size:.8rem;color:#bbb}
+:root {
+  color-scheme: dark;
+  --bg: #0f1114;
+  --fg: #f1f3f5;
+  --card: #1a1e24;
+  --line: #3b434e;
+  --accent: #ffc21a;
+  --accent-fg: #14110a;
+  --soft: #41360d;
+  --radius: .35rem;
+  --pill: .35rem;
+  --display: "Saira Condensed", "Arial Narrow", sans-serif;
+  --body: Barlow, system-ui, sans-serif;
+}
+header { border-bottom: 3px solid var(--accent); }
+h1 { font-weight: 800; }
+.hero figure svg {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+#catalogo { grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
+#catalogo .icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--accent);
+}
+.campos {
+  display: grid;
+  gap: 0 .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+}
+.ficha dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin: 0 0 1rem;
+}
+.ficha dt, .ficha dd {
+  margin: 0;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.ficha dt {
+  padding-right: 1rem;
+  color: #b9c2cc;
+}
+.ficha dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ficha .btn {
+  width: 100%;
+  margin-top: .6rem;
+}
+#toast { border: 1px solid var(--accent); }
 </style>
 </head>
 <body>
-<div class="franja"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol>
+</svg>
+
 <header>
-<h1>Repuestos Carimax, C.A.</h1>
-<p>Av. Guarapiche, Puerto Ordaz</p>
-<div class="foto">Foto ilustrativa — reemplazable por tus fotos reales</div>
+  <div class="wrap">
+    <span class="marca">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><path fill="#ffc21a" d="M2 2h38v30l-8 8H2z"/><text x="20" y="27" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="17" fill="#14110a">RC</text></svg>
+      Repuestos Carimax
+    </span>
+    <nav>
+      <a href="#categorias">Categorías</a>
+      <a href="#cotizar">Cotizar</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="btn" href="#cotizar">Pre-cotizar</a>
+  </div>
 </header>
+
 <main>
-<h2>Pre-cotiza tu repuesto</h2>
-<p>Llena los datos, copia la ficha y envíala por Instagram. También puedes llamar y dictarla.</p>
-<form>
-<label>Marca<input name="marca" required pattern=".*\S.*"></label>
-<label>Modelo<input name="modelo" required pattern=".*\S.*"></label>
-<label>Año<input name="anio" type="number" min="1950" max="2027" required></label>
-<label>Pieza que necesitas<input name="pieza" required pattern=".*\S.*"></label>
-<label>Lado o referencia (opcional)<input name="ref"></label>
-<button class="btn">Generar ficha</button>
-</form>
-<section id="ficha" hidden>
-<h2>Tu ficha</h2>
-<textarea id="txt" rows="7" readonly aria-label="Ficha de cotización"></textarea>
-<button type="button" class="btn" id="copiar">Copiar ficha</button>
-<p id="estado" role="status"></p>
-</section>
-<a class="btn alt" href="https://www.instagram.com/repuestos.carimax/" target="_blank" rel="noopener">Abrir Instagram @repuestos.carimax</a>
-<a class="btn alt" href="tel:+582869518584">Llamar al 0286-9518584</a>
-<p>Precio y disponibilidad a confirmar.</p>
+  <section class="hero">
+    <div>
+      <span class="badge">Av. Guarapiche, Puerto Ordaz</span>
+      <h1>El repuesto correcto empieza con los datos completos.</h1>
+      <p>Arma tu ficha una sola vez y envíala lista. Menos idas y vueltas, atención de persona a persona.</p>
+      <div class="acciones">
+        <a class="btn" href="#cotizar"><svg class="icon"><use href="#i-list"/></svg>Armar mi ficha</a>
+        <a class="btn ghost" href="tel:+582869518584"><svg class="icon"><use href="#i-tel"/></svg>Llamar</a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 400 340" role="img" aria-label="Ilustración de un disco de freno con su mordaza">
+        <defs><pattern id="rejilla" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#2a3038"/></pattern></defs>
+        <rect width="400" height="340" fill="#15181d"/>
+        <rect width="400" height="340" fill="url(#rejilla)"/>
+        <circle cx="190" cy="175" r="120" fill="#8d97a3"/>
+        <circle cx="190" cy="175" r="100" fill="none" stroke="#5b6470" stroke-width="4"/>
+        <g fill="#2a3038">
+          <circle cx="265" cy="175" r="7"/><circle cx="255" cy="213" r="7"/><circle cx="228" cy="240" r="7"/><circle cx="190" cy="250" r="7"/>
+          <circle cx="152" cy="240" r="7"/><circle cx="125" cy="213" r="7"/><circle cx="115" cy="175" r="7"/><circle cx="125" cy="137" r="7"/>
+          <circle cx="152" cy="110" r="7"/><circle cx="190" cy="100" r="7"/><circle cx="228" cy="110" r="7"/><circle cx="255" cy="137" r="7"/>
+        </g>
+        <circle cx="190" cy="175" r="48" fill="#454d57"/>
+        <g fill="#c6ced8">
+          <circle cx="190" cy="147" r="7"/><circle cx="217" cy="166" r="7"/><circle cx="207" cy="198" r="7"/><circle cx="173" cy="198" r="7"/><circle cx="163" cy="166" r="7"/>
+          <circle cx="190" cy="175" r="11"/>
+        </g>
+        <path d="M264 87A115 115 0 0 1 264 263" fill="none" stroke="#ffc21a" stroke-width="42" stroke-linecap="round"/>
+        <g fill="#14110a"><circle cx="290" cy="118" r="8"/><circle cx="290" cy="232" r="8"/></g>
+        <path d="M122 110 72 52H28M130 260l-52 50H28M327 175h22" fill="none" stroke="#ffc21a" stroke-width="2"/>
+        <g fill="#f1f3f5" font-family="sans-serif" font-size="15">
+          <text x="28" y="44">Modelo</text><text x="28" y="302">Año</text><text x="354" y="180">Lado</text>
+        </g>
+      </svg>
+      <figcaption>Foto ilustrativa — reemplazable por tus fotos reales</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>De la duda a la ficha en tres pasos</h2>
+    <div class="grid">
+      <div class="card"><svg class="icon"><use href="#i-list"/></svg><h3>1. Elige la categoría</h3><p>Indica qué parte del vehículo necesitas.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>2. Completa los datos</h3><p>Marca, modelo, año y pieza.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>3. Envíala o llama</h3><p>Pega la ficha en Instagram o díctala por teléfono.</p></div>
+    </div>
+  </section>
+
+  <section id="categorias">
+    <h2>¿Qué parte buscas?</h2>
+    <p>Categorías de ejemplo. Toca una para llevarla a tu ficha.</p>
+    <div class="grid" id="catalogo"></div>
+  </section>
+
+  <section id="cotizar">
+    <h2>Pre-cotiza tu repuesto</h2>
+    <div class="dos">
+      <form id="f">
+        <label>Categoría
+          <select name="categoria"><option>Por definir</option><option>Frenos</option><option>Motor</option><option>Suspensión</option><option>Eléctrico</option><option>Carrocería</option><option>Filtros y aceite</option></select>
+        </label>
+        <div class="campos">
+          <label>Marca<input name="marca" required pattern=".*\S.*"></label>
+          <label>Modelo<input name="modelo" required pattern=".*\S.*"></label>
+          <label>Año<input name="anio" type="number" min="1950" max="2027" required></label>
+        </div>
+        <label>Pieza que necesitas<input name="pieza" required pattern=".*\S.*"></label>
+        <label>Lado o referencia (opcional)<input name="ref"></label>
+      </form>
+      <aside class="ticket ficha">
+        <h3>Ficha técnica</h3>
+        <dl id="hoja"></dl>
+        <p class="nota">Precio y stock a confirmar.</p>
+        <button class="btn" form="f"><svg class="icon"><use href="#i-list"/></svg>Copiar ficha</button>
+        <a class="btn ghost" href="https://www.instagram.com/repuestos.carimax/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ig"/></svg>Abrir @repuestos.carimax</a>
+        <a class="btn ghost" href="tel:+582869518584"><svg class="icon"><use href="#i-tel"/></svg>Llamar al 0286-9518584</a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="grid">
+    <div class="card"><svg class="icon"><use href="#i-pin"/></svg><h3>Dónde estamos</h3><p>Av. Guarapiche, Puerto Ordaz</p><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Repuestos+Carimax+Av.+Guarapiche+Puerto+Ordaz">Buscar en Google Maps</a></div>
+    <div class="card"><svg class="icon"><use href="#i-tel"/></svg><h3>Contacto</h3><p>Teléfono fijo. Horarios a confirmar.</p><a class="btn" href="tel:+582869518584">0286-9518584</a></div>
+    <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>Tu mostrador real</h3><p>Espacio listo para tus reseñas de Google y fotos de tu tienda.</p></div>
+  </section>
+
+  <section>
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿La ficha se envía sola?</summary><p>No. Cópiala y pégala en un mensaje de Instagram, o llama y díctala.</p></details>
+    <details><summary>¿Tienen la pieza disponible?</summary><p>El stock y el precio se confirman con la tienda.</p></details>
+    <details><summary>¿Qué ayuda a identificar la pieza?</summary><p>El año exacto, el lado y, si lo tienes, el número de parte o una foto de la pieza usada.</p></details>
+  </section>
 </main>
-<footer>Demostración no oficial creada por Deiby Rangel con datos públicos. Imágenes ilustrativas. Esta página no guarda ni envía datos.</footer>
+
+<footer class="wrap">Demostración no oficial creada por Deiby Rangel con datos públicos. Imágenes ilustrativas. Esta página no guarda ni envía datos.</footer>
+<div id="toast" role="status"></div>
+
+<script src="../../assets/demo.js"></script>
 <script>
-const f=document.querySelector('form');
-f.oninput=()=>ficha.hidden=true;
-f.onsubmit=e=>{
-e.preventDefault();
-const v=n=>f.elements[n].value.trim();
-txt.value=`Solicitud de cotización\nMarca: ${v('marca')}\nModelo: ${v('modelo')}\nAño: ${v('anio')}\nPieza: ${v('pieza')}\nLado/referencia: ${v('ref')||'No indicado'}`;
-estado.textContent='';
-ficha.hidden=false;
-ficha.scrollIntoView({behavior:'smooth'});
+const categorias = [
+  { nombre: 'Frenos', detalle: 'Pastillas, discos y afines.', dibujo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 6v.01M12 18v.01M6 12v.01M18 12v.01"/>' },
+  { nombre: 'Motor', detalle: 'Componentes y empacaduras.', dibujo: '<path d="M4 10h3V7h8v3h3l2 2v5h-3l-2 2H8l-2-3H4zM9 4h5"/>' },
+  { nombre: 'Suspensión', detalle: 'Amortiguación y tren delantero.', dibujo: '<path d="M12 2v3M8 6l8 2-8 3 8 3-8 3 8 2M12 19v3"/>' },
+  { nombre: 'Eléctrico', detalle: 'Encendido, luces y sensores.', dibujo: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>' },
+  { nombre: 'Carrocería', detalle: 'Exterior y accesorios.', dibujo: '<path d="M3 16v-4l2-5h14l2 5v4zM3 12h18M7 16v2M17 16v2"/>' },
+  { nombre: 'Filtros y aceite', detalle: 'Mantenimiento periódico.', dibujo: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>' }
+];
+const campos = [
+  ['Categoría', 'categoria'],
+  ['Marca', 'marca'],
+  ['Modelo', 'modelo'],
+  ['Año', 'anio'],
+  ['Pieza', 'pieza'],
+  ['Lado / referencia', 'ref']
+];
+const f = document.getElementById('f');
+const v = n => f.elements[n].value.trim();
+
+catalogo.innerHTML = categorias.map(c => `
+  <button type="button" class="card" data-cat="${c.nombre}">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${c.dibujo}</svg>
+    <h3>${c.nombre}</h3>
+    <p>${c.detalle}</p>
+    <span class="badge">Precio y stock a confirmar</span>
+  </button>`).join('');
+const tarjetas = document.querySelectorAll('[data-cat]');
+
+const textoFicha = () => [
+  'Solicitud de cotización - Repuestos Carimax',
+  ...campos.map(([rotulo, n]) => `${rotulo}: ${v(n) || 'No indicado'}`)
+].join('\n');
+
+function pintar() {
+  hoja.replaceChildren(...campos.flatMap(([rotulo, n]) => {
+    const dt = document.createElement('dt');
+    const dd = document.createElement('dd');
+    dt.textContent = rotulo;
+    dd.textContent = v(n) || 'Por indicar';
+    return [dt, dd];
+  }));
+  tarjetas.forEach(t => t.setAttribute('aria-pressed', t.dataset.cat === v('categoria')));
+}
+
+tarjetas.forEach(t => {
+  t.onclick = () => {
+    f.elements.categoria.value = t.dataset.cat;
+    pintar();
+    document.getElementById('cotizar').scrollIntoView();
+  };
+});
+
+f.oninput = pintar;
+f.onsubmit = e => {
+  e.preventDefault();
+  copiar(textoFicha(), 'Ficha copiada. Pégala en Instagram.');
 };
-copiar.onclick=async()=>{
-let ok=false;
-try{await navigator.clipboard.writeText(txt.value);ok=true}
-catch{txt.focus();txt.select();ok=document.execCommand('copy')}
-estado.textContent=ok?'Ficha copiada. Pégala en un mensaje de Instagram.':'No se pudo copiar. Selecciona el texto de la ficha y cópialo a mano.';
-};
+pintar();
 </script>
 </body>
 </html>

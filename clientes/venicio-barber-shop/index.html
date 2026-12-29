@@ -4,76 +4,376 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Venício Barber Shop | Demonstração</title>
+<title>Venício Cabeleireiro And Barber Shop | Joinville</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="../../assets/demo.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--k:#191919;--v:#7b1e2b}
-*{box-sizing:border-box}
-body{margin:0;background:#e6e4e1;color:var(--k);font:1rem/1.5 Futura,"Century Gothic",system-ui,sans-serif}
-.poste{height:.9rem;background:repeating-linear-gradient(60deg,var(--v) 0 16px,#fff 16px 32px,#1d3557 32px 48px,#fff 48px 64px)}
-header{background:var(--k);color:#fff;padding:2rem 1rem}
-header div,main,footer{max-width:36rem;margin:auto}
-h1{font-size:clamp(1.9rem,8vw,3rem);line-height:1.1;margin:0}
-main,footer{padding:1rem}
-.foto{padding:3rem 1rem;text-align:center;font-size:.8rem;border:1px solid var(--k);outline:4px double var(--k);outline-offset:-10px}
-fieldset{border:0;border-top:3px solid var(--k);margin:1.5rem 0 0;padding:.5rem 0;min-width:0}
-legend{font-size:1.3rem;font-weight:700;padding-right:.5rem}
-.s{display:flex;align-items:baseline;gap:.6rem;padding:.7rem 0;cursor:pointer}
-.s i{flex:1;border-bottom:2px dotted #777}
-.s em{font-style:normal;font-size:.85rem}
-.s input{width:1.2rem;height:1.2rem;accent-color:var(--v)}
-.s:has(:checked){color:var(--v);font-weight:700}
-.campo{display:block;margin-bottom:.8rem}
-.campo>*{display:block;width:100%;font:inherit;padding:.7rem;border:1px solid #777;background:#fff}
-#erro{color:var(--v);font-weight:700}
-button{width:100%;font:inherit;font-weight:700;padding:1rem;border:0;background:var(--v);color:#fff;cursor:pointer}
-a{color:var(--v)}
-footer{font-size:.8rem}
+:root {
+  color-scheme: light;
+  --bg: #f3ede2;
+  --fg: #191614;
+  --card: #fffdf8;
+  --line: #cfc3ae;
+  --accent: #7b1e2b;
+  --accent-fg: #ffffff;
+  --soft: #ead9cf;
+  --radius: .35rem;
+  --pill: .25rem;
+  --display: "Bebas Neue", Impact, sans-serif;
+  --body: Lato, system-ui, sans-serif;
+}
+.poste {
+  height: .45rem;
+  background: repeating-linear-gradient(125deg, #7b1e2b 0 18px, #f3ede2 18px 32px, #1d3557 32px 50px, #f3ede2 50px 64px);
+}
+header {
+  background: #161412;
+  color: #f3ede2;
+  border-bottom: 2px solid #b8924a;
+}
+header .btn {
+  background: #c29b50;
+  border-color: #c29b50;
+  color: #161412;
+}
+h1, h2 {
+  letter-spacing: .04em;
+  font-weight: 400;
+}
+h1 {
+  font-size: clamp(3rem, 9.5vw, 5.4rem);
+  line-height: .96;
+}
+.hero figure {
+  padding: .9rem;
+  background: #161412;
+  color: #d8cebd;
+  border: 2px solid #b8924a;
+  box-shadow: 0 1.2rem 2.4rem #16141226;
+}
+.hero figure figcaption {
+  margin-top: .6rem;
+}
+.menu-barba {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 5px solid #161412;
+  border-bottom: 3px double #b8924a;
+  padding: .5rem 1.25rem;
+}
+label.s {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e5dccb;
+  font-weight: 700;
+  cursor: pointer;
+}
+label.s:last-of-type {
+  border-bottom: 0;
+}
+label.s input[type="checkbox"] {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+label.s .nome-s {
+  font-size: 1.05rem;
+}
+label.s .traco {
+  flex: 1;
+  border-bottom: 2px dotted #b7aa94;
+  min-width: 1rem;
+}
+label.s em {
+  font-style: normal;
+  font-size: .82rem;
+  color: #5d5246;
+  white-space: nowrap;
+}
+label.s:has(:checked) {
+  color: var(--accent);
+}
+label.s:has(:checked) em {
+  color: var(--accent);
+  font-weight: 900;
+}
+.painel-cont {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+#erro {
+  color: var(--accent);
+  font-weight: 900;
+  margin: .5rem 0 0;
+}
+.campos {
+  display: grid;
+  gap: 0 .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+}
+.ficha-barba {
+  border-style: solid;
+  border-color: #161412;
+  border-top: 6px solid var(--accent);
+  box-shadow: 0 .8rem 2rem #16141214;
+}
+.ficha-barba pre {
+  padding: 1rem;
+  background: #f8f3ea;
+  border: 1px dashed #a89982;
+  margin: .75rem 0 1rem;
+}
+.ficha-barba .btn {
+  width: 100%;
+  margin-top: .6rem;
+}
+.faixa-editorial {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 1.5rem;
+  background: #161412;
+  color: #f3ede2;
+  border-left: 5px solid #b8924a;
+}
+.faixa-editorial .icon {
+  color: #c29b50;
+}
+@media (min-width: 800px) {
+  .faixa-editorial { grid-template-columns: repeat(3, 1fr); }
+}
 </style>
 </head>
 <body>
-<div class="poste"></div>
-<header><div>
-<h1>Venício Cabeleireiro And Barber Shop</h1>
-<p>Jardim Iririú, Joinville - SC</p>
-</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></symbol>
+</svg>
+
+<div class="poste" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <span class="marca">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <rect x="2" y="2" width="38" height="38" fill="#7b1e2b" stroke="#c29b50" stroke-width="2"/>
+        <text x="21" y="28" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="16" fill="#f3ede2">VB</text>
+      </svg>
+      Venício Barber Shop
+    </span>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <a class="btn" href="#agendar">Marcar horário</a>
+  </div>
+</header>
+
 <main>
-<div class="foto">Foto ilustrativa — substituível pelas suas fotos reais</div>
-<form>
-<fieldset>
-<legend>Escolha os serviços</legend>
-<p>Lista de exemplo, serviços a confirmar.</p>
-<label class="s"><input type="checkbox" name="servico" value="Corte de cabelo">Corte de cabelo<i></i><em>A confirmar</em></label>
-<label class="s"><input type="checkbox" name="servico" value="Barba">Barba<i></i><em>A confirmar</em></label>
-<label class="s"><input type="checkbox" name="servico" value="Acabamento">Acabamento<i></i><em>A confirmar</em></label>
-<label class="s"><input type="checkbox" name="servico" value="Sobrancelha">Sobrancelha<i></i><em>A confirmar</em></label>
-<label class="s"><input type="checkbox" name="servico" value="Corte infantil">Corte infantil<i></i><em>A confirmar</em></label>
-<p role="status">Serviços selecionados: <span id="tot">0</span></p>
-<p id="erro" role="alert"></p>
-</fieldset>
-<fieldset>
-<legend>Quando você prefere?</legend>
-<label class="campo">Seu nome<input name="nome" required pattern=".*\S.*"></label>
-<label class="campo">Dia<input name="dia" type="date" required></label>
-<label class="campo">Turno<select name="turno"><option>Qualquer</option><option>Manhã</option><option>Tarde</option></select></label>
-<button>Enviar pelo WhatsApp</button>
-<p>O horário é confirmado pela barbearia.</p>
-</fieldset>
-</form>
-<p><a href="https://wa.me/5547996346289">Falar direto no WhatsApp</a></p>
+  <section class="hero">
+    <div>
+      <span class="badge">Jardim Iririú, Joinville - SC</span>
+      <h1>Corte, barba e horário combinado sem enrolação.</h1>
+      <p>Selecione os serviços, o dia e o turno que preferir. Seu pedido já chega organizado no WhatsApp para a barbearia confirmar na hora.</p>
+      <div class="acciones">
+        <a class="btn" href="#agendar"><svg class="icon"><use href="#i-chat"/></svg>Marcar pelo WhatsApp</a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 380 340" role="img" aria-label="Ilustração editorial clássica de barbearia com poste listrado e tesoura">
+        <rect width="380" height="340" fill="#1d1917"/>
+        <rect x="14" y="14" width="352" height="312" fill="none" stroke="#c29b50" stroke-width="1.5"/>
+        <rect x="22" y="22" width="336" height="296" fill="none" stroke="#5f4e32" stroke-width="1"/>
+        <!-- Arco central -->
+        <path d="M108 262V144a82 82 0 0 1 164 0v118z" fill="#292320" stroke="#c29b50" stroke-width="2"/>
+        <!-- Poste de barbearia estilizado -->
+        <rect x="172" y="92" width="36" height="128" rx="18" fill="#f3ede2" stroke="#161412" stroke-width="2"/>
+        <clipPath id="cp-poste"><rect x="174" y="94" width="32" height="124" rx="16"/></clipPath>
+        <g clip-path="url(#cp-poste)">
+          <path d="M150 110l72-24M150 144l72-24M150 178l72-24M150 212l72-24" stroke="#7b1e2b" stroke-width="14"/>
+          <path d="M150 127l72-24M150 161l72-24M150 195l72-24M150 229l72-24" stroke="#1d3557" stroke-width="10"/>
+        </g>
+        <rect x="166" y="84" width="48" height="10" rx="5" fill="#c29b50"/>
+        <rect x="166" y="218" width="48" height="10" rx="5" fill="#c29b50"/>
+        <!-- Tesoura lateral -->
+        <g fill="none" stroke="#c29b50" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="80" cy="212" r="10"/><circle cx="80" cy="238" r="10"/>
+          <path d="M89 216l34 22M89 234l34-22"/>
+        </g>
+        <!-- Texto editorial -->
+        <text x="190" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="#c29b50">BARBEARIA • JOINVILLE</text>
+        <text x="190" y="294" text-anchor="middle" font-family="sans-serif" font-size="11.5" letter-spacing="2" fill="#f3ede2">VENÍCIO CABELEIREIRO &amp; BARBER</text>
+      </svg>
+      <figcaption>Foto ilustrativa — substituível pelas suas fotos reais</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Como funciona em 3 passos</h2>
+    <div class="grid">
+      <div class="card"><svg class="icon"><use href="#i-scissors"/></svg><h3>1. Escolha os serviços</h3><p>Marque corte, barba, acabamento ou combine mais de um.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-clock"/></svg><h3>2. Escolha dia e turno</h3><p>Indique a data e se prefere manhã ou tarde.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>3. Confirme direto</h3><p>Envie pronto no WhatsApp e aguarde a confirmação do horário.</p></div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <h2>Carta de serviços (exemplo)</h2>
+    <p>Lista ilustrativa com valores a confirmar. Marque um ou mais itens para montar seu agendamento.</p>
+    <div class="menu-barba" id="lista-servicos">
+      <label class="s"><input type="checkbox" name="servico" value="Corte de cabelo"><span class="nome-s">Corte de cabelo</span><span class="traco"></span><em>A confirmar</em></label>
+      <label class="s"><input type="checkbox" name="servico" value="Barba"><span class="nome-s">Barba</span><span class="traco"></span><em>A confirmar</em></label>
+      <label class="s"><input type="checkbox" name="servico" value="Acabamento / pezinho"><span class="nome-s">Acabamento / pezinho</span><span class="traco"></span><em>A confirmar</em></label>
+      <label class="s"><input type="checkbox" name="servico" value="Sobrancelha"><span class="nome-s">Sobrancelha</span><span class="traco"></span><em>A confirmar</em></label>
+      <label class="s"><input type="checkbox" name="servico" value="Corte infantil"><span class="nome-s">Corte infantil</span><span class="traco"></span><em>A confirmar</em></label>
+      <label class="s"><input type="checkbox" name="servico" value="Combo corte + barba"><span class="nome-s">Combo corte + barba</span><span class="traco"></span><em>A confirmar</em></label>
+    </div>
+    <div class="painel-cont">
+      <p role="status" style="margin:0"><strong>Serviços selecionados: <span id="tot">0</span></strong></p>
+      <a class="btn ghost" href="#agendar">Ir para o horário</a>
+    </div>
+    <p id="erro" role="alert"></p>
+  </section>
+
+  <section id="agendar">
+    <h2>Escolha seu dia e turno</h2>
+    <div class="dos">
+      <form id="f">
+        <label>Seu nome<input name="nome" required pattern=".*\S.*" autocomplete="name"></label>
+        <div class="campos">
+          <label>Dia preferido<input name="dia" type="date" required></label>
+          <label>Turno preferido
+            <select name="turno">
+              <option>Qualquer</option>
+              <option>Manhã</option>
+              <option>Tarde</option>
+            </select>
+          </label>
+        </div>
+        <label>Observação (opcional)<textarea name="obs" rows="3" placeholder="Ex.: preferência por horário no fim da tarde ou estilo desejado"></textarea></label>
+      </form>
+      <aside class="ticket ficha-barba">
+        <h3>Resumo do agendamento</h3>
+        <pre id="previa"></pre>
+        <p class="nota">Horários e valores são confirmados diretamente pela barbearia.</p>
+        <button class="btn" form="f"><svg class="icon"><use href="#i-chat"/></svg>Enviar pelo WhatsApp</button>
+        <button type="button" class="btn ghost" id="btnCopiar"><svg class="icon"><use href="#i-copy"/></svg>Copiar pedido</button>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="faixa-editorial">
+      <div>
+        <svg class="icon"><use href="#i-chat"/></svg>
+        <h3>Atendimento humano</h3>
+        <p>Sem resposta robótica: a conversa cai direto no WhatsApp da barbearia com tudo anotado.</p>
+      </div>
+      <div>
+        <svg class="icon"><use href="#i-clock"/></svg>
+        <h3>Menos espera</h3>
+        <p>Dia, turno e serviço já chegam prontos para encaixar melhor na agenda.</p>
+      </div>
+      <div>
+        <svg class="icon"><use href="#i-pin"/></svg>
+        <h3>No Jardim Iririú</h3>
+        <p>Acesso fácil ao endereço no mapa para quem está chegando pela primeira vez.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="localizacao" class="grid">
+    <div class="card">
+      <svg class="icon"><use href="#i-pin"/></svg>
+      <h3>Onde estamos</h3>
+      <p>Jardim Iririú, Joinville - SC</p>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Venicio+Cabeleireiro+Barber+Shop+Jardim+Iririu+Joinville">Abrir no Google Maps</a>
+    </div>
+    <div class="card">
+      <svg class="icon"><use href="#i-chat"/></svg>
+      <h3>Fale direto</h3>
+      <p>WhatsApp: (47) 99634-6289. Horários a confirmar.</p>
+      <a class="btn" href="https://wa.me/5547996346289"><svg class="icon"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
+    </div>
+    <div class="card">
+      <svg class="icon"><use href="#i-check"/></svg>
+      <h3>Espaço da barbearia</h3>
+      <p>Área pronta para suas avaliações do Google e fotos reais dos cortes.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dúvidas frequentes</h2>
+    <details><summary>O horário já fica reservado ao enviar?</summary><p>Não. O horário só é confirmado quando a barbearia responde pelo WhatsApp com a disponibilidade.</p></details>
+    <details><summary>Posso marcar mais de um serviço de uma vez?</summary><p>Sim. Marque quantos quiser na carta de serviços; todos saem listados juntos na mensagem.</p></details>
+    <details><summary>Como saber os preços atualizados?</summary><p>Os valores oficiais são confirmados diretamente pela barbearia no WhatsApp.</p></details>
+  </section>
 </main>
-<footer>Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+
+<footer class="wrap">Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+<a class="btn wa" href="https://wa.me/5547996346289" aria-label="Falar pelo WhatsApp"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+<div id="toast" role="status"></div>
+
+<script src="../../assets/demo.js"></script>
 <script>
-const f=document.querySelector('form');
-const v=n=>f.elements[n].value.trim();
-const sel=()=>[...f.querySelectorAll('[name=servico]:checked')].map(c=>c.value);
-f.onchange=()=>{tot.textContent=sel().length;erro.textContent=''};
-const hoje=new Date();hoje.setMinutes(hoje.getMinutes()-hoje.getTimezoneOffset());
-f.elements.dia.min=hoje.toISOString().slice(0,10);
-f.onsubmit=e=>{
-e.preventDefault();
-if(!sel().length){erro.textContent='Escolha pelo menos um serviço.';erro.scrollIntoView({block:'center'});return}
-location.href='https://wa.me/5547996346289?text='+encodeURIComponent(`Olá! Quero marcar um horário.\nNome: ${v('nome')}\nServiços: ${sel().join(', ')}\nDia preferido: ${v('dia').split('-').reverse().join('/')}\nTurno: ${v('turno')}`);
+const form = document.getElementById('f');
+const checks = [...document.querySelectorAll('#lista-servicos input[name="servico"]')];
+const tot = document.getElementById('tot');
+const erro = document.getElementById('erro');
+const previa = document.getElementById('previa');
+const btnCopiar = document.getElementById('btnCopiar');
+const val = n => form.elements[n].value.trim();
+
+const selecionados = () => checks.filter(c => c.checked).map(c => c.value);
+
+const montarMensagem = () => [
+  'Olá! Quero marcar um horário na Venício Barber Shop:',
+  `Nome: ${val('nome') || 'A informar'}`,
+  `Serviços: ${selecionados().join(', ') || 'Nenhum selecionado'}`,
+  `Dia preferido: ${fechaTexto(val('dia'))}`,
+  `Turno: ${val('turno')}`,
+  `Observação: ${val('obs') || 'Sem observações'}`
+].join('\n');
+
+function atualizar() {
+  tot.textContent = selecionados().length;
+  previa.textContent = montarMensagem();
+  if (selecionados().length) erro.textContent = '';
+}
+
+function temServico() {
+  if (selecionados().length) return true;
+  erro.textContent = 'Escolha pelo menos um serviço na lista acima.';
+  avisar('Escolha pelo menos um serviço');
+  document.getElementById('servicos').scrollIntoView();
+  return false;
+}
+
+checks.forEach(c => c.addEventListener('change', atualizar));
+form.oninput = atualizar;
+form.onchange = atualizar;
+
+form.onsubmit = e => {
+  e.preventDefault();
+  if (temServico()) {
+    location.href = 'https://wa.me/5547996346289?text=' + encodeURIComponent(montarMensagem());
+  }
 };
+btnCopiar.onclick = () => {
+  if (temServico() && form.reportValidity()) copiar(montarMensagem(), 'Pedido copiado!');
+};
+atualizar();
 </script>
 </body>
 </html>

@@ -4,46 +4,178 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Demos web | Deiby Rangel</title>
+<title>Deiby Rangel | Portafolio de demos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f3f6f5;--fg:#152521;--card:#fff;--line:#ccd8d4;--ve:#8a4b00;--br:#00695c}
-@media(prefers-color-scheme:dark){:root{--bg:#111a18;--fg:#e7eeec;--card:#192522;--line:#31443f;--ve:#ffbd66;--br:#70d9c5}}
-*{box-sizing:border-box}
-body{margin:0;padding:1rem;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,sans-serif}
-main{max-width:64rem;margin:auto}
-h1{font-size:clamp(1.8rem,7vw,3rem);line-height:1.1}
-section{margin-top:2.5rem}.ve{--a:var(--ve)}.br{--a:var(--br)}
-h2{color:var(--a);border-bottom:2px solid var(--a)}
-.g{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))}
-.g a{display:block;padding:1rem;background:var(--card);color:inherit;text-decoration:none;border:1px solid var(--line);border-left:.35rem solid var(--a);border-radius:.3rem}
-.g a:hover{border-color:var(--a)}.g a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-h3{margin:0}b{color:var(--a)}
+:root {
+  --bg: #f4f3ee;
+  --fg: #171b26;
+  --card: #fff;
+  --line: #dcd9cf;
+}
+[data-theme="dark"] {
+  --bg: #11141c;
+  --fg: #eceef5;
+  --card: #1a1f2b;
+  --line: #303747;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1rem/1.6 "Instrument Sans", system-ui, sans-serif;
+}
+.wrap {
+  max-width: 1120px;
+  margin: auto;
+  padding: 1.25rem;
+}
+h1, h2 {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.05;
+}
+h1 {
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  max-width: 14ch;
+  margin: 3rem 0 1rem;
+}
+.top, .filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+.top {
+  justify-content: space-between;
+}
+button {
+  font: inherit;
+  padding: .5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: var(--card);
+  color: inherit;
+  cursor: pointer;
+}
+button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+}
+.card {
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  color: inherit;
+  text-decoration: none;
+  transition: transform .25s;
+}
+.card:hover {
+  transform: translateY(-4px);
+}
+.art {
+  height: 9rem;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 800 3rem "Bricolage Grotesque", sans-serif;
+  background: radial-gradient(circle at 85% 15%, #fff5 0 3rem, transparent 3.1rem), var(--c);
+}
+.card div + div {
+  padding: 1.1rem;
+}
+.card h2 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
 </style>
 </head>
 <body>
-<main>
-<h1>Demos web para negocios locales</h1>
-<p>Propuestas no oficiales creadas por Deiby Rangel.</p>
-<section class="ve">
-<h2>Puerto Ordaz (español)</h2>
-<div class="g">
-<a href="clientes/od-yorsenia-morales/"><h3>OD. Yorsenia Morales</h3><p>Hoy: enlace en beacons.ai.<br>Objetivo: ordenar urgencias, citas y consultas.</p><b>Ver demo en español</b></a>
-<a href="clientes/bizcochitospzo/"><h3>Bizcochitospzo</h3><p>Hoy: enlace a una publicación de Instagram.<br>Objetivo: recibir encargos completos.</p><b>Ver demo en español</b></a>
-<a href="clientes/honey-pasteleria/"><h3>Honey Pastelería</h3><p>Hoy: sin sitio web registrado.<br>Objetivo: mostrar tortas y recibir pedidos.</p><b>Ver demo en español</b></a>
-<a href="clientes/repuestos-carimax/"><h3>Repuestos Carimax, C.A.</h3><p>Hoy: presencia en Instagram, sin catálogo web.<br>Objetivo: pre-cotizar con datos completos.</p><b>Ver demo en español</b></a>
-<a href="clientes/autorrepuestos-angulo/"><h3>Autorrepuestos Angulo C.A.</h3><p>Hoy: ya cuenta con sitio web.<br>Objetivo: proponer una cotización más ágil.</p><b>Ver demo en español</b></a>
+<div class="wrap">
+  <header class="top">
+    <strong>Deiby Alexander Rangel Lara</strong>
+    <span>
+      <a href="https://github.com/DeibyARL" style="color:inherit">GitHub</a>
+      <button id="tema" type="button">Claro / oscuro</button>
+    </span>
+  </header>
+  <h1>Tu negocio, listo para recibir pedidos en orden.</h1>
+  <p>Propuestas de diseño no oficiales para comercios de Puerto Ordaz y Joinville.</p>
+  <div class="filtros" role="group" aria-label="Ciudad">
+    <button data-g="ciudad" data-v="" aria-pressed="true">Todas las ciudades</button>
+    <button data-g="ciudad" data-v="pzo" aria-pressed="false">Puerto Ordaz</button>
+    <button data-g="ciudad" data-v="jlle" aria-pressed="false">Joinville</button>
+  </div>
+  <div class="filtros" role="group" aria-label="Rubro" style="margin-top:.5rem">
+    <button data-g="nicho" data-v="" aria-pressed="true">Todos los rubros</button>
+    <button data-g="nicho" data-v="salud" aria-pressed="false">Odontología</button>
+    <button data-g="nicho" data-v="dulce" aria-pressed="false">Repostería</button>
+    <button data-g="nicho" data-v="auto" aria-pressed="false">Automotriz</button>
+    <button data-g="nicho" data-v="barba" aria-pressed="false">Barbería</button>
+  </div>
+  <p id="cont" role="status"></p>
+  <main class="grid">
+    <a class="card" data-ciudad="pzo" data-nicho="salud" style="--c:#14535a" href="clientes/od-yorsenia-morales/"><div class="art">YM</div><div><h2>OD. Yorsenia Morales</h2><p>Triaje de citas y urgencias.</p></div></a>
+    <a class="card" data-ciudad="pzo" data-nicho="dulce" style="--c:#a8325e" href="clientes/bizcochitospzo/"><div class="art">BZ</div><div><h2>Bizcochitospzo</h2><p>Encargos de repostería.</p></div></a>
+    <a class="card" data-ciudad="pzo" data-nicho="dulce" style="--c:#8a5a12" href="clientes/honey-pasteleria/"><div class="art">HP</div><div><h2>Honey Pastelería</h2><p>Catálogo y resumen de pedido.</p></div></a>
+    <a class="card" data-ciudad="pzo" data-nicho="auto" style="--c:#3b3b3b" href="clientes/repuestos-carimax/"><div class="art">RC</div><div><h2>Repuestos Carimax</h2><p>Ficha de pre-cotización.</p></div></a>
+    <a class="card" data-ciudad="pzo" data-nicho="auto" style="--c:#14307a" href="clientes/autorrepuestos-angulo/"><div class="art">AA</div><div><h2>Autorrepuestos Angulo</h2><p>Cotización por lista de piezas.</p></div></a>
+    <a class="card" lang="pt-BR" data-ciudad="jlle" data-nicho="auto" style="--c:#8f3a0a" href="clientes/benjamin-auto-pecas/"><div class="art">BA</div><div><h2>Benjamin Auto Peças</h2><p>Pré-orçamento de peças.</p></div></a>
+    <a class="card" lang="pt-BR" data-ciudad="jlle" data-nicho="auto" style="--c:#12382c" href="clientes/mecanica-dw/"><div class="art">DW</div><div><h2>Mecânica DW</h2><p>Orçamento e agendamento.</p></div></a>
+    <a class="card" lang="pt-BR" data-ciudad="jlle" data-nicho="salud" style="--c:#3730a3" href="clientes/clinica-dentaria-joinville/"><div class="art">CJ</div><div><h2>Clínica Dentária Joinville</h2><p>Triagem de atendimento.</p></div></a>
+    <a class="card" lang="pt-BR" data-ciudad="jlle" data-nicho="salud" style="--c:#96294e" href="clientes/clinica-dentaria-may/"><div class="art">CM</div><div><h2>Clínica Dentária May</h2><p>Pré-agendamento.</p></div></a>
+    <a class="card" lang="pt-BR" data-ciudad="jlle" data-nicho="barba" style="--c:#5c1822" href="clientes/venicio-barber-shop/"><div class="art">VB</div><div><h2>Venício Barber Shop</h2><p>Serviços e horário preferido.</p></div></a>
+  </main>
 </div>
-</section>
-<section class="br" lang="pt-BR">
-<h2>Joinville (português)</h2>
-<div class="g">
-<a href="clientes/benjamin-auto-pecas/"><h3>Benjamin Auto Peças</h3><p>Hoje: ficha leva direto ao WhatsApp.<br>Objetivo: pré-orçamento de peças completo.</p><b>Ver demonstração em português</b></a>
-<a href="clientes/mecanica-dw/"><h3>Mecânica DW</h3><p>Hoje: link antigo negocio.site.<br>Objetivo: orçamento e agendamento.</p><b>Ver demonstração em português</b></a>
-<a href="clientes/clinica-dentaria-joinville/"><h3>Clínica Dentária Joinville</h3><p>Hoje: presença no Instagram, sem site próprio.<br>Objetivo: triagem simples.</p><b>Ver demonstração em português</b></a>
-<a href="clientes/clinica-dentaria-may/"><h3>Clínica Dentária May</h3><p>Hoje: link curto bit.ly.<br>Objetivo: pré-agendamento organizado.</p><b>Ver demonstração em português</b></a>
-<a href="clientes/venicio-barber-shop/"><h3>Venício Cabeleireiro And Barber Shop</h3><p>Hoje: agregador sandwiche.me.<br>Objetivo: escolher serviço, dia e turno.</p><b>Ver demonstração em português</b></a>
-</div>
-</section>
-</main>
+<script>
+const root = document.documentElement;
+const cards = [...document.querySelectorAll('.card')];
+const filtro = { ciudad: '', nicho: '' };
+
+let guardado;
+try { guardado = localStorage.getItem('tema'); } catch {}
+root.dataset.theme = guardado || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+tema.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('tema', root.dataset.theme); } catch {}
+};
+
+function aplicar() {
+  cards.forEach(c => {
+    c.hidden = Object.entries(filtro).some(([g, v]) => v && c.dataset[g] !== v);
+  });
+  const n = cards.filter(c => !c.hidden).length;
+  cont.textContent = n
+    ? `Mostrando ${n} de ${cards.length} demos`
+    : 'No hay demos con ese filtro. Prueba otra ciudad o rubro.';
+}
+
+document.querySelectorAll('[data-g]').forEach(b => {
+  b.onclick = () => {
+    filtro[b.dataset.g] = b.dataset.v;
+    document.querySelectorAll(`[data-g="${b.dataset.g}"]`)
+      .forEach(x => x.setAttribute('aria-pressed', x === b));
+    aplicar();
+  };
+});
+aplicar();
+</script>
 </body>
 </html>

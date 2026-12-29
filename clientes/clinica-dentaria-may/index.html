@@ -4,76 +4,395 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Clínica Dentária May | Demonstração</title>
+<title>Clínica Dentária May | Pré-agendamento em Joinville</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="../../assets/demo.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--r:#96294e}
-*{box-sizing:border-box}
-body{margin:0;background:#fff3f0;color:#33202a;font:1rem/1.6 "Palatino Linotype",Palatino,serif}
-header,main,footer{max-width:36rem;margin:auto;padding:1.25rem}
-header{text-align:center}
-h1{font-size:clamp(2rem,9vw,3rem);line-height:1.1;font-weight:400;color:var(--r);margin:0}
-.foto{margin-top:1rem;padding:2rem 2rem 3.5rem;font-size:.8rem;background:#f8d3d0;border-radius:1rem 1rem 50% 50%/1rem 1rem 45% 45%}
-form{background:#fff;padding:1.25rem;border-top:.75rem solid var(--r);box-shadow:0 0 0 1px #e8c4c8}
-fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}
-legend,label{font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem}
-.chips label{position:relative;font-weight:400;cursor:pointer}
-.chips input{position:absolute;opacity:0}
-.chips span{display:block;padding:.5rem .9rem;border:1px solid var(--r);border-radius:2rem}
-.chips :checked+span{background:var(--r);color:#fff}
-.chips :focus-visible+span{outline:3px solid #33202a;outline-offset:2px}
-.campo{display:block;margin-bottom:1rem}
-.campo>*{display:block;width:100%;font:inherit;padding:.5rem 0;border:0;border-bottom:1px solid #a97b88;background:#fff}
-#alerta{color:#8a1c13;border-left:4px solid #b42318;padding-left:.75rem}
-button{width:100%;font:inherit;font-weight:700;padding:1rem;border:0;background:var(--r);color:#fff;cursor:pointer}
-a{color:var(--r)}
-footer{font-size:.8rem}
+:root {
+  color-scheme: light;
+  --bg: #fff6f4;
+  --fg: #341d26;
+  --card: #ffffff;
+  --line: #e4c6cb;
+  --accent: #96294e;
+  --accent-fg: #ffffff;
+  --soft: #f7dce1;
+  --radius: .9rem;
+  --pill: 3rem;
+  --display: Fraunces, Georgia, serif;
+  --body: "Work Sans", system-ui, sans-serif;
+}
+header {
+  background: #fff6f4f2;
+  backdrop-filter: blur(8px);
+}
+h1, h2 {
+  font-weight: 400;
+}
+.hero figure {
+  padding: 1.5rem 1.25rem 1rem;
+  border-radius: 12rem 12rem 1.25rem 1.25rem;
+  background: linear-gradient(170deg, #f9d8dc, #faeae7);
+  border: 1px solid #e9c3c8;
+}
+.hero figure figcaption {
+  margin-top: .75rem;
+}
+form.editorial {
+  padding: 1.75rem 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: .45rem solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 .8rem 2rem #96294e12;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  min-width: 0;
+}
+legend {
+  font-weight: 600;
+  margin-bottom: .6rem;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.chips label {
+  position: relative;
+  margin: 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+.chips input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  margin: 0;
+}
+.chips span {
+  display: inline-block;
+  padding: .48rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: #fff;
+  font-size: .92rem;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.chips input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.chips input:focus-visible + span {
+  outline: 3px solid var(--fg);
+  outline-offset: 2px;
+}
+.campos {
+  display: grid;
+  gap: 0 .9rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+}
+form.editorial input:not([type="radio"]),
+form.editorial select,
+form.editorial textarea {
+  border: 0;
+  border-bottom: 1px solid #be929d;
+  border-radius: 0;
+  padding-inline: 0;
+  background: transparent;
+}
+#alerta {
+  margin: 0 0 1rem;
+  padding: .85rem 1rem;
+  border-left: 4px solid #b42318;
+  border-radius: .35rem;
+  background: #fef3f2;
+  color: #7a271a;
+  font-size: .9rem;
+}
+.cartao-previa {
+  border-style: solid;
+  border-color: var(--line);
+  border-radius: var(--radius);
+  background: #fdf9f9;
+}
+.cartao-previa pre {
+  padding: 1rem;
+  border-radius: .6rem;
+  background: #fff;
+  border: 1px dashed var(--line);
+  margin: .75rem 0 1rem;
+}
+.cartao-previa .btn {
+  width: 100%;
+  margin-top: .6rem;
+}
+.grid-cuidados .badge {
+  margin-top: .4rem;
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></symbol>
+</svg>
+
 <header>
-<h1>Clínica Dentária May</h1>
-<p>Floresta, Joinville - SC</p>
-<div class="foto">Foto ilustrativa — substituível pelas suas fotos reais</div>
+  <div class="wrap">
+    <span class="marca">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <circle cx="21" cy="21" r="20" fill="#96294e"/>
+        <text x="21" y="27" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#fff6f4">CM</text>
+      </svg>
+      Clínica Dentária May
+    </span>
+    <nav>
+      <a href="#cuidados">Cuidados</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#localizacao">Contato</a>
+    </nav>
+    <a class="btn" href="#agendar">Pré-agendar</a>
+  </div>
 </header>
+
 <main>
-<form>
-<h2>Pré-agendamento</h2>
-<fieldset>
-<legend>Motivo</legend>
-<div class="chips">
-<label><input type="radio" name="motivo" value="Avaliação" checked><span>Avaliação</span></label>
-<label><input type="radio" name="motivo" value="Limpeza"><span>Limpeza</span></label>
-<label><input type="radio" name="motivo" value="Dor ou urgência"><span>Dor ou urgência</span></label>
-<label><input type="radio" name="motivo" value="Outro"><span>Outro</span></label>
-</div>
-</fieldset>
-<p id="alerta" role="alert" hidden>Com dificuldade para respirar ou engolir, inchaço que aumenta ou sangramento que não para, procure um pronto-socorro ou ligue 192 (SAMU).</p>
-<label class="campo">Seu nome<input name="nome" required pattern=".*\S.*"></label>
-<fieldset>
-<legend>Dia preferido</legend>
-<div class="chips">
-<label><input type="radio" name="dia" value="Qualquer dia" checked><span>Qualquer dia</span></label>
-<label><input type="radio" name="dia" value="Segunda-feira"><span>Segunda</span></label>
-<label><input type="radio" name="dia" value="Terça-feira"><span>Terça</span></label>
-<label><input type="radio" name="dia" value="Quarta-feira"><span>Quarta</span></label>
-<label><input type="radio" name="dia" value="Quinta-feira"><span>Quinta</span></label>
-<label><input type="radio" name="dia" value="Sexta-feira"><span>Sexta</span></label>
-</div>
-</fieldset>
-<label class="campo">Turno preferido<select name="turno"><option>Qualquer</option><option>Manhã</option><option>Tarde</option></select></label>
-<label class="campo">Observação (opcional)<textarea name="obs" rows="2"></textarea></label>
-<button>Enviar pelo WhatsApp</button>
-<p>Opções de exemplo. Serviços, dias e horários a confirmar.</p>
-</form>
-<p><a href="https://wa.me/5547988176563">Falar direto no WhatsApp</a></p>
+  <section class="hero">
+    <div>
+      <span class="badge">Floresta, Joinville - SC</span>
+      <h1>Um espaço acolhedor para cuidar do seu sorriso.</h1>
+      <p>Escolha o motivo, o mês e o melhor dia em poucos toques. Seu pré-agendamento chega organizado no WhatsApp, com atendimento humano do início ao fim.</p>
+      <div class="acciones">
+        <a class="btn" href="#agendar"><svg class="icon"><use href="#i-chat"/></svg>Fazer pré-agendamento</a>
+        <a class="btn ghost" href="#cuidados">Ver opções</a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 360 300" role="img" aria-label="Ilustração editorial delicada com cartão de pré-agendamento odontológico">
+        <path d="M40 260c10-65 55-120 118-135-10 62-56 116-118 135z" fill="#e8b8c2" opacity=".6"/>
+        <path d="M320 262c-10-68-52-116-108-128 8 60 50 110 108 128z" fill="#f1cfd3" opacity=".8"/>
+        <rect x="78" y="34" width="204" height="236" rx="18" fill="#ffffff" stroke="#e4c6cb" stroke-width="2"/>
+        <rect x="78" y="34" width="204" height="10" rx="5" fill="#96294e"/>
+        <circle cx="180" cy="88" r="24" fill="#fff0f2"/>
+        <path d="M168 88c0-9 5-13 12-13s12 4 12 13c0 6-3 9-4 14-1 4-2 7-4 7s-2-6-4-6-2 6-4 6-3-3-4-7c-1-5-4-8-4-14z" fill="none" stroke="#96294e" stroke-width="2"/>
+        <text x="180" y="138" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#341d26">Pré-agendamento</text>
+        <rect x="106" y="156" width="66" height="24" rx="12" fill="#96294e"/>
+        <text x="139" y="172" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#fff">Avaliação</text>
+        <rect x="180" y="156" width="72" height="24" rx="12" fill="#fff6f4" stroke="#e4c6cb"/>
+        <text x="216" y="172" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#341d26">Limpeza</text>
+        <rect x="106" y="196" width="146" height="8" rx="4" fill="#f3dfe3"/>
+        <rect x="106" y="214" width="118" height="8" rx="4" fill="#f3dfe3"/>
+        <rect x="106" y="236" width="146" height="18" rx="9" fill="#341d26"/>
+        <text x="180" y="249" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#fff">Pronto para o WhatsApp</text>
+      </svg>
+      <figcaption>Foto ilustrativa — substituível pelas suas fotos reais</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Simples em 3 passos</h2>
+    <div class="grid">
+      <div class="card"><svg class="icon"><use href="#i-list"/></svg><h3>1. Escolha o motivo</h3><p>Avaliação, limpeza, urgência ou outro cuidado.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>2. Indique mês e dia</h3><p>Selecione o mês, o melhor dia ou uma data específica.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>3. Confirme pelo WhatsApp</h3><p>A clínica retorna confirmando a disponibilidade na agenda.</p></div>
+    </div>
+  </section>
+
+  <section id="cuidados">
+    <h2>Cuidados de exemplo</h2>
+    <p>Toque em uma opção para já marcar no formulário abaixo.</p>
+    <div class="grid grid-cuidados">
+      <button type="button" class="card" data-chip="Avaliação">
+        <svg class="icon"><use href="#i-spark"/></svg>
+        <h3>Avaliação</h3>
+        <p>Conversa inicial e orientação personalizada.</p>
+        <span class="badge">A confirmar</span>
+      </button>
+      <button type="button" class="card" data-chip="Limpeza">
+        <svg class="icon"><use href="#i-check"/></svg>
+        <h3>Limpeza</h3>
+        <p>Prevenção e manutenção da saúde bucal.</p>
+        <span class="badge">A confirmar</span>
+      </button>
+      <button type="button" class="card" data-chip="Dor ou urgência">
+        <svg class="icon"><use href="#i-chat"/></svg>
+        <h3>Dor ou urgência</h3>
+        <p>Quando você precisa de atenção mais rápida.</p>
+        <span class="badge">Prioridade a confirmar</span>
+      </button>
+      <button type="button" class="card" data-chip="Outro">
+        <svg class="icon"><use href="#i-list"/></svg>
+        <h3>Outro</h3>
+        <p>Dúvidas ou tratamentos específicos.</p>
+        <span class="badge">Preço a confirmar</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="agendar">
+    <h2>Monte seu pré-agendamento</h2>
+    <div class="dos">
+      <form id="f" class="editorial">
+        <fieldset>
+          <legend>Motivo</legend>
+          <div class="chips">
+            <label><input type="radio" name="motivo" value="Avaliação" checked><span>Avaliação</span></label>
+            <label><input type="radio" name="motivo" value="Limpeza"><span>Limpeza</span></label>
+            <label><input type="radio" name="motivo" value="Dor ou urgência"><span>Dor ou urgência</span></label>
+            <label><input type="radio" name="motivo" value="Outro"><span>Outro</span></label>
+          </div>
+        </fieldset>
+        <p id="alerta" role="alert" hidden>Atenção: com dificuldade para respirar ou engolir, inchaço que aumenta ou sangramento que não para, procure um pronto-socorro ou ligue 192 (SAMU).</p>
+        <label>Seu nome<input name="nome" required pattern=".*\S.*" autocomplete="name"></label>
+        <div class="campos">
+          <label>Mês preferido
+            <select name="mes" id="mes">
+              <option value="Qualquer mês">Qualquer mês</option>
+            </select>
+          </label>
+          <label>Turno preferido
+            <select name="turno">
+              <option>Qualquer</option>
+              <option>Manhã</option>
+              <option>Tarde</option>
+            </select>
+          </label>
+        </div>
+        <fieldset>
+          <legend>Dia da semana preferido</legend>
+          <div class="chips">
+            <label><input type="radio" name="dia" value="Qualquer dia" checked><span>Qualquer dia</span></label>
+            <label><input type="radio" name="dia" value="Segunda-feira"><span>Segunda</span></label>
+            <label><input type="radio" name="dia" value="Terça-feira"><span>Terça</span></label>
+            <label><input type="radio" name="dia" value="Quarta-feira"><span>Quarta</span></label>
+            <label><input type="radio" name="dia" value="Quinta-feira"><span>Quinta</span></label>
+            <label><input type="radio" name="dia" value="Sexta-feira"><span>Sexta</span></label>
+          </div>
+        </fieldset>
+        <label>Data específica (opcional)<input name="data" type="date"></label>
+        <label>Observação (opcional)<textarea name="obs" rows="2" placeholder="Se quiser, conte alguma preferência ou dúvida"></textarea></label>
+      </form>
+      <aside class="ticket cartao-previa">
+        <h3>Prévia da mensagem</h3>
+        <pre id="previa"></pre>
+        <p class="nota">Opções ilustrativas. Serviços, dias e horários a confirmar.</p>
+        <button class="btn" form="f"><svg class="icon"><use href="#i-chat"/></svg>Enviar pelo WhatsApp</button>
+        <button type="button" class="btn ghost" id="btnCopiar"><svg class="icon"><use href="#i-copy"/></svg>Copiar mensagem</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="localizacao" class="grid">
+    <div class="card">
+      <svg class="icon"><use href="#i-pin"/></svg>
+      <h3>Onde estamos</h3>
+      <p>Floresta, Joinville - SC</p>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Clinica+Dentaria+May+Floresta+Joinville">Abrir no Google Maps</a>
+    </div>
+    <div class="card">
+      <svg class="icon"><use href="#i-chat"/></svg>
+      <h3>Fale com a clínica</h3>
+      <p>WhatsApp: (47) 98817-6563. Horários a confirmar.</p>
+      <a class="btn" href="https://wa.me/5547988176563"><svg class="icon"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
+    </div>
+    <div class="card">
+      <svg class="icon"><use href="#i-check"/></svg>
+      <h3>Espaço da clínica</h3>
+      <p>Área pronta para suas avaliações do Google e fotos reais do consultório.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dúvidas frequentes</h2>
+    <details><summary>O horário fica marcado automaticamente?</summary><p>Não. O pré-agendamento envia sua preferência e a clínica confirma o horário real pelo WhatsApp.</p></details>
+    <details><summary>Não sei exatamente qual procedimento preciso. Tudo bem?</summary><p>Sim. Selecione Avaliação e escreva sua dúvida na observação para receber orientação da equipe.</p></details>
+    <details><summary>Qual é o valor da consulta?</summary><p>Os valores são confirmados diretamente pela clínica no atendimento.</p></details>
+  </section>
 </main>
-<footer>Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+
+<footer class="wrap">Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+<a class="btn wa" href="https://wa.me/5547988176563" aria-label="Falar pelo WhatsApp"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+<div id="toast" role="status"></div>
+
+<script src="../../assets/demo.js"></script>
 <script>
-const f=document.querySelector('form');
-const v=n=>f.elements[n].value.trim();
-f.onchange=()=>alerta.hidden=v('motivo')!=='Dor ou urgência';
-f.onsubmit=e=>{e.preventDefault();location.href='https://wa.me/5547988176563?text='+encodeURIComponent(`Olá! Gostaria de fazer um pré-agendamento.\nNome: ${v('nome')}\nMotivo: ${v('motivo')}\nDia preferido: ${v('dia')}\nTurno: ${v('turno')}\nObservação: ${v('obs')||'Nenhuma'}`)};
+const form = document.getElementById('f');
+const alerta = document.getElementById('alerta');
+const previa = document.getElementById('previa');
+const mesSelect = document.getElementById('mes');
+const btnCopiar = document.getElementById('btnCopiar');
+const cartoes = document.querySelectorAll('[data-chip]');
+const val = n => (form.elements[n].value || '').trim();
+
+// Preenche os próximos 12 meses automaticamente em PT-BR
+const fmtMes = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });
+const formatarMes = ref => {
+  const bruto = fmtMes.format(ref);
+  return bruto.charAt(0).toUpperCase() + bruto.slice(1);
+};
+const agora = new Date();
+for (let i = 0; i < 12; i++) {
+  const rotulo = formatarMes(new Date(agora.getFullYear(), agora.getMonth() + i, 1));
+  const opt = document.createElement('option');
+  opt.value = rotulo;
+  opt.textContent = rotulo;
+  mesSelect.append(opt);
+}
+
+// Sincroniza o mês quando o paciente escolhe uma data exata
+form.elements.data.addEventListener('change', () => {
+  const dataVal = val('data');
+  if (!dataVal) return;
+  const [ano, mesNum] = dataVal.split('-').map(Number);
+  const rotulo = formatarMes(new Date(ano, mesNum - 1, 1));
+  if ([...mesSelect.options].some(o => o.value === rotulo)) {
+    mesSelect.value = rotulo;
+  }
+  atualizar();
+});
+
+const montarMensagem = () => [
+  'Olá, Clínica Dentária May! Gostaria de fazer um pré-agendamento:',
+  `Nome: ${val('nome') || 'A informar'}`,
+  `Motivo: ${val('motivo')}`,
+  `Mês preferido: ${val('mes')}`,
+  ...(val('data')
+    ? [`Data específica: ${fechaTexto(val('data'))}`]
+    : [`Dia da semana: ${val('dia')}`]),
+  `Turno: ${val('turno')}`,
+  `Observação: ${val('obs') || 'Nenhuma'}`
+].join('\n');
+
+function atualizar() {
+  previa.textContent = montarMensagem();
+  alerta.hidden = val('motivo') !== 'Dor ou urgência';
+  cartoes.forEach(t => t.setAttribute('aria-pressed', t.dataset.chip === val('motivo')));
+}
+
+cartoes.forEach(t => {
+  t.onclick = () => {
+    const alvo = [...form.elements.motivo].find(r => r.value === t.dataset.chip);
+    if (alvo) alvo.checked = true;
+    atualizar();
+    document.getElementById('agendar').scrollIntoView();
+  };
+});
+
+form.oninput = atualizar;
+form.onchange = atualizar;
+form.onsubmit = e => {
+  e.preventDefault();
+  location.href = 'https://wa.me/5547988176563?text=' + encodeURIComponent(montarMensagem());
+};
+btnCopiar.onclick = () => {
+  if (form.reportValidity()) copiar(montarMensagem(), 'Mensagem copiada!');
+};
+atualizar();
 </script>
 </body>
 </html>

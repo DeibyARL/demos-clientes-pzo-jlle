@@ -4,61 +4,178 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Bizcochitospzo | Demo</title>
+<title>Bizcochitospzo | Repostería por encargo en Puerto Ordaz</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link href="../../assets/demo.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--plum:#5b1e47;--pink:#ffdbe4}
-*{box-sizing:border-box}
-body{margin:0;background:var(--pink);color:var(--plum);font:1rem/1.5 ui-rounded,"Trebuchet MS",system-ui,sans-serif}
-header,main,footer{max-width:34rem;margin:auto;padding:1rem}
-header{text-align:center}
-h1{font-size:clamp(2rem,10vw,3.2rem);line-height:1;margin:1rem 0 .5rem}
-.cat button{display:flex;align-items:center;gap:1rem;width:100%;margin-bottom:.75rem;padding:.75rem;text-align:left;font:inherit;color:inherit;background:#fff;border:0;border-radius:3rem 1rem 1rem 3rem;cursor:pointer}
-.cat i{flex:none;width:5rem;height:5rem;border-radius:50%;background:repeating-linear-gradient(#f4a6b8 0 12px,#fff3c4 12px 22px)}
-.cat small{display:block;font-size:.75rem}
-form{background:#fff;padding:1rem;border-radius:1.5rem}
-label{display:block;margin-bottom:.75rem;font-weight:700}
-input,select,textarea{display:block;width:100%;font:inherit;padding:.7rem;border:2px solid #e7b9c8;border-radius:.7rem}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff3c4;padding:1rem;border:2px dashed var(--plum);font-size:.85rem}
-.ok{width:100%;font:inherit;font-weight:700;padding:1rem;border:0;border-radius:2rem;background:var(--plum);color:#fff;cursor:pointer}
-footer{font-size:.8rem}
+:root {
+  --bg: #fff3e6;
+  --fg: #4a1c33;
+  --card: #fffdf9;
+  --line: #efc9b2;
+  --accent: #b81f55;
+  --accent-fg: #fff;
+  --soft: #ffd59e;
+  --radius: 1.4rem;
+  --pill: 3rem;
+  --display: Fredoka, system-ui, sans-serif;
+  --body: Nunito, system-ui, sans-serif;
+}
+.dulce {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  border-radius: 1rem;
+  background: #ffe3e9;
+}
+#catalogo .card:nth-child(even) .dulce { background: #ffedc7; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="torta" viewBox="0 0 64 64"><path fill="#f783ac" d="M10 34h44v20H10z"/><path fill="#fff" d="M10 34h44v6q-5 8-11 0-5 8-11 0-5 8-11 0-5 8-11 0z"/><path stroke="#4a1c33" stroke-width="3" d="M32 34V22"/><circle cx="32" cy="17" r="4" fill="#f59f00"/></symbol>
+  <symbol id="bizcocho" viewBox="0 0 64 64"><rect x="10" y="24" width="44" height="28" rx="8" fill="#e8a14a"/><path fill="#7a3b1d" d="M10 32q0-8 8-8h28q8 0 8 8-6 8-11 1-6 9-11 0-6 9-11 0-5 6-11-1z"/></symbol>
+  <symbol id="ponque" viewBox="0 0 64 64"><path fill="#c2703d" d="M18 36h28l-4 20H22z"/><path fill="#f783ac" d="M16 36q-4-10 9-12 0-11 13-8 10 1 9 9 9 3 1 11z"/><circle cx="33" cy="12" r="5" fill="#b81f55"/></symbol>
+  <symbol id="vaso" viewBox="0 0 64 64"><path fill="#fff" stroke="#4a1c33" stroke-width="2" d="M18 18h28l-5 38H23z"/><path fill="#f59f00" d="M21 40h22l-2 14H23z"/><path fill="#f783ac" d="M19 28h26l-2 12H21z"/></symbol>
+</svg>
+
 <header>
-<h1>Bizcochitospzo</h1>
-<p>Repostería por encargo en Puerto Ordaz. Elige, completa y envía.</p>
+  <div class="wrap">
+    <span class="marca">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#b81f55"/><text x="21" y="27" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#fff">bz</text></svg>
+      Bizcochitospzo
+    </span>
+    <nav>
+      <a href="#dulces">Dulces</a>
+      <a href="#encargo">Encargo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn" href="#encargo">Encargar</a>
+  </div>
 </header>
+
 <main>
-<h2>Catálogo de ejemplo</h2>
-<div class="cat">
-<button type="button" data-p="Torta de celebración"><i></i><span><b>Torta de celebración</b><small>Precio a confirmar</small><small>Foto ilustrativa — reemplazable por tus fotos reales</small></span></button>
-<button type="button" data-p="Bizcochitos"><i></i><span><b>Bizcochitos</b><small>Precio a confirmar</small><small>Foto ilustrativa — reemplazable por tus fotos reales</small></span></button>
-<button type="button" data-p="Postre para compartir"><i></i><span><b>Postre para compartir</b><small>Precio a confirmar</small><small>Foto ilustrativa — reemplazable por tus fotos reales</small></span></button>
-</div>
-<form>
-<h2>Tu encargo</h2>
-<label>Tu nombre<input name="n" required></label>
-<label>Producto<select name="p"><option>Torta de celebración</option><option>Bizcochitos</option><option>Postre para compartir</option></select></label>
-<label>Porciones o unidades<input name="q" type="number" min="1" required></label>
-<label>Fecha deseada<input name="dia" type="date" required></label>
-<label>Sabor o detalles<textarea name="d" rows="2"></textarea></label>
-<p>Así llegará el pedido:</p>
-<pre id="tk"></pre>
-<button class="ok">Enviar pedido por WhatsApp</button>
-<p>La fecha y el precio quedan por confirmar.</p>
-</form>
+  <section class="hero">
+    <div>
+      <span class="badge">Puerto Ordaz</span>
+      <h1>Tu antojo, encargado sin enredos.</h1>
+      <p>Elige el dulce, indica la fecha y envía todo en un solo mensaje. Te responde una persona.</p>
+      <div class="acciones">
+        <a class="btn" href="#encargo"><svg class="icon"><use href="#i-chat"/></svg>Armar encargo</a>
+        <a class="btn ghost" href="#dulces">Ver dulces</a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 400 340" role="img" aria-label="Ilustración de una torta de dos pisos">
+        <circle cx="200" cy="170" r="165" fill="#ffd59e"/>
+        <ellipse cx="200" cy="288" rx="145" ry="18" fill="#fff"/>
+        <rect x="88" y="196" width="224" height="88" rx="16" fill="#f783ac"/>
+        <path fill="#b81f55" d="M88 212q0-16 16-16h192q16 0 16 16-14 34-28 2-16 40-34 0-14 26-28 0-18 44-36 0-14 24-28 0-16 36-34 0-18 26-36-2z"/>
+        <rect x="122" y="128" width="156" height="68" rx="14" fill="#fff1c9"/>
+        <path fill="#fff" d="M122 142q0-14 14-14h128q14 0 14 14-12 26-26 1-13 30-26 0-13 20-26 0-13 30-26 0-13 20-26 0-12 24-26-1z"/>
+        <path stroke="#4a1c33" stroke-width="7" d="M165 128V92M200 128V80M235 128V92"/>
+        <g fill="#f59f00"><circle cx="165" cy="80" r="9"/><circle cx="200" cy="68" r="9"/><circle cx="235" cy="80" r="9"/></g>
+        <path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M120 250l12 6M165 265l4-12M215 248l12-4M262 268l8-10M55 110l14 8M335 100l-10 12M340 220h14"/>
+      </svg>
+      <figcaption>Foto ilustrativa — reemplazable por tus fotos reales</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Tres pasos y listo</h2>
+    <div class="grid">
+      <div class="card"><svg class="icon"><use href="#i-list"/></svg><h3>1. Elige</h3><p>Escoge el dulce que quieres.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>2. Completa</h3><p>Porciones, fecha y detalles.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>3. Coordina</h3><p>Envía y recibe precio y disponibilidad.</p></div>
+    </div>
+  </section>
+
+  <section id="dulces">
+    <h2>¿Qué se te antoja?</h2>
+    <p>Catálogo de ejemplo. Toca un dulce para sumarlo a tu ticket.</p>
+    <div class="grid" id="catalogo">
+      <button type="button" class="card" data-p="Torta de celebración"><svg class="dulce"><use href="#torta"/></svg><h3>Torta de celebración</h3><p>Para tus fechas especiales.</p><span class="badge">Precio a confirmar</span></button>
+      <button type="button" class="card" data-p="Bizcochitos"><svg class="dulce"><use href="#bizcocho"/></svg><h3>Bizcochitos</h3><p>Para la merienda o regalar.</p><span class="badge">Precio a confirmar</span></button>
+      <button type="button" class="card" data-p="Ponquesitos"><svg class="dulce"><use href="#ponque"/></svg><h3>Ponquesitos</h3><p>Porciones individuales.</p><span class="badge">Precio a confirmar</span></button>
+      <button type="button" class="card" data-p="Postre para compartir"><svg class="dulce"><use href="#vaso"/></svg><h3>Postre para compartir</h3><p>Para reuniones.</p><span class="badge">Precio a confirmar</span></button>
+    </div>
+    <p class="nota">Foto ilustrativa — reemplazable por tus fotos reales</p>
+  </section>
+
+  <section id="encargo">
+    <h2>Arma tu ticket</h2>
+    <div class="dos">
+      <form id="f">
+        <label>Tu nombre<input name="nombre" required pattern=".*\S.*" autocomplete="name"></label>
+        <label>Producto<select name="producto"><option>Torta de celebración</option><option>Bizcochitos</option><option>Ponquesitos</option><option>Postre para compartir</option></select></label>
+        <label>Porciones o unidades<input name="porciones" type="number" min="1" required></label>
+        <label>Fecha deseada<input name="fecha" type="date" required></label>
+        <label>Sabor o detalles<textarea name="detalles" rows="3"></textarea></label>
+        <button class="btn"><svg class="icon"><use href="#i-chat"/></svg>Enviar por WhatsApp</button>
+      </form>
+      <aside class="ticket">
+        <h3>Tu pedido</h3>
+        <pre id="previa"></pre>
+        <button type="button" class="btn ghost" id="btnCopiar">Copiar pedido</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="contacto" class="grid">
+    <div class="card"><svg class="icon"><use href="#i-pin"/></svg><h3>Puerto Ordaz</h3><p>Dirección, retiro y entregas por confirmar.</p><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bizcochitospzo+Puerto+Ordaz">Buscar en Google Maps</a></div>
+    <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>Hablemos</h3><p>Resuelve tus dudas por chat.</p><a class="btn" href="https://wa.me/584120955502">Escribir al 0412-0955502</a></div>
+    <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>Tus clientes, tus fotos</h3><p>Espacio listo para tus reseñas de Google y tu portafolio real.</p></div>
+  </section>
+
+  <section>
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿El pedido queda confirmado al enviarlo?</summary><p>No. Se confirma cuando te respondan con precio y disponibilidad.</p></details>
+    <details><summary>¿Con cuánta anticipación debo encargar?</summary><p>Está por confirmar. Indica tu fecha y consulta si hay cupo.</p></details>
+    <details><summary>¿Puedo pedir un sabor o diseño especial?</summary><p>Descríbelo en los detalles. La disponibilidad se confirma por chat.</p></details>
+  </section>
 </main>
-<footer>Demostración no oficial creada por Deiby Rangel con datos públicos. Productos e imágenes de ejemplo. Esta página no guarda datos.</footer>
+
+<footer class="wrap">Demostración no oficial creada por Deiby Rangel con datos públicos. Productos e imágenes de ejemplo. Esta página no guarda datos.</footer>
+<a class="btn wa" href="https://wa.me/584120955502" aria-label="Escribir por WhatsApp"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+<div id="toast" role="status"></div>
+
+<script src="../../assets/demo.js"></script>
 <script>
-const f=document.querySelector('form');
-const hoy=new Date();hoy.setMinutes(hoy.getMinutes()-hoy.getTimezoneOffset());
-f.dia.min=hoy.toISOString().slice(0,10);
-const msg=()=>`¡Hola! Quiero hacer un encargo.\nNombre: ${f.n.value}\nProducto: ${f.p.value}\nPorciones/unidades: ${f.q.value}\nFecha: ${f.dia.value.split('-').reverse().join('/')}\nDetalles: ${f.d.value||'Sin detalles'}`;
-const ver=()=>tk.textContent=msg();
-f.oninput=ver;
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{f.p.value=b.dataset.p;ver();f.scrollIntoView({behavior:'smooth'})});
-f.onsubmit=e=>{e.preventDefault();location.href='https://wa.me/584120955502?text='+encodeURIComponent(msg())};
-ver();
+const f = document.getElementById('f');
+const v = n => f.elements[n].value.trim();
+const tarjetas = document.querySelectorAll('[data-p]');
+
+const mensaje = () => [
+  '¡Hola! Quiero hacer un encargo.',
+  `Nombre: ${v('nombre') || 'Por indicar'}`,
+  `Producto: ${v('producto')}`,
+  `Porciones/unidades: ${v('porciones') || 'Por indicar'}`,
+  `Fecha: ${fechaTexto(v('fecha'))}`,
+  `Detalles: ${v('detalles') || 'Sin detalles'}`
+].join('\n');
+
+function pintar() {
+  previa.textContent = mensaje();
+  tarjetas.forEach(t => t.setAttribute('aria-pressed', t.dataset.p === v('producto')));
+}
+
+tarjetas.forEach(t => {
+  t.onclick = () => {
+    f.elements.producto.value = t.dataset.p;
+    pintar();
+    document.getElementById('encargo').scrollIntoView();
+  };
+});
+
+f.oninput = pintar;
+f.onsubmit = e => {
+  e.preventDefault();
+  location.href = 'https://wa.me/584120955502?text=' + encodeURIComponent(mensaje());
+};
+btnCopiar.onclick = () => {
+  if (f.reportValidity()) copiar(mensaje());
+};
+pintar();
 </script>
 </body>
 </html>

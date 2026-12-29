@@ -4,55 +4,436 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>OD. Yorsenia Morales | Demo</title>
+<title>OD. Yorsenia Morales | Odontología en Puerto Ordaz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#10333a;--teal:#0b6e75;--mint:#e4f3f1}
-*{box-sizing:border-box}
-body{margin:0;background:#fbfefe;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
-header,main,footer{max-width:34rem;margin:auto;padding:1.25rem}
-h1{font-size:clamp(2rem,9vw,2.8rem);line-height:1.1;font-weight:300;margin:.5rem 0}
-.foto{height:10rem;border-radius:8rem 8rem 1rem 1rem;background:linear-gradient(160deg,var(--mint),#add9d6);display:flex;align-items:end;justify-content:center;text-align:center;padding:.75rem;font-size:.75rem}
-fieldset{border:0;padding:0;margin:0 0 1rem}
-legend{font-size:1.25rem;font-weight:700;margin-bottom:.6rem}
-fieldset label{display:flex;gap:.75rem;padding:.9rem;margin-bottom:.5rem;border:2px solid #bcd9d7;border-radius:.8rem;cursor:pointer}
-fieldset label:has(:checked){border-color:var(--teal);background:var(--mint)}
-.campo{display:block;margin-bottom:.8rem}
-.campo>*{display:block;width:100%;font:inherit;padding:.7rem;border:1px solid #8fb8b5;border-radius:.5rem}
-button{width:100%;font:inherit;font-weight:700;padding:1rem;border:0;border-radius:2rem;background:var(--teal);color:#fff;cursor:pointer}
-a{color:var(--teal)}
-#al{color:#a92f24;font-weight:600}
-footer{font-size:.8rem;color:#47656a}
+:root {
+  --crema: #f7f2e9;
+  --petroleo: #123f45;
+  --salvia: #b9ccb9;
+  --blanco: #fffdf9;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--petroleo);
+  font: 1rem/1.65 Manrope, system-ui, sans-serif;
+}
+h1, h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.05;
+}
+h1 {
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  margin: 1rem 0;
+}
+h2 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+h3 {
+  margin: .5rem 0;
+}
+a {
+  color: inherit;
+}
+.wrap, section {
+  max-width: 1120px;
+  margin: auto;
+  padding: 2.5rem 1.25rem;
+}
+.icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #f7f2e9f2;
+  border-bottom: 1px solid var(--salvia);
+}
+header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: .7rem;
+}
+nav {
+  display: flex;
+  gap: 1.25rem;
+  font-size: .9rem;
+}
+.marca {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  font-weight: 800;
+}
+.btn {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  padding: .8rem 1.3rem;
+  border: 1px solid var(--petroleo);
+  border-radius: 3rem;
+  background: var(--petroleo);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.claro {
+  background: transparent;
+  color: var(--petroleo);
+}
+.badge {
+  display: inline-block;
+  padding: .2rem .8rem;
+  border-radius: 2rem;
+  background: var(--salvia);
+  font-size: .8rem;
+}
+.hero, .dos {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+.arco {
+  position: relative;
+  padding: 2rem 1rem 1rem;
+  border-radius: 14rem 14rem 2rem 2rem;
+  background: linear-gradient(165deg, var(--salvia), #e8ddc9);
+  text-align: center;
+}
+.arco svg.diente {
+  width: 45%;
+  fill: var(--blanco);
+  stroke: var(--petroleo);
+  stroke-width: 1.5;
+}
+.burbuja {
+  max-width: 17rem;
+  margin: -1rem auto 1rem;
+  padding: 1rem;
+  position: relative;
+  border-radius: 1.2rem 1.2rem .2rem 1.2rem;
+  background: var(--blanco);
+  box-shadow: 0 1rem 2rem #123f4526;
+  text-align: left;
+  font-size: .85rem;
+}
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+.card {
+  padding: 1.5rem;
+  border: 1px solid #d8d3c4;
+  border-radius: 1.5rem;
+  background: var(--blanco);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+button.card {
+  cursor: pointer;
+}
+.card[aria-pressed="true"] {
+  border-color: var(--petroleo);
+  background: #e5eee2;
+}
+form label, form input, form select, form textarea {
+  display: block;
+  width: 100%;
+}
+form label {
+  margin-bottom: .9rem;
+  font-weight: 600;
+}
+input, select, textarea {
+  font: inherit;
+  padding: .75rem;
+  border: 1px solid #9db3a5;
+  border-radius: .7rem;
+  background: #fff;
+  color: inherit;
+}
+.recibo {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--petroleo);
+  color: #fff;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  border-top: 1px dashed var(--salvia);
+  padding-top: 1rem;
+}
+.recibo .btn {
+  border-color: var(--salvia);
+}
+#alerta {
+  padding: .75rem 1rem;
+  border-left: 4px solid #a4382c;
+  background: #fbe9e5;
+}
+details {
+  border-bottom: 1px solid var(--salvia);
+  padding: 1rem 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+footer {
+  padding-bottom: 6rem;
+  font-size: .8rem;
+}
+.wa {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 6;
+  box-shadow: 0 .5rem 1.5rem #0004;
+}
+#toast {
+  position: fixed;
+  left: 1rem;
+  bottom: 5rem;
+  z-index: 7;
+  background: #000d;
+  color: #fff;
+  padding: .7rem 1rem;
+  border-radius: .7rem;
+}
+#toast:empty {
+  display: none;
+}
+.rv {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: .6s;
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+@media (min-width: 800px) {
+  .hero {
+    grid-template-columns: 1.2fr .8fr;
+  }
+  .dos {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+}
+@media (max-width: 600px) {
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
 </style>
 </head>
 <body>
+<svg hidden>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
+
 <header>
-<p>C.C. Chilemex, Piso 2, local L3, Puerto Ordaz</p>
-<h1>OD. Yorsenia Morales</h1>
-<p>Cuéntanos qué necesitas y envía tu solicitud por WhatsApp.</p>
-<div class="foto">Foto ilustrativa — reemplazable por tus fotos reales</div>
+  <div class="wrap">
+    <span class="marca">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#123f45"/><text x="21" y="27" text-anchor="middle" font-family="Georgia" font-size="17" fill="#f7f2e9">YM</text></svg>
+      OD. Yorsenia Morales
+    </span>
+    <nav>
+      <a href="#servicios">Motivos</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="btn" href="#agendar">Agendar</a>
+  </div>
 </header>
+
 <main>
-<form>
-<fieldset>
-<legend>¿Cómo podemos ayudarte?</legend>
-<label><input type="radio" name="m" value="URGENCIA" required><span><b>Urgencia</b><br>Dolor o molestia que no puede esperar</span></label>
-<label><input type="radio" name="m" value="CITA"><span><b>Cita</b><br>Quiero agendar una consulta</span></label>
-<label><input type="radio" name="m" value="CONSULTA DE PRECIO"><span><b>Precio</b><br>Quiero saber cuánto cuesta un tratamiento</span></label>
-</fieldset>
-<p id="al" role="alert" hidden>Si te cuesta respirar o tragar, la hinchazón avanza o el sangrado no para, acude de inmediato a emergencias.</p>
-<label class="campo">Tu nombre<input name="n" required autocomplete="name"></label>
-<label class="campo">Describe brevemente lo que necesitas<textarea name="d" rows="3" required></textarea></label>
-<label class="campo">Turno preferido<select name="t"><option>Cualquiera</option><option>Mañana</option><option>Tarde</option></select></label>
-<button>Continuar en WhatsApp</button>
-</form>
-<p>Servicios, precios y horarios: a confirmar.</p>
-<p><a href="https://wa.me/584140856952">Escribir directo al 0414-0856952</a></p>
+  <section class="hero">
+    <div>
+      <span class="badge">C.C. Chilemex, Puerto Ordaz</span>
+      <h1>Tu consulta empieza con calma.</h1>
+      <p>Cuenta qué necesitas en menos pasos. Tu mensaje llega ordenado y te responde una persona, no un bot.</p>
+      <a class="btn" href="#agendar"><svg class="icon"><use href="#cal"/></svg>Solicitar cita</a>
+      <a class="btn claro" href="#servicios">Ver motivos</a>
+    </div>
+    <div class="arco">
+      <svg class="diente" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6c5 0 7 3 12 3s7-3 12-3c9 0 13 9 11 18-1 6-5 9-6 16-1 8-2 18-7 18s-4-16-10-16-5 16-10 16-6-10-7-18c-1-7-5-10-6-16C7 15 11 6 20 6z"/></svg>
+      <div class="burbuja"><b>Ejemplo de mensaje</b><br>[CITA] Hola, quisiera agendar una evaluación en el turno de la mañana.</div>
+      <small>Foto ilustrativa — reemplazable por tus fotos reales</small>
+    </div>
+  </section>
+
+  <section>
+    <h2>Así de sencillo</h2>
+    <div class="grid">
+      <div class="card"><svg class="icon"><use href="#check"/></svg><h3>1. Elige tu motivo</h3><p>Cita, urgencia o consulta de precio.</p></div>
+      <div class="card"><svg class="icon"><use href="#chat"/></svg><h3>2. Revisa el mensaje</h3><p>Lo ves completo antes de enviarlo.</p></div>
+      <div class="card"><svg class="icon"><use href="#cal"/></svg><h3>3. Espera la confirmación</h3><p>El consultorio confirma día y hora por WhatsApp.</p></div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <h2>¿En qué podemos ayudarte?</h2>
+    <p>Toca una opción. Son ejemplos de servicios.</p>
+    <div class="grid">
+      <button class="card" data-s="Evaluación" data-m="CITA" aria-pressed="false"><h3>Evaluación</h3><p>Para una primera revisión.</p><span class="badge">A confirmar</span></button>
+      <button class="card" data-s="Limpieza dental" data-m="CITA" aria-pressed="false"><h3>Limpieza dental</h3><p>Cuidado y prevención.</p><span class="badge">A confirmar</span></button>
+      <button class="card" data-s="Dolor o molestia" data-m="URGENCIA" aria-pressed="false"><h3>Dolor o molestia</h3><p>Cuando no quieres esperar.</p><span class="badge">A confirmar</span></button>
+      <button class="card" data-s="Otro tratamiento" data-m="CONSULTA DE PRECIO" aria-pressed="false"><h3>Otro tratamiento</h3><p>Pregunta por lo que necesitas.</p><span class="badge">Precio a confirmar</span></button>
+    </div>
+  </section>
+
+  <section id="agendar">
+    <h2>Prepara tu solicitud</h2>
+    <div class="dos">
+      <form id="f">
+        <label>Motivo
+          <select name="motivo"><option>CITA</option><option>URGENCIA</option><option>CONSULTA DE PRECIO</option></select>
+        </label>
+        <p id="alerta" role="alert" hidden>Si te cuesta respirar o tragar, la hinchazón avanza o el sangrado no se detiene, llama al 911 o acude a emergencias. No esperes respuesta por WhatsApp.</p>
+        <label>Servicio
+          <select name="servicio"><option>Por definir</option><option>Evaluación</option><option>Limpieza dental</option><option>Dolor o molestia</option><option>Otro tratamiento</option></select>
+        </label>
+        <label>Tu nombre<input name="nombre" required pattern=".*\S.*" autocomplete="name"></label>
+        <label>Día preferido (opcional)<input name="dia" type="date"></label>
+        <label>Turno<select name="turno"><option>Cualquiera</option><option>Mañana</option><option>Tarde</option></select></label>
+        <label>Detalles (opcional)<textarea name="detalle" rows="3"></textarea></label>
+        <button class="btn"><svg class="icon"><use href="#chat"/></svg>Enviar por WhatsApp</button>
+      </form>
+      <aside class="recibo">
+        <b>Tu mensaje</b>
+        <pre id="previa"></pre>
+        <button class="btn" type="button" id="copiar">Copiar mensaje</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="grid">
+    <div class="card">
+      <svg class="icon"><use href="#pin"/></svg>
+      <h3>Dónde estamos</h3>
+      <p>C.C. Chilemex, Piso 2, local L3, Puerto Ordaz</p>
+      <a class="btn claro" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=C.C.+Chilemex+Puerto+Ordaz">Abrir en Google Maps</a>
+    </div>
+    <div class="card">
+      <h3>Contacto</h3>
+      <p>0414-0856952. Horarios a confirmar.</p>
+      <a class="btn" href="https://wa.me/584140856952">Escribir por WhatsApp</a>
+    </div>
+    <div class="card">
+      <h3>Tu consultorio, en tus palabras</h3>
+      <p>Espacio para tus reseñas de Google y fotos reales.</p>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿La cita queda confirmada al enviar?</summary><p>No. Queda confirmada cuando el consultorio te responde con día y hora.</p></details>
+    <details><summary>¿Cuánto cuesta un tratamiento?</summary><p>El precio está por confirmar. Envía tu consulta indicando el tratamiento.</p></details>
+    <details><summary>¿Qué hago si tengo dolor fuerte?</summary><p>Elige el motivo URGENCIA. Si hay dificultad para respirar o tragar, llama al 911.</p></details>
+  </section>
 </main>
-<footer>Demostración no oficial creada por Deiby Rangel con datos públicos. Imágenes ilustrativas. Esta página no guarda datos: solo prepara el mensaje.</footer>
+
+<footer class="wrap">Demostración no oficial creada por Deiby Rangel con datos públicos. Imágenes ilustrativas. Esta página no guarda datos.</footer>
+<a class="btn wa" href="https://wa.me/584140856952" aria-label="Escribir por WhatsApp"><svg class="icon"><use href="#chat"/></svg>WhatsApp</a>
+<div id="toast" role="status"></div>
+
 <script>
-const f=document.querySelector('form');
-f.onchange=()=>al.hidden=f.m.value!=='URGENCIA';
-f.onsubmit=e=>{e.preventDefault();location.href='https://wa.me/584140856952?text='+encodeURIComponent(`[${f.m.value}] Hola, Od. Yorsenia. Soy ${f.n.value}.\nMotivo: ${f.d.value}\nTurno preferido: ${f.t.value}`)};
+const form = document.getElementById('f');
+const campo = n => form.elements[n].value.trim();
+const tarjetas = document.querySelectorAll('[data-s]');
+
+const mensaje = () => [
+  `[${campo('motivo')}] Hola, Od. Yorsenia.`,
+  `Nombre: ${campo('nombre') || '(tu nombre)'}`,
+  `Servicio: ${campo('servicio')}`,
+  `Día preferido: ${campo('dia').split('-').reverse().join('/') || 'Por coordinar'}`,
+  `Turno: ${campo('turno')}`,
+  `Detalles: ${campo('detalle') || 'Sin detalles'}`
+].join('\n');
+
+function pintar() {
+  previa.textContent = mensaje();
+  alerta.hidden = campo('motivo') !== 'URGENCIA';
+  tarjetas.forEach(t => t.setAttribute('aria-pressed', t.dataset.s === campo('servicio')));
+}
+
+tarjetas.forEach(t => {
+  t.onclick = () => {
+    form.elements.servicio.value = t.dataset.s;
+    form.elements.motivo.value = t.dataset.m;
+    pintar();
+    document.getElementById('agendar').scrollIntoView();
+  };
+});
+
+const hoy = new Date();
+hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+form.elements.dia.min = hoy.toISOString().slice(0, 10);
+form.oninput = pintar;
+form.onsubmit = e => {
+  e.preventDefault();
+  location.href = 'https://wa.me/584140856952?text=' + encodeURIComponent(mensaje());
+};
+
+let reloj;
+copiar.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(mensaje());
+    toast.textContent = 'Mensaje copiado';
+  } catch {
+    toast.textContent = 'No se pudo copiar. Mantén presionado el texto para copiarlo.';
+  }
+  clearTimeout(reloj);
+  reloj = setTimeout(() => toast.textContent = '', 3000);
+};
+pintar();
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entradas => entradas.forEach(x => {
+    if (x.isIntersecting) {
+      x.target.classList.add('in');
+      io.unobserve(x.target);
+    }
+  }));
+  document.querySelectorAll('main section').forEach(s => {
+    s.classList.add('rv');
+    io.observe(s);
+  });
+}
 </script>
 </body>
 </html>

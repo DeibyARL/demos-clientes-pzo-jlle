@@ -4,89 +4,319 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Autorrepuestos Angulo | Propuesta</title>
+<title>Autorrepuestos Angulo | Propuesta de cotización</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="../../assets/demo.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--blue:#14307a;--red:#c8102e}
-*{box-sizing:border-box}
-body{margin:0;background:#eef1f7;color:#17203a;font:1rem/1.5 "Segoe UI",system-ui,sans-serif}
-header{background:var(--blue);color:#fff;border-top:.6rem solid var(--red);padding:1.5rem 1rem}
-header div,main,footer{max-width:44rem;margin:auto}
-h1{font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.1;margin:0}
-main,footer{padding:1rem}
-.foto{padding:2rem 1rem;text-align:center;font-size:.8rem;border:1px solid #8b9cc7;background:linear-gradient(#c9d3ea 1px,transparent 1px) 0 0/100% 1.2rem,linear-gradient(90deg,#c9d3ea 1px,transparent 1px) 0 0/1.2rem 100%,#fff}
-form{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));background:#fff;padding:1rem;border-bottom:4px solid var(--blue)}
-label{font-weight:600}
-input,select{display:block;width:100%;font:inherit;padding:.65rem;border:1px solid #8b9cc7;background:#fff}
-button{font:inherit;cursor:pointer;padding:.5rem .9rem;border:1px solid var(--blue);background:#fff;color:var(--blue)}
-form button{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;padding:.8rem}
-li{background:#fff;padding:.75rem;margin-bottom:.4rem}
-li button{margin-left:.75rem}
-aside{margin-top:2rem;border:2px solid var(--blue);padding:1rem;background:#fff}
-a{color:var(--blue)}
-footer{font-size:.8rem}
+:root {
+  color-scheme: light;
+  --bg: #f3f5f9;
+  --fg: #1c2331;
+  --card: #fff;
+  --line: #cbd3e2;
+  --accent: #15397f;
+  --accent-fg: #fff;
+  --soft: #dfe6f5;
+  --radius: .6rem;
+  --pill: .4rem;
+  --display: Archivo, system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, sans-serif;
+}
+header { border-top: 5px solid #b3202e; }
+fieldset {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+legend {
+  padding: 0 .4rem;
+  font-family: var(--display);
+  font-weight: 800;
+}
+.campos {
+  display: grid;
+  gap: 0 .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+}
+.resumen ul {
+  padding: 0;
+  list-style: none;
+}
+.resumen li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.resumen li span { overflow-wrap: anywhere; }
+.resumen li button {
+  padding: .35rem .7rem;
+  border: 1px solid #b3202e;
+  border-radius: var(--pill);
+  background: transparent;
+  color: #9c1b28;
+  font: inherit;
+  cursor: pointer;
+}
+.diagnostico {
+  display: grid;
+  gap: 2rem;
+  padding: 2rem 1.5rem;
+  border-radius: 1.2rem;
+  background: #222a38;
+  color: #fff;
+}
+.diagnostico ul {
+  padding: 0;
+  list-style: none;
+}
+.diagnostico li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .8rem 0;
+  border-bottom: 1px solid #46526a;
+}
+.estado {
+  padding: 0 .7rem;
+  border: 1px solid #9fb0d0;
+  border-radius: 2rem;
+  font-size: .8rem;
+}
+@media (min-width: 800px) {
+  .diagnostico { grid-template-columns: 1fr 1fr; }
+}
 </style>
 </head>
 <body>
 <header>
-<div>
-<h1>Autorrepuestos Angulo C.A.</h1>
-<p>Av. Principal, local 11-C, Urb. Guayana, Puerto Ordaz</p>
-<p>Propuesta conceptual de cotización rápida</p>
-</div>
+  <div class="wrap">
+    <span class="marca">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="8" fill="#15397f"/><path fill="#b3202e" d="M8 32h26v4H8z"/><text x="21" y="26" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="17" fill="#fff">AA</text></svg>
+      Autorrepuestos Angulo
+    </span>
+    <nav>
+      <a href="#solicitud">Cotizar</a>
+      <a href="#diagnostico">Revisión</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="btn" href="#solicitud">Cotizar</a>
+  </div>
 </header>
+
 <main>
-<div class="foto">Foto ilustrativa — reemplazable por tus fotos reales</div>
-<h2>Arma tu solicitud</h2>
-<form>
-<label>Marca<input name="marca" required pattern=".*\S.*"></label>
-<label>Modelo<input name="modelo" required pattern=".*\S.*"></label>
-<label>Año<input name="anio" type="number" min="1950" max="2027" required></label>
-<label>Pieza<input name="pieza" required pattern=".*\S.*"></label>
-<label>Lado<select name="lado"><option value="">No aplica</option><option>Delantero izquierdo</option><option>Delantero derecho</option><option>Trasero izquierdo</option><option>Trasero derecho</option><option>Izquierdo</option><option>Derecho</option></select></label>
-<button>Agregar al resumen</button>
-</form>
-<p id="aviso" role="status"></p>
-<h2>Resumen (<span id="num">0</span>)</h2>
-<ol id="lista"></ol>
-<p>Demostración: el resumen no se envía ni se guarda. Se borra al recargar. Precios y disponibilidad a confirmar.</p>
-<p><a href="https://autorepuestosangulo.com" target="_blank" rel="noopener">Visitar su sitio web actual</a></p>
-<aside>
-<h2>Revisión básica gratuita, solo con su autorización</h2>
-<p>Si el negocio lo autoriza por escrito, puedo revisar de forma pasiva:</p>
-<ul>
-<li>Si el sitio funciona con HTTPS.</li>
-<li>Qué cabeceras básicas de seguridad envía, como HSTS y X-Content-Type-Options.</li>
-</ul>
-<p>No se prueban contraseñas ni se intenta entrar al sistema. No se ha hecho esta revisión ni se afirma que el sitio tenga fallas.</p>
-</aside>
+  <section class="hero">
+    <div>
+      <span class="badge">Urb. Guayana, Puerto Ordaz</span>
+      <h1>Varias piezas, una sola solicitud.</h1>
+      <p>Propuesta conceptual: el cliente arma un resumen ordenado y sin piezas repetidas, para que el mostrador responda más rápido.</p>
+      <div class="acciones">
+        <a class="btn" href="#solicitud"><svg class="icon"><use href="#i-list"/></svg>Armar solicitud</a>
+        <a class="btn ghost" href="#diagnostico">Ver revisión gratuita</a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 400 300" role="img" aria-label="Ilustración de una pantalla de cotización de repuestos">
+        <rect x="6" y="10" width="388" height="280" rx="14" fill="#fff" stroke="#cbd3e2" stroke-width="2"/>
+        <path fill="#15397f" d="M6 24q0-14 14-14h360q14 0 14 14v24H6z"/>
+        <g fill="#fff"><circle cx="26" cy="29" r="5"/><circle cx="44" cy="29" r="5"/><circle cx="62" cy="29" r="5"/></g>
+        <rect x="22" y="66" width="164" height="208" rx="8" fill="#eef2fa"/>
+        <path d="M34 196q4-16 20-18l22-28q5-6 14-6h32q9 0 15 7l20 27q20 3 22 16v12H34zM84 176l14-20h32l15 20z" fill="none" stroke="#15397f" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="#222a38"><circle cx="62" cy="208" r="16"/><circle cx="150" cy="208" r="16"/></g>
+        <g fill="#eef2fa"><rect x="202" y="96" width="176" height="36" rx="6"/><rect x="202" y="142" width="176" height="36" rx="6"/></g>
+        <rect x="202" y="194" width="176" height="42" rx="6" fill="#fff" stroke="#b3202e" stroke-width="2"/>
+        <g fill="none" stroke="#15397f" stroke-width="3"><path d="m212 114 6 6 10-12M212 160l6 6 10-12"/></g>
+        <g stroke="#9aa8c4" stroke-width="7" stroke-linecap="round"><path d="M240 114h110M240 160h84"/></g>
+        <g font-family="sans-serif" font-size="14" fill="#1c2331"><text x="36" y="92">Vehículo</text><text x="202" y="82">Piezas</text><text x="214" y="220" fill="#9c1b28">Ya está en la lista</text></g>
+      </svg>
+      <figcaption>Foto ilustrativa — reemplazable por tus fotos reales</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Cómo funciona</h2>
+    <div class="grid">
+      <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>1. Indica el vehículo</h3><p>Marca, modelo y año se escriben una sola vez.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-list"/></svg><h3>2. Suma las piezas</h3><p>Las repetidas se detectan al momento.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>3. Copia el resumen</h3><p>Envíalo por el canal que la tienda indique.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Especialidades</h2>
+    <p>Categorías de ejemplo. Toca una para preparar la siguiente pieza.</p>
+    <div class="grid">
+      <button type="button" class="card" data-cat="Motor"><h3>Motor</h3><p>Componentes y empacaduras.</p><span class="badge">Precio y stock a confirmar</span></button>
+      <button type="button" class="card" data-cat="Frenos"><h3>Frenos</h3><p>Pastillas, discos y afines.</p><span class="badge">Precio y stock a confirmar</span></button>
+      <button type="button" class="card" data-cat="Suspensión"><h3>Suspensión</h3><p>Amortiguación y dirección.</p><span class="badge">Precio y stock a confirmar</span></button>
+      <button type="button" class="card" data-cat="Eléctrico"><h3>Eléctrico</h3><p>Encendido, luces y sensores.</p><span class="badge">Precio y stock a confirmar</span></button>
+    </div>
+  </section>
+
+  <section id="solicitud">
+    <h2>Arma tu solicitud</h2>
+    <div class="dos">
+      <form id="f">
+        <fieldset>
+          <legend>Vehículo</legend>
+          <div class="campos">
+            <label>Marca<input name="marca" required pattern=".*\S.*"></label>
+            <label>Modelo<input name="modelo" required pattern=".*\S.*"></label>
+            <label>Año<input name="anio" type="number" min="1950" max="2027" required></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Pieza</legend>
+          <label>Categoría
+            <select name="categoria"><option>Otra</option><option>Motor</option><option>Frenos</option><option>Suspensión</option><option>Eléctrico</option></select>
+          </label>
+          <label>Nombre de la pieza<input name="pieza" required pattern=".*\S.*"></label>
+          <label>Lado o referencia (opcional)<input name="ref"></label>
+          <button class="btn">Agregar pieza</button>
+        </fieldset>
+      </form>
+      <aside class="ticket resumen">
+        <h3>Resumen (<span id="num">0</span>)</h3>
+        <div id="resumen"></div>
+        <button type="button" class="btn ghost" id="btnCopiar">Copiar resumen</button>
+        <p class="nota">Vive solo en esta pantalla y se borra al recargar. Precios y stock a confirmar.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="diagnostico">
+    <div class="diagnostico">
+      <div>
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#9fb0d0" stroke-width="1.5" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3 9 8 11 5-2 8-6 8-11V5z"/><path d="m8 12 3 3 5-6"/></svg>
+        <h2>Revisión preventiva gratuita</h2>
+        <p>Solo con autorización escrita del negocio. Es pasiva: lee las respuestas públicas del sitio, sin probar contraseñas ni intentar entrar al sistema.</p>
+        <p><strong>No se ha hecho ninguna revisión ni se afirma que el sitio tenga fallas.</strong></p>
+        <p>Para autorizarla, responda por escrito a quien le compartió esta propuesta.</p>
+      </div>
+      <ul>
+        <li><span><b>HTTPS</b><br>Conexión cifrada</span><span class="estado">Pendiente de autorización</span></li>
+        <li><span><b>HSTS</b><br>Obliga a usar la conexión segura</span><span class="estado">Pendiente de autorización</span></li>
+        <li><span><b>X-Content-Type-Options</b><br>Evita que el navegador adivine tipos de archivo</span><span class="estado">Pendiente de autorización</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="grid">
+    <div class="card"><svg class="icon"><use href="#i-pin"/></svg><h3>Dónde estamos</h3><p>Av. Principal, local 11-C, Urb. Guayana, Puerto Ordaz</p><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Autorrepuestos+Angulo+Urb.+Guayana+Puerto+Ordaz">Buscar en Google Maps</a></div>
+    <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>Sitio web actual</h3><p>Conozca los canales de la tienda.</p><a class="btn" target="_blank" rel="noopener" href="https://autorepuestosangulo.com">autorepuestosangulo.com</a></div>
+    <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>Su tienda en fotos</h3><p>Espacio listo para sus reseñas de Google y fotos reales.</p></div>
+  </section>
+
+  <section>
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿La solicitud se envía sola?</summary><p>No. En esta propuesta se copia el resumen para enviarlo por el canal que indique la tienda.</p></details>
+    <details><summary>¿Se guardan los datos?</summary><p>No. El resumen se borra al recargar la página.</p></details>
+    <details><summary>¿Puedo pedir piezas para dos vehículos?</summary><p>Sí. Cambie los datos del vehículo y agregue la pieza; el resumen las separa.</p></details>
+  </section>
 </main>
-<footer>Demostración no oficial creada por Deiby Rangel con datos públicos. Imágenes ilustrativas.</footer>
+
+<footer class="wrap">Demostración no oficial creada por Deiby Rangel con datos públicos. Imágenes ilustrativas. Esta página no guarda ni envía datos.</footer>
+<div id="toast" role="status"></div>
+
+<script src="../../assets/demo.js"></script>
 <script>
-const f=document.querySelector('form');
-let items=[];
-const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-function pintar(){
-num.textContent=items.length;
-lista.replaceChildren(...items.map((it,i)=>{
-const li=document.createElement('li'),b=document.createElement('button');
-li.textContent=it.texto;
-b.type='button';b.textContent='Quitar';
-b.onclick=()=>{items.splice(i,1);aviso.textContent='';pintar()};
-li.append(b);
-return li;
-}));
+const f = document.getElementById('f');
+const v = n => f.elements[n].value.trim();
+const tarjetas = document.querySelectorAll('[data-cat]');
+let items = [];
+
+// Ignora tildes, mayúsculas, signos y espacios repetidos
+const norm = s => s.normalize('NFD')
+  .replace(/\p{M}/gu, '')
+  .toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu, ' ')
+  .trim();
+
+function grupos() {
+  const mapa = new Map();
+  items.forEach(it => {
+    if (!mapa.has(it.claveVehiculo)) {
+      mapa.set(it.claveVehiculo, { vehiculo: it.vehiculo, piezas: [] });
+    }
+    mapa.get(it.claveVehiculo).piezas.push(it);
+  });
+  return [...mapa.values()];
 }
-f.onsubmit=e=>{
-e.preventDefault();
-const v=['marca','modelo','anio','pieza','lado'].map(n=>f.elements[n].value.trim());
-const clave=v.map(norm).join('|');
-if(items.some(i=>i.clave===clave)){aviso.textContent='Esa pieza ya está en el resumen.';return}
-const [marca,modelo,anio,pieza,lado]=v;
-items.push({clave,texto:`${pieza}${lado?` (${lado})`:''} para ${marca} ${modelo} ${anio}`});
-f.elements.pieza.value=f.elements.lado.value='';
-aviso.textContent='Agregada. Puedes sumar otra pieza del mismo vehículo.';
-pintar();
+
+function pintar() {
+  num.textContent = items.length;
+  resumen.replaceChildren(...grupos().map(g => {
+    const bloque = document.createElement('div');
+    const titulo = document.createElement('h3');
+    const lista = document.createElement('ul');
+    titulo.textContent = g.vehiculo;
+    g.piezas.forEach(it => {
+      const li = document.createElement('li');
+      const texto = document.createElement('span');
+      const quitar = document.createElement('button');
+      texto.textContent = it.texto;
+      quitar.type = 'button';
+      quitar.textContent = 'Quitar';
+      quitar.setAttribute('aria-label', `Quitar ${it.texto}`);
+      quitar.onclick = () => {
+        items = items.filter(x => x !== it);
+        pintar();
+      };
+      li.append(texto, quitar);
+      lista.append(li);
+    });
+    bloque.append(titulo, lista);
+    return bloque;
+  }));
+  if (!items.length) resumen.textContent = 'Aún no hay piezas agregadas.';
+}
+
+const marcar = () => tarjetas.forEach(t =>
+  t.setAttribute('aria-pressed', t.dataset.cat === v('categoria')));
+
+tarjetas.forEach(t => {
+  t.onclick = () => {
+    f.elements.categoria.value = t.dataset.cat;
+    marcar();
+    document.getElementById('solicitud').scrollIntoView();
+  };
+});
+f.elements.categoria.onchange = marcar;
+
+f.onsubmit = e => {
+  e.preventDefault();
+  const vehiculo = `${v('marca')} ${v('modelo')} ${v('anio')}`;
+  const claveVehiculo = [v('marca'), v('modelo'), v('anio')].map(norm).join('|');
+  const clave = [claveVehiculo, norm(v('pieza')), norm(v('ref'))].join('|');
+  if (items.some(i => i.clave === clave)) {
+    avisar('Esa pieza ya está en la solicitud');
+    return;
+  }
+  const referencia = v('ref') ? ` - ${v('ref')}` : '';
+  const texto = `${v('pieza')}${referencia} (${v('categoria')})`;
+  items.push({ clave, claveVehiculo, vehiculo, texto });
+  f.elements.pieza.value = '';
+  f.elements.ref.value = '';
+  avisar('Pieza agregada');
+  pintar();
 };
+
+btnCopiar.onclick = () => {
+  if (!items.length) {
+    avisar('Agrega al menos una pieza');
+    return;
+  }
+  const bloques = grupos().map(g =>
+    [`Vehículo: ${g.vehiculo}`, ...g.piezas.map(p => `• ${p.texto}`)].join('\n'));
+  copiar(['Solicitud de cotización - Autorrepuestos Angulo', ...bloques].join('\n\n'), 'Resumen copiado');
+};
+pintar();
 </script>
 </body>
 </html>

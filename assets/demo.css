@@ -1,0 +1,221 @@
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 8rem;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1rem/1.65 var(--body);
+}
+h1, h2, h3 {
+  font-family: var(--display);
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(2.6rem, 8vw, 4.8rem);
+  margin: 1rem 0;
+}
+h2 {
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  margin: 0 0 1rem;
+}
+h3 { margin: .5rem 0; }
+a { color: inherit; }
+section, .wrap {
+  max-width: 1120px;
+  margin: auto;
+  padding: 3rem 1.25rem;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-block: .75rem;
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 700;
+}
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+.icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .75rem 1.3rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--pill);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--fg);
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+}
+.badge {
+  display: inline-block;
+  padding: .2rem .8rem;
+  border-radius: var(--pill);
+  background: var(--soft);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.hero, .dos {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+.hero figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+figure {
+  margin: 0;
+  text-align: center;
+}
+figcaption, .nota { font-size: .8rem; }
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(14.5rem, 100%), 1fr));
+}
+.card {
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+button.card {
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.card[aria-pressed="true"], .card.activa {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+label {
+  display: block;
+  margin-bottom: .9rem;
+  font-weight: 700;
+}
+input, select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: .3rem;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+}
+.ticket {
+  padding: 1.5rem;
+  background: var(--card);
+  border: 2px dashed var(--accent);
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+details {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+footer.wrap {
+  padding-bottom: 7rem;
+  font-size: .85rem;
+}
+.wa {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 6;
+  box-shadow: 0 .5rem 1.5rem #0004;
+}
+#toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 6rem;
+  z-index: 7;
+  max-width: 18rem;
+  padding: .7rem 1rem;
+  border-radius: .7rem;
+  background: #1c1410;
+  color: #fff;
+}
+#toast:empty { display: none; }
+.rv {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity .6s, transform .6s;
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+@media (min-width: 800px) {
+  .hero { grid-template-columns: 1.1fr .9fr; }
+  .dos {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: start;
+  }
+}
+@media (max-width: 600px) {
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

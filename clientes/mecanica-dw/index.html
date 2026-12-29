@@ -4,70 +4,316 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Mecânica DW | Demonstração</title>
+<title>Mecânica DW | Oficina Mecânica em Joinville</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="../../assets/demo.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--v:#12382c;--l:#ff8a1f}
-*{box-sizing:border-box}
-body{margin:0;background:#e9ecea;color:#14211d;font:1rem/1.5 Verdana,system-ui,sans-serif}
-header{background:var(--v);color:#fff;padding:2rem 1rem}
-header div,main,footer{max-width:38rem;margin:auto}
-h1{font-size:clamp(2.2rem,11vw,3.6rem);line-height:1;margin:0 0 1rem}
-header a{display:inline-block;background:var(--l);color:#14211d;font-weight:700;padding:.8rem 1.2rem;text-decoration:none}
-main,footer{padding:1rem}
-.foto{padding:3rem 1rem;text-align:center;font-size:.8rem;border-bottom:.5rem solid var(--l);background:radial-gradient(circle,#9fb1aa 2px,transparent 3px) 0 0/1.2rem 1.2rem,#cbd5d1}
-fieldset{border:0;border-top:3px solid var(--v);padding:.75rem 0;margin:1.5rem 0 0;min-width:0}
-legend{font-weight:700;font-size:1.2rem;padding-right:.5rem}
-.op{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.op label{background:#fff;padding:.8rem;margin:0;cursor:pointer}
-.op label:has(:checked){background:var(--v);color:#fff}
-label{display:block;margin-bottom:.75rem}
-input:not([type=radio]),select,textarea{display:block;width:100%;font:inherit;padding:.7rem;border:1px solid #6f8780;background:#fff}
-button{width:100%;font:inherit;font-weight:700;padding:1rem;border:0;background:var(--l);color:#14211d;cursor:pointer}
-footer{font-size:.75rem}
+:root {
+  color-scheme: light;
+  --bg: #f4f7f6;
+  --fg: #122923;
+  --card: #ffffff;
+  --line: #c4d3ce;
+  --accent: #0f5c4a;
+  --accent-fg: #ffffff;
+  --soft: #d7ece5;
+  --radius: .9rem;
+  --pill: 3rem;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+header {
+  background: #f4f7f6f2;
+  backdrop-filter: blur(8px);
+}
+.hero figure {
+  padding: 1rem;
+  border-radius: 1.2rem;
+  background: linear-gradient(155deg, #0f5c4a, #0a342a);
+  color: #e2f2ec;
+  box-shadow: 0 1.2rem 2.4rem #0f5c4a26;
+}
+.hero figure figcaption {
+  margin-top: .6rem;
+}
+#servicos-grid .icon {
+  width: 2.1rem;
+  height: 2.1rem;
+  color: var(--accent);
+}
+.campos {
+  display: grid;
+  gap: 0 .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+}
+.recibo-dw {
+  border-style: solid;
+  border-color: var(--line);
+  border-top: 5px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 .7rem 1.8rem #12292312;
+}
+.recibo-dw pre {
+  padding: 1rem;
+  border-radius: .6rem;
+  background: #f0f5f3;
+  border: 1px solid var(--line);
+}
+.recibo-dw .btn {
+  width: 100%;
+  margin-top: .6rem;
+}
+.destaque {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 1.5rem;
+  border-radius: 1.2rem;
+  background: #122923;
+  color: #f0f7f4;
+}
+.destaque .icon {
+  color: #6ad3b8;
+}
+@media (min-width: 800px) {
+  .destaque { grid-template-columns: repeat(3, 1fr); }
+}
 </style>
 </head>
 <body>
-<header><div>
-<h1>Mecânica DW</h1>
-<p>Oficina mecânica em Boehmerwald, Joinville - SC</p>
-<a href="#pedido">Pedir orçamento ou agendar</a>
-</div></header>
+<header>
+  <div class="wrap">
+    <span class="marca">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <rect width="42" height="42" rx="10" fill="#0f5c4a"/>
+        <text x="21" y="27" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="#fff">DW</text>
+      </svg>
+      Mecânica DW
+    </span>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <a class="btn" href="#agendar">Agendar</a>
+  </div>
+</header>
+
 <main>
-<div class="foto">Foto ilustrativa — substituível pelas suas fotos reais</div>
-<form id="pedido">
-<fieldset>
-<legend>1. O serviço</legend>
-<p>Lista de exemplo, serviços a confirmar.</p>
-<div class="op">
-<label><input type="radio" name="servico" value="Revisão" required> Revisão</label>
-<label><input type="radio" name="servico" value="Freios"> Freios</label>
-<label><input type="radio" name="servico" value="Suspensão"> Suspensão</label>
-<label><input type="radio" name="servico" value="Motor"> Motor</label>
-<label><input type="radio" name="servico" value="Troca de óleo"> Troca de óleo</label>
-<label><input type="radio" name="servico" value="Outro"> Outro</label>
-</div>
-</fieldset>
-<fieldset>
-<legend>2. O carro</legend>
-<label>Marca e modelo<input name="carro" required pattern=".*\S.*"></label>
-<label>Ano<input name="ano" type="number" min="1950" max="2027" required></label>
-<label>O que está acontecendo?<textarea name="desc" rows="3" required></textarea></label>
-</fieldset>
-<fieldset>
-<legend>3. O contato</legend>
-<label>Seu nome<input name="nome" required pattern=".*\S.*"></label>
-<label>Quero<select name="tipo"><option>Pré-orçamento</option><option>Agendamento</option></select></label>
-<label>Turno preferido<select name="turno"><option>Qualquer</option><option>Manhã</option><option>Tarde</option></select></label>
-<button>Enviar pelo WhatsApp</button>
-</fieldset>
-</form>
-<p>Valores e horários a confirmar. <a href="https://wa.me/5547996002691">Falar direto no WhatsApp</a></p>
+  <section class="hero">
+    <div>
+      <span class="badge">Boehmerwald, Joinville - SC</span>
+      <h1>Cuidado claro para o seu carro, sem fila de mensagens.</h1>
+      <p>Conte o serviço ou sintoma e escolha o melhor turno. Seu pedido chega organizado direto para a equipe confirmar no WhatsApp.</p>
+      <div class="acciones">
+        <a class="btn" href="#agendar"><svg class="icon"><use href="#i-chat"/></svg>Pedir pré-orçamento</a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 420 310" role="img" aria-label="Ilustração de checklist de revisão e agendamento em oficina mecânica">
+        <!-- Painel claro -->
+        <rect x="16" y="16" width="388" height="278" rx="16" fill="#f7fbf9"/>
+        <rect x="34" y="34" width="160" height="22" rx="11" fill="#d7ece5"/>
+        <text x="48" y="49" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0f5c4a">CHECKLIST DE ENTRADA</text>
+        <!-- Itens -->
+        <g font-family="sans-serif" font-size="13" fill="#122923" font-weight="600">
+          <rect x="34" y="72" width="194" height="44" rx="10" fill="#ffffff" stroke="#c4d3ce"/>
+          <circle cx="56" cy="94" r="10" fill="#0f5c4a"/>
+          <path d="m52 94 3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <text x="76" y="99">Revisão preventiva</text>
+
+          <rect x="34" y="126" width="194" height="44" rx="10" fill="#ffffff" stroke="#c4d3ce"/>
+          <circle cx="56" cy="148" r="10" fill="#0f5c4a"/>
+          <path d="m52 148 3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <text x="76" y="153">Freios e suspensão</text>
+
+          <rect x="34" y="180" width="194" height="44" rx="10" fill="#ffffff" stroke="#c4d3ce"/>
+          <circle cx="56" cy="202" r="10" fill="#0f5c4a"/>
+          <path d="m52 202 3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <text x="76" y="207">Diagnóstico</text>
+        </g>
+        <!-- Selo de ferramenta -->
+        <rect x="248" y="72" width="136" height="152" rx="14" fill="#0f5c4a"/>
+        <circle cx="316" cy="126" r="34" fill="#1d745f"/>
+        <path d="M306 136l18-18a8 8 0 0 0 9-9l-5 5-5-5 5-5a8 8 0 0 0-9 9l-18 18a4 4 0 0 0 5 5z" fill="none" stroke="#d7ece5" stroke-width="2.6" stroke-linejoin="round"/>
+        <text x="316" y="184" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff">Turno escolhido</text>
+        <text x="316" y="202" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#b8e3d6">Manhã ou tarde</text>
+        <!-- Barra inferior -->
+        <rect x="34" y="242" width="350" height="32" rx="8" fill="#122923"/>
+        <text x="50" y="262" font-family="sans-serif" font-size="12" font-weight="600" fill="#d7ece5">Pedido pronto para confirmar no WhatsApp</text>
+      </svg>
+      <figcaption>Foto ilustrativa — substituível pelas suas fotos reais</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Como agendar em 3 passos</h2>
+    <div class="grid">
+      <div class="card"><svg class="icon"><use href="#i-list"/></svg><h3>1. Conte o que precisa</h3><p>Escolha o serviço ou descreva o barulho, alerta ou sintoma.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>2. Indique carro e turno</h3><p>Assim a oficina já avalia o melhor encaixe na agenda.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>3. Confirme direto</h3><p>Receba o retorno humano pelo WhatsApp sem precisar repetir dados.</p></div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <h2>Serviços de exemplo</h2>
+    <p>Toque em uma opção para já selecionar no formulário.</p>
+    <div class="grid" id="servicos-grid"></div>
+  </section>
+
+  <section id="agendar">
+    <h2>Peça seu pré-orçamento ou agendamento</h2>
+    <div class="dos">
+      <form id="f">
+        <label>Seu nome<input name="nome" required pattern=".*\S.*" autocomplete="name"></label>
+        <label>Serviço desejado
+          <select name="servico">
+            <option>Revisão preventiva</option>
+            <option>Freios</option>
+            <option>Suspensão</option>
+            <option>Diagnóstico eletrônico</option>
+            <option>Óleo e filtros</option>
+            <option>Embreagem e motor</option>
+            <option>Outro serviço</option>
+          </select>
+        </label>
+        <div class="campos">
+          <label>Carro (marca e modelo)<input name="carro" required pattern=".*\S.*" placeholder="Ex.: VW Gol"></label>
+          <label>Ano<input name="ano" type="number" min="1950" max="2027" required></label>
+        </div>
+        <div class="campos">
+          <label>Dia preferido (opcional)<input name="dia" type="date"></label>
+          <label>Turno preferido
+            <select name="turno">
+              <option>Qualquer</option>
+              <option>Manhã</option>
+              <option>Tarde</option>
+            </select>
+          </label>
+        </div>
+        <label>Descrição ou sintoma (opcional)<textarea name="desc" rows="3" placeholder="Ex.: barulho na roda dianteira ao frear"></textarea></label>
+      </form>
+      <aside class="ticket recibo-dw">
+        <h3>Resumo do pedido</h3>
+        <pre id="previa"></pre>
+        <p class="nota">Horários e valores são confirmados diretamente pela oficina.</p>
+        <button class="btn" form="f"><svg class="icon"><use href="#i-chat"/></svg>Enviar pelo WhatsApp</button>
+        <button type="button" class="btn ghost" id="btnCopiar">Copiar pedido</button>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="destaque">
+      <div>
+        <svg class="icon"><use href="#i-check"/></svg>
+        <h3>Sem bot robótico</h3>
+        <p>O formulário só organiza os dados; a conversa é sempre com quem entende do seu carro.</p>
+      </div>
+      <div>
+        <svg class="icon"><use href="#i-list"/></svg>
+        <h3>Orçamento mais rápido</h3>
+        <p>Modelo, ano e sintoma já vão juntos logo na primeira mensagem.</p>
+      </div>
+      <div>
+        <svg class="icon"><use href="#i-pin"/></svg>
+        <h3>Fácil de achar</h3>
+        <p>Atalho direto para o endereço no mapa e para o WhatsApp da oficina.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="localizacao" class="grid">
+    <div class="card">
+      <svg class="icon"><use href="#i-pin"/></svg>
+      <h3>Onde estamos</h3>
+      <p>Boehmerwald, Joinville - SC</p>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mecanica+DW+Boehmerwald+Joinville">Abrir no Google Maps</a>
+    </div>
+    <div class="card">
+      <svg class="icon"><use href="#i-chat"/></svg>
+      <h3>Contato direto</h3>
+      <p>WhatsApp: (47) 99600-2691. Horários a confirmar.</p>
+      <a class="btn" href="https://wa.me/5547996002691"><svg class="icon"><use href="#i-chat"/></svg>Falar no WhatsApp</a>
+    </div>
+    <div class="card">
+      <svg class="icon"><use href="#i-check"/></svg>
+      <h3>Reputação da oficina</h3>
+      <p>Espaço pronto para suas avaliações do Google e fotos reais da equipe.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dúvidas frequentes</h2>
+    <details><summary>Enviar a mensagem já confirma o horário na oficina?</summary><p>Não. O horário fica confirmado quando a equipe da Mecânica DW responder pelo WhatsApp.</p></details>
+    <details><summary>Vocês passam o valor exato antes de olhar o carro?</summary><p>Serviços simples costumam ter estimativa inicial, mas defeitos e ruídos podem precisar de diagnóstico presencial para orçamento exato.</p></details>
+    <details><summary>Não sei o nome do serviço, só o sintoma. Posso enviar mesmo assim?</summary><p>Sim. Selecione "Outro serviço" ou o mais próximo e descreva o barulho, vazamento ou luz acesa no painel.</p></details>
+  </section>
 </main>
-<footer>Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+
+<footer class="wrap">Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+<a class="btn wa" href="https://wa.me/5547996002691" aria-label="Falar pelo WhatsApp"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+<div id="toast" role="status"></div>
+
+<script src="../../assets/demo.js"></script>
 <script>
-const f=document.querySelector('form');
-const v=n=>f.elements[n].value.trim();
-f.onsubmit=e=>{e.preventDefault();location.href='https://wa.me/5547996002691?text='+encodeURIComponent(`Olá! Quero: ${v('tipo')}\nNome: ${v('nome')}\nServiço: ${v('servico')}\nCarro: ${v('carro')} ${v('ano')}\nDescrição: ${v('desc')}\nTurno preferido: ${v('turno')}`)};
+const servicos = [
+  { nome: 'Revisão preventiva', detalhe: 'Checagem completa de rotina.', desenho: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>' },
+  { nome: 'Freios', detalhe: 'Pastilhas, discos e fluido.', desenho: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 6v.01M12 18v.01M6 12v.01M18 12v.01"/>' },
+  { nome: 'Suspensão', detalhe: 'Estabilidade, ruídos e conforto.', desenho: '<path d="M12 2v3M8 6l8 2-8 3 8 3-8 3 8 2M12 19v3"/>' },
+  { nome: 'Diagnóstico eletrônico', detalhe: 'Leitura de falhas e alertas.', desenho: '<path d="M4 12h4l2-5 4 10 2-5h4"/>' },
+  { nome: 'Óleo e filtros', detalhe: 'Troca periódica para proteger o motor.', desenho: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>' },
+  { nome: 'Embreagem e motor', detalhe: 'Avaliação de desempenho e desgaste.', desenho: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>' }
+];
+
+const form = document.getElementById('f');
+const grid = document.getElementById('servicos-grid');
+const previa = document.getElementById('previa');
+const btnCopiar = document.getElementById('btnCopiar');
+const val = n => form.elements[n].value.trim();
+
+grid.innerHTML = servicos.map(s => `
+  <button type="button" class="card" data-s="${s.nome}">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${s.desenho}</svg>
+    <h3>${s.nome}</h3>
+    <p>${s.detalhe}</p>
+    <span class="badge">A confirmar</span>
+  </button>`).join('');
+
+const cartoes = document.querySelectorAll('[data-s]');
+
+const textoPedido = () => [
+  'Olá, equipe da Mecânica DW! Quero solicitar um pré-orçamento/agendamento:',
+  `Nome: ${val('nome') || 'A informar'}`,
+  `Serviço: ${val('servico')}`,
+  `Carro: ${val('carro') || 'A informar'}${val('ano') ? ` (${val('ano')})` : ''}`,
+  `Dia preferido: ${fechaTexto(val('dia'))}`,
+  `Turno: ${val('turno')}`,
+  `Descrição: ${val('desc') || 'Sem observações'}`
+].join('\n');
+
+function atualizar() {
+  previa.textContent = textoPedido();
+  cartoes.forEach(t => t.setAttribute('aria-pressed', t.dataset.s === val('servico')));
+}
+
+cartoes.forEach(t => {
+  t.onclick = () => {
+    form.elements.servico.value = t.dataset.s;
+    atualizar();
+    document.getElementById('agendar').scrollIntoView();
+  };
+});
+
+form.oninput = atualizar;
+form.onsubmit = e => {
+  e.preventDefault();
+  location.href = 'https://wa.me/5547996002691?text=' + encodeURIComponent(textoPedido());
+};
+btnCopiar.onclick = () => {
+  if (form.reportValidity()) copiar(textoPedido(), 'Pedido copiado!');
+};
+atualizar();
 </script>
 </body>
 </html>

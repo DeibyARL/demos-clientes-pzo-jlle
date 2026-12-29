@@ -4,68 +4,255 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Honey Pastelería | Demo</title>
+<title>Honey Pastelería | Encargos en Orinokia Mall</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+<link href="../../assets/demo.css" rel="stylesheet">
 <style>
-:root{color-scheme:light;--cocoa:#2e1a0e;--honey:#f2b632}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--cocoa);font:1rem/1.5 Georgia,serif}
-header{background:var(--honey);padding:2.5rem 1rem;text-align:center}
-h1{font-size:clamp(2.2rem,10vw,3.5rem);font-weight:400;line-height:1.05;margin:0}
-main,footer{max-width:40rem;margin:auto;padding:1rem}
-#cat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .75rem;text-align:center}
-.hex{aspect-ratio:1.15;background:linear-gradient(150deg,#ffe3a1,#c97f0a);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
-h3{font-size:1rem;margin:.5rem 0 0}
-article p{margin:0}
-small{display:block;font-size:.7rem}
-article button{width:2.75rem;height:2.75rem;border:2px solid var(--cocoa);border-radius:50%;background:#fff;color:inherit;font-size:1.3rem;cursor:pointer}
-output{display:inline-block;min-width:2.5rem}
-label{display:block;margin-bottom:.8rem}
-input,textarea{display:block;width:100%;font:inherit;padding:.7rem;border:1px solid #9a7a55}
-#res{white-space:pre-line;border-left:4px solid var(--honey);padding-left:1rem}
-.ok,.bar{display:block;width:100%;font:inherit;padding:1rem;border:0;background:var(--cocoa);color:#fff;text-align:center;text-decoration:none;cursor:pointer}
-.bar{position:sticky;bottom:0}
-footer{font-size:.8rem}
+:root {
+  --bg: #faf4e6;
+  --fg: #2b190e;
+  --card: #fffcf4;
+  --line: #dcc48e;
+  --accent: #2b190e;
+  --accent-fg: #ffe6a3;
+  --soft: #f2cc68;
+  --radius: .2rem;
+  --pill: .2rem;
+  --display: "Playfair Display", Georgia, serif;
+  --body: Jost, system-ui, sans-serif;
+}
+h1 {
+  font-style: italic;
+  font-weight: 500;
+}
+figure {
+  padding: .8rem;
+  border: 4px double #a97a1d;
+}
+.arte {
+  display: block;
+  width: 100%;
+  height: 8rem;
+  padding: .8rem;
+  background: #2b190e;
+  fill: none;
+  stroke: #f2cc68;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+.stepper button {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--fg);
+  background: transparent;
+  color: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.stepper output {
+  font: 600 1.6rem var(--display);
+}
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  gap: .6rem;
+  padding: .75rem;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.dock .ver { flex: 1; }
+@media (min-width: 800px) {
+  .dock {
+    left: auto;
+    right: 1rem;
+    bottom: 1rem;
+    border: 1px solid var(--line);
+    box-shadow: 0 .5rem 1.5rem #0003;
+  }
+}
 </style>
 </head>
 <body>
 <header>
-<h1>Honey Pastelería</h1>
-<p>Plaza Oro, C.C. Orinokia Mall, Puerto Ordaz</p>
+  <div class="wrap">
+    <span class="marca">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><path fill="#f2cc68" d="M11 3h20l10 18-10 18H11L1 21z"/><text x="21" y="28" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="22" fill="#2b190e">H</text></svg>
+      Honey Pastelería
+    </span>
+    <nav>
+      <a href="#carta">Carta</a>
+      <a href="#pedido">Pedido</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <a class="btn" href="#carta">Encargar</a>
+  </div>
 </header>
+
 <main>
-<h2>Arma tu encargo</h2>
-<p>Catálogo de ejemplo.</p>
-<div id="cat"></div>
-<form id="pedido">
-<h2>Tu pedido</h2>
-<p id="res" aria-live="polite"></p>
-<label>Tu nombre<input name="n" required></label>
-<label>Fecha deseada<input name="dia" type="date" required></label>
-<label>Sabores, mensaje o detalles<textarea name="d" rows="2"></textarea></label>
-<button class="ok">Enviar pedido por WhatsApp</button>
-<p>Precio y disponibilidad por confirmar. <a href="https://wa.me/584148640046">Escribir directo al 0414-8640046</a></p>
-</form>
+  <section class="hero">
+    <div>
+      <span class="badge">Plaza Oro, C.C. Orinokia Mall</span>
+      <h1>Lo dulce se planea con calma.</h1>
+      <p>Arma tu encargo en minutos y envíalo completo. Atención de persona a persona.</p>
+      <div class="acciones">
+        <a class="btn" href="#carta">Armar pedido</a>
+        <a class="btn ghost" href="#visitanos">Cómo llegar</a>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 360 400" role="img" aria-label="Ilustración de una torta sobre un pedestal">
+        <rect width="360" height="400" fill="#f2cc68"/>
+        <g fill="none" stroke="#fff3cf" stroke-width="3">
+          <path id="hx" d="M40 30h40l20 35-20 35H40L20 65z"/>
+          <use href="#hx" x="240" y="20"/><use href="#hx" x="270" y="92"/><use href="#hx" x="-10" y="72"/>
+        </g>
+        <path fill="#2b190e" d="M70 292h220v14H70zM165 306h30l14 54h-58zM110 360h140v12H110z"/>
+        <rect x="95" y="170" width="170" height="122" fill="#fff6dc"/>
+        <path stroke="#c98a14" stroke-width="10" d="M95 212h170M95 252h170"/>
+        <path fill="#b97708" d="M95 156h170v28q-12 30-24 0-12 58-30 4-14 26-28 0-16 44-32 2-14 20-26-2-16 34-30-4z"/>
+        <ellipse cx="180" cy="156" rx="85" ry="12" fill="#d99a1b"/>
+        <path fill="#7d1f2b" d="M150 148a14 14 0 1 1 .1 0M186 140a14 14 0 1 1 .1 0M218 150a12 12 0 1 1 .1 0"/>
+      </svg>
+      <figcaption>Foto ilustrativa — reemplazable por tus fotos reales</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Cómo encargar</h2>
+    <div class="grid">
+      <div class="card"><svg class="icon"><use href="#i-list"/></svg><h3>1. Elige cantidades</h3><p>Suma o resta con un toque.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>2. Revisa el recibo</h3><p>Indica fecha y detalles.</p></div>
+      <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>3. Confirma por chat</h3><p>Coordina precio, disponibilidad y retiro.</p></div>
+    </div>
+  </section>
+
+  <section id="carta">
+    <h2>La carta de encargos</h2>
+    <p>Productos de ejemplo.</p>
+    <div class="grid" id="catalogo"></div>
+    <p class="nota">Foto ilustrativa — reemplazable por tus fotos reales</p>
+  </section>
+
+  <section id="pedido">
+    <h2>Tu pedido</h2>
+    <div class="dos">
+      <form id="f">
+        <label>Tu nombre<input name="nombre" required pattern=".*\S.*" autocomplete="name"></label>
+        <label>Fecha deseada<input name="fecha" type="date" required></label>
+        <label>Sabores, mensaje o detalles<textarea name="detalles" rows="3"></textarea></label>
+        <button class="btn"><svg class="icon"><use href="#i-chat"/></svg>Enviar por WhatsApp</button>
+      </form>
+      <aside class="ticket">
+        <h3>Recibo de encargo</h3>
+        <pre id="previa"></pre>
+        <p class="nota">Precio y disponibilidad por confirmar.</p>
+        <button type="button" class="btn ghost" id="btnCopiar">Copiar pedido</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="visitanos" class="grid">
+    <div class="card"><svg class="icon"><use href="#i-pin"/></svg><h3>Dónde estamos</h3><p>Plaza Oro, C.C. Orinokia Mall, Puerto Ordaz</p><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Orinokia+Mall+Puerto+Ordaz">Abrir en Google Maps</a></div>
+    <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>Contacto</h3><p>Horarios a confirmar.</p><a class="btn" href="https://wa.me/584148640046">Escribir al 0414-8640046</a></div>
+    <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>Tu vitrina real</h3><p>Espacio listo para tus reseñas de Google y fotos de tus creaciones.</p></div>
+  </section>
+
+  <section>
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Mi pedido queda confirmado al enviarlo?</summary><p>No. Queda confirmado cuando te respondan con precio y disponibilidad.</p></details>
+    <details><summary>¿Puedo pedir una torta personalizada?</summary><p>Súmala al pedido y describe tu idea en los detalles.</p></details>
+    <details><summary>¿Cómo recibo mi encargo?</summary><p>El retiro o la entrega está por confirmar con la pastelería.</p></details>
+  </section>
 </main>
-<a class="bar" href="#pedido">Ver mi pedido (<span id="tot">0</span>)</a>
-<footer>Demostración no oficial creada por Deiby Rangel con datos públicos. Productos e imágenes de ejemplo. Esta página no guarda datos.</footer>
+
+<footer class="wrap">Demostración no oficial creada por Deiby Rangel con datos públicos. Productos e imágenes de ejemplo. Esta página no guarda datos.</footer>
+<div class="dock">
+  <a class="btn ver" href="#pedido">Ver pedido (<span id="total">0</span>)</a>
+  <a class="btn ghost" href="https://wa.me/584148640046" aria-label="Escribir por WhatsApp"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="../../assets/demo.js"></script>
 <script>
-const items=['Torta de cumpleaños','Torta personalizada','Ponquesitos','Mesa dulce'],q=items.map(()=>0);
-const f=document.querySelector('form');
-cat.innerHTML=items.map((n,i)=>`<article><div class="hex"></div><small>Foto ilustrativa — reemplazable por tus fotos reales</small><h3>${n}</h3><p>Precio a confirmar</p><button type="button" data-i="${i}" data-s="-1" aria-label="Quitar ${n}">−</button><output id="c${i}">0</output><button type="button" data-i="${i}" data-s="1" aria-label="Agregar ${n}">+</button></article>`).join('');
-const lineas=()=>items.flatMap((n,i)=>q[i]?[`• ${q[i]} x ${n}`]:[]);
-function pintar(){
-q.forEach((v,i)=>document.getElementById('c'+i).textContent=v);
-res.textContent=lineas().join('\n')||'Aún no has agregado productos.';
-tot.textContent=q.reduce((a,b)=>a+b,0);
+const productos = [
+  { nombre: 'Torta de cumpleaños', detalle: 'Para celebrar en grande.', dibujo: 'M10 56h44M14 56V36h36v20M14 43q4 6 9 0t9 0t9 0t9 0M32 36V22M32 10q6 7 0 12q-6-5 0-12' },
+  { nombre: 'Torta personalizada', detalle: 'Tu idea, tus colores.', dibujo: 'M8 58h48M12 58V44h40v14M18 44V31h28v13M24 31V20h16v11M32 4l3 6 6 1-4 4 1 5-6-3-6 3 1-5-4-4 6-1z' },
+  { nombre: 'Ponquesitos', detalle: 'Porciones para repartir.', dibujo: 'M18 36h28l-5 22H23zM18 36q-6-10 8-12q0-10 12-8q10 0 8 8q10 4 0 12M26 36l3 22M38 36l-3 22' },
+  { nombre: 'Mesa dulce', detalle: 'Para eventos y reuniones.', dibujo: 'M6 42h52M12 42v18M52 42v18M14 42V30h14v12M21 30v-9M34 42q0-16 10-16t10 16M44 26v-6' }
+];
+const cantidades = productos.map(() => 0);
+const f = document.getElementById('f');
+const v = n => f.elements[n].value.trim();
+
+catalogo.innerHTML = productos.map((p, i) => `
+  <article class="card">
+    <svg class="arte" viewBox="0 0 64 64" aria-hidden="true"><path d="${p.dibujo}"/></svg>
+    <h3>${p.nombre}</h3>
+    <p>${p.detalle}</p>
+    <span class="badge">Precio a confirmar</span>
+    <div class="stepper">
+      <button type="button" data-i="${i}" data-s="-1" aria-label="Quitar ${p.nombre}">−</button>
+      <output id="c${i}">0</output>
+      <button type="button" data-i="${i}" data-s="1" aria-label="Agregar ${p.nombre}">+</button>
+    </div>
+  </article>`).join('');
+
+const lineas = () => productos.flatMap((p, i) =>
+  cantidades[i] ? [`• ${cantidades[i]} x ${p.nombre}`] : []);
+
+const mensaje = () => [
+  'Hola, Honey Pastelería. Quiero encargar:',
+  ...(lineas().length ? lineas() : ['• Aún sin productos']),
+  `Nombre: ${v('nombre') || 'Por indicar'}`,
+  `Fecha: ${fechaTexto(v('fecha'))}`,
+  `Detalles: ${v('detalles') || 'Sin detalles'}`
+].join('\n');
+
+function pintar() {
+  cantidades.forEach((c, i) => {
+    const salida = document.getElementById('c' + i);
+    salida.textContent = c;
+    salida.closest('.card').classList.toggle('activa', c > 0);
+  });
+  total.textContent = cantidades.reduce((a, b) => a + b, 0);
+  previa.textContent = mensaje();
 }
-cat.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,q[i]+Number(b.dataset.s));pintar()};
-const hoy=new Date();hoy.setMinutes(hoy.getMinutes()-hoy.getTimezoneOffset());
-f.dia.min=hoy.toISOString().slice(0,10);
-f.onsubmit=e=>{
-e.preventDefault();
-if(!lineas().length){res.textContent='Agrega al menos un producto con el botón +.';res.scrollIntoView();return}
-location.href='https://wa.me/584148640046?text='+encodeURIComponent(`Hola, Honey Pastelería. Quiero encargar:\n${lineas().join('\n')}\nNombre: ${f.n.value}\nFecha: ${f.dia.value.split('-').reverse().join('/')}\nDetalles: ${f.d.value||'Sin detalles'}`);
+
+function hayProductos() {
+  if (lineas().length) return true;
+  avisar('Agrega al menos un producto con el botón +');
+  catalogo.scrollIntoView();
+  return false;
+}
+
+catalogo.onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const i = Number(b.dataset.i);
+  cantidades[i] = Math.max(0, cantidades[i] + Number(b.dataset.s));
+  pintar();
+};
+
+f.oninput = pintar;
+f.onsubmit = e => {
+  e.preventDefault();
+  if (hayProductos()) {
+    location.href = 'https://wa.me/584148640046?text=' + encodeURIComponent(mensaje());
+  }
+};
+btnCopiar.onclick = () => {
+  if (hayProductos() && f.reportValidity()) copiar(mensaje());
 };
 pintar();
 </script>
