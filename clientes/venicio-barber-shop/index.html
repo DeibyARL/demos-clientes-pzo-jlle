@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Venício Barber Shop | Pré-agendamento em Joinville</title>
+<title>Venício Barber Shop | Horários, Valores e Pré-agendamento</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="../../assets/demo.css" rel="stylesheet">
 <style>
@@ -588,24 +588,158 @@ button.vb-filter[aria-pressed="true"] {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: .6rem;
+  gap: .65rem;
   margin-top: auto;
-  padding-top: .72rem;
+  padding-top: .78rem;
   border-top: 1px dashed #c8baa3;
 }
-.vb-card-foot small {
+.vb-price-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.vb-price-meta strong {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: .02em;
+  color: var(--accent);
+}
+.vb-price-meta small {
   font-family: var(--mono);
-  font-size: .7rem;
+  font-size: .67rem;
   color: var(--fg-muted);
+  margin-top: .12rem;
 }
 .vb-card-foot .btn {
-  padding: .46rem .9rem;
+  padding: .48rem .92rem;
   font-size: .82rem;
 }
 .vb-card.is-selected .vb-card-foot .btn {
   background: var(--fg);
   border-color: var(--fg);
   color: var(--gold);
+}
+
+.vb-price-disclaimer {
+  margin: 1.15rem auto 0;
+  max-width: 44rem;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: .74rem;
+  color: var(--fg-muted);
+  background: var(--gold-soft);
+  border: 1px dashed #b99e67;
+  border-radius: .55rem;
+  padding: .62rem .95rem;
+}
+
+/* ---------- PLACA DE HORÁRIOS ---------- */
+.vb-hours-panel {
+  max-width: 56rem;
+  margin: 0 auto;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(123, 30, 43, .28) 0%, transparent 48%),
+    #191614;
+  border: 1.5px solid var(--gold);
+  outline: 1px solid rgba(194, 155, 80, .25);
+  outline-offset: -7px;
+  border-radius: 1rem;
+  padding: clamp(1.4rem, 3.5vw, 2.3rem);
+  color: #f3ede2;
+  box-shadow: 0 1.2rem 2.6rem rgba(25, 22, 20, .2);
+}
+.vb-hours-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(194, 155, 80, .35);
+  margin-bottom: 1rem;
+}
+.vb-hours-top h3 {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  font-weight: 400;
+  letter-spacing: .05em;
+  color: #f3ede2;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+.vb-hours-top h3 svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  stroke: var(--gold);
+  fill: none;
+}
+.vb-hours-badge {
+  font-family: var(--mono);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .3rem .7rem;
+  border-radius: .35rem;
+  background: rgba(194, 155, 80, .18);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+.vb-hours-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .15rem;
+}
+.vb-hours-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .7rem;
+  padding: .72rem .35rem;
+  border-bottom: 1px dashed rgba(243, 237, 226, .16);
+}
+.vb-hours-row:last-child { border-bottom: 0; }
+.vb-hours-day {
+  font-weight: 700;
+  font-size: .95rem;
+  color: #f3ede2;
+}
+.vb-hours-dots {
+  flex: 1 1 2rem;
+  border-bottom: 1px dotted rgba(194, 155, 80, .4);
+  transform: translateY(-.2rem);
+}
+.vb-hours-time {
+  font-family: var(--mono);
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.vb-hours-row.is-closed .vb-hours-time {
+  color: #d3b8b2;
+}
+.vb-hours-foot {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(194, 155, 80, .28);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .85rem;
+}
+.vb-hours-foot p {
+  margin: 0;
+  font-size: .84rem;
+  color: #d6cbb9;
+  max-width: 34rem;
+  line-height: 1.48;
 }
 
 /* ---------- GUIA RÁPIDO DE ESTILOS ---------- */
@@ -664,7 +798,7 @@ button.vb-style-btn small {
   display: block;
 }
 
-/* ---------- FORMULÁRIO + COMANDA DA CADEIRA ---------- */
+/* ---------- FORMULÁRIO + FICHA COM TOTAL ---------- */
 .vb-builder {
   display: grid;
   gap: 1.6rem;
@@ -708,7 +842,7 @@ button.vb-style-btn small {
 }
 .vb-sep {
   border: 0;
-  border-top: 1px dashed #c8bba3;
+  border-top: 1px dashed #c8baa3;
   margin: 1.35rem 0;
 }
 .vb-grid-2 {
@@ -770,7 +904,8 @@ button.vb-style-btn small {
 .vb-chips span {
   display: inline-flex;
   align-items: center;
-  padding: .46rem .88rem;
+  gap: .35rem;
+  padding: .46rem .86rem;
   border-radius: .42rem;
   border: 1.5px solid #c5b69f;
   background: #f3ede2;
@@ -779,11 +914,20 @@ button.vb-style-btn small {
   font-weight: 600;
   transition: all .14s ease;
 }
+.vb-chips span b {
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--accent);
+}
 .vb-chips label:hover span { border-color: var(--accent); color: var(--accent); }
 .vb-chips input:checked + span {
   background: var(--accent);
   border-color: var(--accent);
   color: #f3ede2;
+}
+.vb-chips input:checked + span b {
+  color: #f5dfab;
 }
 .vb-chips input:focus-visible + span {
   outline: 3px solid var(--gold);
@@ -800,7 +944,7 @@ button.vb-style-btn small {
   font-weight: 600;
 }
 
-/* Ficha serrilhada de barbearia */
+/* Ficha serrilhada com resumo de valores e TOTAL */
 .vb-ticket-wrap {
   filter: drop-shadow(0 1.2rem 2.2rem rgba(25, 22, 20, .2));
 }
@@ -841,22 +985,134 @@ button.vb-style-btn small {
   color: #d6cbb9;
 }
 .vb-ticket-body {
-  padding: 1.2rem 1.25rem 1.15rem;
+  padding: 1.15rem 1.25rem 1.15rem;
 }
+
+/* Caixa de preços e TOTAL */
+.vb-summary-box {
+  background: #f4ecde;
+  border: 1.5px solid #c9b799;
+  border-radius: .6rem;
+  padding: .9rem .95rem;
+  margin-bottom: .9rem;
+}
+.vb-summary-title {
+  font-family: var(--mono);
+  font-size: .68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--fg-muted);
+  margin: 0 0 .55rem;
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.vb-summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .36rem;
+}
+.vb-summary-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .65rem;
+  font-size: .86rem;
+  color: var(--fg);
+}
+.vb-summary-list li span:last-child {
+  font-family: var(--mono);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.vb-summary-empty {
+  font-size: .83rem;
+  color: var(--fg-muted);
+  font-style: italic;
+}
+.vb-combo-tip {
+  margin-top: .7rem;
+  padding: .62rem .72rem;
+  border-radius: .45rem;
+  background: #ede1c6;
+  border: 1px solid #c29b50;
+  color: #36270e;
+  font-size: .78rem;
+  display: flex;
+  flex-direction: column;
+  gap: .42rem;
+}
+button.vb-combo-btn {
+  align-self: flex-start;
+  border: 1px solid var(--fg);
+  background: var(--fg);
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: .7rem;
+  font-weight: 600;
+  padding: .34rem .68rem;
+  border-radius: .35rem;
+  cursor: pointer;
+}
+button.vb-combo-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #f3ede2;
+}
+.vb-total-bar {
+  margin-top: .75rem;
+  padding-top: .72rem;
+  border-top: 2px solid var(--fg);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .75rem;
+}
+.vb-total-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.vb-total-label strong {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: .05em;
+  color: var(--fg);
+}
+.vb-total-label small {
+  font-family: var(--mono);
+  font-size: .68rem;
+  color: var(--fg-muted);
+}
+.vb-total-val {
+  font-family: var(--display);
+  font-size: 2.15rem;
+  font-weight: 400;
+  line-height: .95;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
 .vb-preview {
   background: #f0e8da;
   border: 1px dashed #b4a285;
   border-radius: .5rem;
-  padding: .92rem;
-  margin-bottom: .9rem;
+  padding: .85rem;
+  margin-bottom: .88rem;
 }
 .vb-preview pre {
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
   font-family: inherit;
-  font-size: .87rem;
-  line-height: 1.55;
+  font-size: .84rem;
+  line-height: 1.5;
   color: var(--fg);
 }
 .vb-ticket-body .btn {
@@ -866,7 +1122,7 @@ button.vb-style-btn small {
 }
 .vb-ticket-body .nota {
   margin: .8rem 0 0;
-  font-size: .76rem;
+  font-size: .75rem;
   color: var(--fg-muted);
   text-align: center;
   line-height: 1.45;
@@ -991,7 +1247,7 @@ footer.wrap {
   font-weight: 700;
 }
 
-/* Barra fixa móvel thumb-friendly */
+/* Barra fixa móvel com TOTAL ao vivo */
 .vb-mobile-bar {
   position: fixed;
   left: max(.65rem, env(safe-area-inset-left, 0px));
@@ -1009,17 +1265,29 @@ footer.wrap {
   z-index: 45;
   box-shadow: 0 .85rem 2rem rgba(0, 0, 0, .42);
 }
-.vb-mobile-bar span {
+.vb-mobile-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.vb-mobile-meta span {
   font-family: var(--mono);
-  font-size: .74rem;
-  color: #e5d9c7;
+  font-size: .68rem;
+  color: #d6cbb9;
+}
+.vb-mobile-meta strong {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: .03em;
+  color: var(--gold);
 }
 .vb-mobile-bar .btn {
   padding: .48rem .92rem;
   font-size: .82rem;
 }
 a.btn.wa { display: none !important; }
-body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
+body { padding-bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px)); }
 
 @media (max-width: 520px) {
   .vb-showcase-top {
@@ -1029,6 +1297,8 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
   }
   .vb-pole-svg { width: 46px; height: 162px; }
   .vb-crest-name { font-size: 1.65rem; }
+  .vb-hours-dots { display: none; }
+  .vb-hours-row { justify-content: space-between; }
   .vb-ticket-wrap { position: static !important; }
 }
 @media (max-width: 720px) {
@@ -1079,6 +1349,7 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
     </a>
     <nav>
       <a href="#servicos">Serviços</a>
+      <a href="#horarios">Horários</a>
       <a href="#estilos">Estilos</a>
       <a href="#agendar">Agendar</a>
       <a href="#contato">Contato</a>
@@ -1094,13 +1365,13 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
       <div>
         <span class="vb-kicker"><i></i>Jardim Iririú · Joinville - SC</span>
         <h1>Corte firme, barba alinhada e <em>acabamento de respeito.</em></h1>
-        <p class="vb-lead">Escolha seus serviços, indique o estilo desejado e mande tudo pronto direto para o WhatsApp da barbearia — sem precisar explicar do zero na mensagem.</p>
+        <p class="vb-lead">Veja os valores base, confira os horários e monte sua ficha com o total estimado pronto para enviar direto ao WhatsApp da barbearia.</p>
         <div class="acciones">
           <a class="btn gold" href="#agendar"><svg class="icon"><use href="#i-chat"/></svg>Montar pré-agendamento</a>
-          <a class="btn ghost-dark" href="#servicos">Ver serviços</a>
+          <a class="btn ghost-dark" href="#servicos">Ver valores base</a>
         </div>
         <div class="vb-hero-checks">
-          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Adulto e infantil</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Total estimado na hora</span>
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Combo corte + barba</span>
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Confirmação no WhatsApp</span>
         </div>
@@ -1138,10 +1409,8 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
                 </linearGradient>
                 <clipPath id="vb-clip"><rect x="10" y="28" width="36" height="140"/></clipPath>
               </defs>
-              <!-- Topo em latão -->
               <circle cx="28" cy="12" r="8" fill="url(#vb-brass)"/>
               <rect x="6" y="18" width="44" height="10" rx="4" fill="url(#vb-brass)"/>
-              <!-- Cilindro com listras giratórias -->
               <g clip-path="url(#vb-clip)">
                 <g class="vb-pole-scroll">
                   <rect x="10" y="0" width="36" height="252" fill="url(#vb-stripes)"/>
@@ -1149,7 +1418,6 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
                 <rect x="10" y="28" width="36" height="140" fill="url(#vb-glass)"/>
               </g>
               <rect x="10" y="28" width="36" height="140" fill="none" stroke="#c29b50" stroke-width="1"/>
-              <!-- Base em latão -->
               <rect x="6" y="168" width="44" height="10" rx="4" fill="url(#vb-brass)"/>
               <path d="M18 178h20l-6 12h-8z" fill="url(#vb-brass)"/>
             </svg>
@@ -1201,12 +1469,12 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
     </div>
   </div>
 
-  <!-- QUADRO DE SERVIÇOS -->
+  <!-- QUADRO DE SERVIÇOS E PREÇOS BASE -->
   <section id="servicos">
     <div class="vb-sec-head">
-      <span class="vb-eyebrow">Cardápio ilustrativo</span>
-      <h2>Quadro de serviços</h2>
-      <p>Toque em <strong>Selecionar</strong> para adicionar direto na sua ficha de pré-agendamento.</p>
+      <span class="vb-eyebrow">Tabela ilustrativa</span>
+      <h2>Serviços e valores base</h2>
+      <p>Toque em <strong>Selecionar</strong> para somar automaticamente no total estimado da sua ficha.</p>
     </div>
 
     <div class="vb-filters" id="filtros" role="group" aria-label="Filtrar serviços">
@@ -1218,6 +1486,28 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
     </div>
 
     <div class="vb-board" id="servGrid"></div>
+    <p class="vb-price-disclaimer">Valores base e tempos acima são exemplos ilustrativos desta demonstração — os preços oficiais são confirmados diretamente pela Venício Barber Shop.</p>
+  </section>
+
+  <!-- HORÁRIOS DE ATENDIMENTO -->
+  <section id="horarios">
+    <div class="vb-sec-head">
+      <span class="vb-eyebrow">Funcionamento</span>
+      <h2>Horários de atendimento</h2>
+      <p>Grade base ilustrativa pronta para substituir pelos horários oficiais da barbearia.</p>
+    </div>
+
+    <div class="vb-hours-panel">
+      <div class="vb-hours-top">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Quadro da semana</h3>
+        <span class="vb-hours-badge">Exemplo · A confirmar</span>
+      </div>
+      <ul class="vb-hours-list" id="horariosLista"></ul>
+      <div class="vb-hours-foot">
+        <p>Atendimento por ordem de chegada ou agendamento — confirme disponibilidade para hoje e feriados direto no WhatsApp.</p>
+        <a class="btn gold" href="#agendar">Escolher dia e hora</a>
+      </div>
+    </div>
   </section>
 
   <!-- GUIA RÁPIDO DE ESTILOS -->
@@ -1230,12 +1520,12 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
     <div class="vb-styles-grid" id="estilosGrid"></div>
   </section>
 
-  <!-- FORMULÁRIO + FICHA DE RESERVA -->
+  <!-- FORMULÁRIO + FICHA DE RESERVA COM TOTAL -->
   <section id="agendar">
     <div class="vb-sec-head">
       <span class="vb-eyebrow">Pré-agendamento rápido</span>
-      <h2>Monte sua ficha</h2>
-      <p>A mensagem já fica pronta e organizada para enviar ao WhatsApp da Venício Barber Shop.</p>
+      <h2>Monte sua ficha e veja o total</h2>
+      <p>Os serviços somam automaticamente no resumo ao lado com a mensagem pronta para enviar ao WhatsApp.</p>
     </div>
 
     <div class="vb-builder">
@@ -1253,15 +1543,8 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
           <h3>Serviços desejados</h3>
         </div>
         <fieldset class="vb-fieldset">
-          <legend>Marque um ou mais itens</legend>
-          <div class="vb-chips">
-            <label><input type="checkbox" name="servico" value="Corte de cabelo"><span>Corte de cabelo</span></label>
-            <label><input type="checkbox" name="servico" value="Barba"><span>Barba</span></label>
-            <label><input type="checkbox" name="servico" value="Combo corte + barba"><span>Combo corte + barba</span></label>
-            <label><input type="checkbox" name="servico" value="Acabamento"><span>Acabamento</span></label>
-            <label><input type="checkbox" name="servico" value="Sobrancelha"><span>Sobrancelha</span></label>
-            <label><input type="checkbox" name="servico" value="Corte infantil"><span>Corte infantil</span></label>
-          </div>
+          <legend>Marque um ou mais itens (soma automática)</legend>
+          <div class="vb-chips" id="servChips"></div>
         </fieldset>
         <p id="erroServ" role="alert" hidden>Escolha pelo menos um serviço acima ou descreva o que deseja na observação.</p>
 
@@ -1296,7 +1579,7 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
 
         <div class="vb-step-head">
           <span class="vb-num">04</span>
-          <h3>Dia e turno</h3>
+          <h3>Dia e horário preferido</h3>
         </div>
         <fieldset class="vb-fieldset">
           <legend>Quando prefere vir?</legend>
@@ -1307,8 +1590,16 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
             <label><input type="radio" name="quando" value="Data específica"><span>Escolher data</span></label>
           </div>
         </fieldset>
-        <div class="vb-grid-2">
-          <label id="wrapData" hidden>Data preferida<input name="dia" type="date"></label>
+        <div class="vb-grid-2" id="wrapData" hidden style="margin-bottom:.65rem">
+          <label>Data preferida<input name="dia" type="date"></label>
+        </div>
+
+        <fieldset class="vb-fieldset">
+          <legend>Horário sugerido (sujeito à confirmação)</legend>
+          <div class="vb-chips" id="horaChips"></div>
+        </fieldset>
+
+        <div class="vb-grid-2" id="wrapTurno" style="margin-bottom:.5rem">
           <label>Turno preferido
             <select name="turno">
               <option>Qualquer</option>
@@ -1318,6 +1609,7 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
             </select>
           </label>
         </div>
+
         <label>Observação (opcional)<textarea name="obs" rows="2" placeholder="Ex.: criança pequena, preferência por navalha, risquinho lateral…"></textarea></label>
       </form>
 
@@ -1329,13 +1621,33 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
             <span id="statusFicha">0 serviços selecionados</span>
           </div>
           <div class="vb-ticket-body">
+            <!-- Resumo de valores + TOTAL -->
+            <div class="vb-summary-box" aria-live="polite">
+              <div class="vb-summary-title">
+                <span>Resumo de valores</span>
+                <span>Base ilustrativa</span>
+              </div>
+              <ul class="vb-summary-list" id="summaryList"></ul>
+              <div class="vb-combo-tip" id="comboTip" hidden>
+                <span id="comboTipText"></span>
+                <button type="button" class="vb-combo-btn" id="btnCombo">Trocar pelo combo</button>
+              </div>
+              <div class="vb-total-bar">
+                <div class="vb-total-label">
+                  <strong>Total estimado</strong>
+                  <small id="totalMeta">A confirmar no WhatsApp</small>
+                </div>
+                <span class="vb-total-val" id="totalVal">R$ 0,00</span>
+              </div>
+            </div>
+
             <div class="vb-preview">
               <pre id="previa"></pre>
             </div>
             <button class="btn" form="f"><svg class="icon"><use href="#i-chat"/></svg>Enviar pelo WhatsApp</button>
             <button type="button" class="btn ghost" id="btnCopiar"><svg class="icon"><use href="#i-copy"/></svg>Copiar resumo</button>
             <button type="button" class="btn ghost" id="btnLimpar" hidden>Limpar seleção</button>
-            <p class="nota">Horários e valores são confirmados diretamente pela barbearia. Esta página não armazena dados.</p>
+            <p class="nota">Horários e valores são exemplos base nesta demonstração e são confirmados diretamente pela barbearia. Esta página não armazena dados.</p>
           </div>
         </div>
         <div class="vb-zigzag" aria-hidden="true"></div>
@@ -1355,17 +1667,17 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
         <article class="vb-step-card">
           <span class="vb-step-n">01</span>
           <h3>Escolha os serviços</h3>
-          <p>Marque corte, barba, combo, acabamento, sobrancelha ou atendimento infantil.</p>
+          <p>Marque corte, barba, combo, acabamento, sobrancelha ou infantil e veja o total na hora.</p>
         </article>
         <article class="vb-step-card">
           <span class="vb-step-n">02</span>
-          <h3>Defina estilo e turno</h3>
-          <p>Avise sua referência e se prefere vir hoje, amanhã ou em outra data.</p>
+          <h3>Defina dia e horário</h3>
+          <p>Informe estilo, data e uma faixa horária sugerida dentro do quadro semanal.</p>
         </article>
         <article class="vb-step-card">
           <span class="vb-step-n">03</span>
           <h3>Confirme no WhatsApp</h3>
-          <p>A barbearia responde confirmando horário livre e valor atualizado.</p>
+          <p>A barbearia responde confirmando horário livre e valor final atualizado.</p>
         </article>
       </div>
     </div>
@@ -1381,14 +1693,14 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
     </div>
     <div class="vb-info-card">
       <svg class="icon"><use href="#i-clock"/></svg>
-      <h3>Horário de atendimento</h3>
-      <p>Horários de funcionamento a confirmar diretamente pelo WhatsApp antes de ir até o local.</p>
-      <a class="btn ghost" href="https://wa.me/5547996346289">Consultar hoje</a>
+      <h3>Quadro de horários</h3>
+      <p>Consulte a grade base ilustrativa acima e confirme disponibilidade para o mesmo dia direto pelo WhatsApp.</p>
+      <a class="btn ghost" href="#horarios">Ver horários</a>
     </div>
     <div class="vb-info-card">
       <svg class="icon"><use href="#i-chat"/></svg>
       <h3>WhatsApp direto</h3>
-      <p>(47) 99634-6289. Espaço pronto para adicionar fotos reais de cortes, tabela de valores e avaliações do Google.</p>
+      <p>(47) 99634-6289. Espaço pronto para adicionar fotos reais de cortes, tabela oficial e avaliações do Google.</p>
       <a class="btn" href="https://wa.me/5547996346289"><svg class="icon"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
     </div>
   </section>
@@ -1399,16 +1711,19 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
       <span class="vb-eyebrow">Tire suas dúvidas</span>
       <h2>Perguntas frequentes</h2>
     </div>
-    <details><summary>Enviar a ficha já confirma meu horário?</summary><p>Não. O horário só fica reservado após o retorno da barbearia pelo WhatsApp confirmando disponibilidade.</p></details>
-    <details><summary>Os valores aparecem no site?</summary><p>Não. Os valores e combos atuais são informados diretamente pela Venício Barber Shop.</p></details>
-    <details><summary>Vocês guardam meus dados neste site?</summary><p>Não. A página apenas organiza o texto no seu próprio aparelho para abrir no WhatsApp.</p></details>
+    <details><summary>O total mostrado na ficha já é o valor final?</summary><p>Não. Os valores desta demonstração são preços base ilustrativos; o valor final e possíveis promoções são confirmados diretamente pela Venício Barber Shop.</p></details>
+    <details><summary>Escolher um horário já garante minha vaga?</summary><p>Não. O horário só fica reservado após o retorno da barbearia pelo WhatsApp confirmando disponibilidade.</p></details>
+    <details><summary>Vocês guardam meus dados neste site?</summary><p>Não. A página apenas soma os itens e organiza o texto no seu próprio aparelho para abrir no WhatsApp.</p></details>
   </section>
 </main>
 
-<footer class="wrap">Demonstração não oficial criada por Deiby Rangel com dados públicos. Itens ilustrativos. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+<footer class="wrap">Demonstração não oficial criada por Deiby Rangel com dados públicos. Horários, tempos e valores base são ilustrativos. Esta página não armazena dados: apenas prepara a mensagem.</footer>
 
-<div class="vb-mobile-bar" role="region" aria-label="Atalho rápido da ficha">
-  <span id="mobStatus">0 serviços na ficha</span>
+<div class="vb-mobile-bar" role="region" aria-label="Atalho rápido da ficha e total">
+  <div class="vb-mobile-meta">
+    <span id="mobStatus">0 serviços na ficha</span>
+    <strong id="mobTotal">Total: R$ 0,00</strong>
+  </div>
   <a class="btn gold" href="#fichaCard">Ver ficha</a>
 </div>
 
@@ -1416,11 +1731,25 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
 
 <script src="../../assets/demo.js"></script>
 <script>
+/* ==========================================================
+   EDITE AQUI quando a Venício Barber Shop confirmar os dados reais
+   ========================================================== */
+const HORARIOS = [
+  { dia: 'Segunda-feira', faixa: 'Sob consulta (exemplo)', fechado: true },
+  { dia: 'Terça a Sexta', faixa: '09:00 – 19:30 (exemplo)', fechado: false },
+  { dia: 'Sábado', faixa: '08:30 – 18:00 (exemplo)', fechado: false },
+  { dia: 'Domingo e Feriados', faixa: 'Fechado (exemplo)', fechado: true }
+];
+
+const SLOTS_HORA = ['A combinar', '09:00', '10:30', '14:00', '15:30', '17:00', '18:30'];
+
 const SERVICOS = [
   {
     valor: 'Corte de cabelo',
     titulo: 'Corte de cabelo',
     cat: 'Cabelo',
+    preco: 40,
+    duracao: 40,
     desc: 'Degradê, social, tesoura ou navalhado com atenção à proporção e ao caimento.',
     svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="10" width="14" height="22" rx="4" fill="#f3ede2" stroke="#c29b50" stroke-width="2"/><rect x="19" y="6" width="10" height="5" rx="1.5" fill="#c29b50"/><path d="M21 32h6v9a3 3 0 0 1-6 0z" fill="#7b1e2b" stroke="#f3ede2" stroke-width="1.5"/><line x1="20" y1="18" x2="28" y2="18" stroke="#191614" stroke-width="2"/></svg>`
   },
@@ -1428,6 +1757,8 @@ const SERVICOS = [
     valor: 'Barba',
     titulo: 'Barba',
     cat: 'Barba',
+    preco: 30,
+    duracao: 30,
     desc: 'Aparada, alinhada ou desenhada para valorizar o contorno do rosto.',
     svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 18c0-6 5.5-10 12-10s12 4 12 10c0 9-4 19-12 22-8-3-12-13-12-22z" fill="none" stroke="#f3ede2" stroke-width="2.2"/><path d="M14 25c2 5 6 7 10 7s8-2 10-7c-1 8-5 13-10 15-5-2-9-7-10-15z" fill="#7b1e2b" stroke="#c29b50" stroke-width="1.4"/><path d="M18 22h12" stroke="#c29b50" stroke-width="2.2" stroke-linecap="round"/></svg>`
   },
@@ -1435,6 +1766,8 @@ const SERVICOS = [
     valor: 'Combo corte + barba',
     titulo: 'Combo corte + barba',
     cat: 'Combos',
+    preco: 60,
+    duracao: 60,
     desc: 'Visual completo em um único atendimento para sair alinhado da cabeça à barba.',
     svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,5 29,16 41,17 32,25 35,37 24,31 13,37 16,25 7,17 19,16" fill="#7b1e2b" stroke="#c29b50" stroke-width="2"/><path d="M18 18l12 12M30 18 18 30" stroke="#f3ede2" stroke-width="2.2" stroke-linecap="round"/></svg>`
   },
@@ -1442,6 +1775,8 @@ const SERVICOS = [
     valor: 'Acabamento',
     titulo: 'Acabamento',
     cat: 'Detalhes',
+    preco: 20,
+    duracao: 20,
     desc: 'Contorno, nuca e costeletas limpos para manter o corte alinhado entre visitas.',
     svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34 26 18l8 8-16 16z" fill="#f3ede2" stroke="#c29b50" stroke-width="2"/><path d="M27 17 36 8l4 4-9 9z" fill="#7b1e2b" stroke="#f3ede2" stroke-width="1.5"/><line x1="12" y1="40" x2="36" y2="40" stroke="#c29b50" stroke-width="2" stroke-dasharray="3 3"/></svg>`
   },
@@ -1449,6 +1784,8 @@ const SERVICOS = [
     valor: 'Sobrancelha',
     titulo: 'Sobrancelha',
     cat: 'Detalhes',
+    preco: 15,
+    duracao: 15,
     desc: 'Limpeza discreta e natural respeitando o desenho original.',
     svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22c7-8 21-9 32-3" fill="none" stroke="#c29b50" stroke-width="4" stroke-linecap="round"/><ellipse cx="24" cy="31" rx="11" ry="5.5" fill="none" stroke="#f3ede2" stroke-width="2"/><circle cx="24" cy="31" r="2.8" fill="#7b1e2b"/></svg>`
   },
@@ -1456,6 +1793,8 @@ const SERVICOS = [
     valor: 'Corte infantil',
     titulo: 'Corte infantil',
     cat: 'Cabelo',
+    preco: 35,
+    duracao: 35,
     desc: 'Atendimento tranquilo e paciente para crianças saírem com estilo.',
     svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="#f3ede2" stroke-width="2"/><path d="M11 22c3-11 23-11 26 0z" fill="#7b1e2b" stroke="#c29b50" stroke-width="1.8"/><circle cx="19" cy="26" r="1.8" fill="#f3ede2"/><circle cx="29" cy="26" r="1.8" fill="#f3ede2"/><path d="M20 31c2.5 2.5 5.5 2.5 8 0" fill="none" stroke="#c29b50" stroke-width="2" stroke-linecap="round"/></svg>`
   }
@@ -1488,15 +1827,29 @@ const ESTILOS = [
   }
 ];
 
+const brl = v => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
+const servByVal = new Map(SERVICOS.map(s => [s.valor, s]));
+
 const form = document.getElementById('f');
 const servGrid = document.getElementById('servGrid');
+const servChips = document.getElementById('servChips');
+const horaChips = document.getElementById('horaChips');
+const horariosLista = document.getElementById('horariosLista');
 const estilosGrid = document.getElementById('estilosGrid');
 const filtros = document.querySelectorAll('#filtros button');
+const summaryList = document.getElementById('summaryList');
+const comboTip = document.getElementById('comboTip');
+const comboTipText = document.getElementById('comboTipText');
+const btnCombo = document.getElementById('btnCombo');
+const totalVal = document.getElementById('totalVal');
+const totalMeta = document.getElementById('totalMeta');
 const previa = document.getElementById('previa');
 const statusFicha = document.getElementById('statusFicha');
 const mobStatus = document.getElementById('mobStatus');
+const mobTotal = document.getElementById('mobTotal');
 const erroServ = document.getElementById('erroServ');
 const wrapData = document.getElementById('wrapData');
+const wrapTurno = document.getElementById('wrapTurno');
 const btnCopiar = document.getElementById('btnCopiar');
 const btnLimpar = document.getElementById('btnLimpar');
 const vbShowcase = document.getElementById('vbShowcase');
@@ -1523,9 +1876,55 @@ btnLight.onclick = () => {
   btnLight.textContent = lit ? 'Vitrine: Acesa' : 'Vitrine: Apagada';
 };
 
-// Renderizar quadro de serviços
+// Renderizar quadro de horários
+HORARIOS.forEach(h => {
+  const li = document.createElement('li');
+  li.className = `vb-hours-row${h.fechado ? ' is-closed' : ''}`;
+  const d = document.createElement('span');
+  d.className = 'vb-hours-day';
+  d.textContent = h.dia;
+  const dots = document.createElement('span');
+  dots.className = 'vb-hours-dots';
+  dots.setAttribute('aria-hidden', 'true');
+  const t = document.createElement('span');
+  t.className = 'vb-hours-time';
+  t.textContent = h.faixa;
+  li.append(d, dots, t);
+  horariosLista.append(li);
+});
+
+// Renderizar chips de hora sugerida
+SLOTS_HORA.forEach((slot, i) => {
+  const lb = document.createElement('label');
+  const inp = document.createElement('input');
+  inp.type = 'radio';
+  inp.name = 'horaPref';
+  inp.value = slot;
+  if (i === 0) inp.checked = true;
+  const sp = document.createElement('span');
+  sp.textContent = slot;
+  lb.append(inp, sp);
+  horaChips.append(lb);
+});
+
+// Renderizar quadro de serviços + chips sincronizados com preços base
 const servMap = new Map();
 SERVICOS.forEach(s => {
+  // Chip do formulário
+  const lb = document.createElement('label');
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.name = 'servico';
+  cb.value = s.valor;
+  const sp = document.createElement('span');
+  sp.append(s.titulo + ' ');
+  const b = document.createElement('b');
+  b.textContent = brl(s.preco).replace(',00', '');
+  sp.append(b);
+  lb.append(cb, sp);
+  servChips.append(lb);
+
+  // Card do quadro
   const card = document.createElement('article');
   card.className = 'vb-card';
   card.dataset.cat = s.cat;
@@ -1547,25 +1946,28 @@ SERVICOS.forEach(s => {
 
   const foot = document.createElement('div');
   foot.className = 'vb-card-foot';
-  const info = document.createElement('small');
-  info.textContent = 'Valor a confirmar';
+  const priceMeta = document.createElement('div');
+  priceMeta.className = 'vb-price-meta';
+  const pr = document.createElement('strong');
+  pr.textContent = brl(s.preco);
+  const dur = document.createElement('small');
+  dur.textContent = `Base · ~${s.duracao} min`;
+  priceMeta.append(pr, dur);
+
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'btn';
   btn.textContent = 'Selecionar';
   btn.onclick = () => {
-    const cb = [...form.querySelectorAll('input[name="servico"]')].find(c => c.value === s.valor);
-    if (cb) {
-      cb.checked = !cb.checked;
-      atualizar();
-      notificar(cb.checked ? `Adicionado: ${s.titulo}` : `Removido: ${s.titulo}`);
-    }
+    cb.checked = !cb.checked;
+    atualizar();
+    notificar(cb.checked ? `Adicionado: ${s.titulo} (${brl(s.preco)})` : `Removido: ${s.titulo}`);
   };
-  foot.append(info, btn);
+  foot.append(priceMeta, btn);
 
   card.append(top, h3, p, foot);
   servGrid.append(card);
-  servMap.set(s.valor, { card, btn });
+  servMap.set(s.valor, { card, btn, cb });
 });
 
 // Filtros do quadro
@@ -1612,32 +2014,122 @@ const lerRadio = n => {
 const lerServicos = () =>
   [...form.querySelectorAll('input[name="servico"]:checked')].map(c => c.value);
 
+function calcularResumo(lista) {
+  let total = 0;
+  let duracao = 0;
+  const itens = [];
+  lista.forEach(val => {
+    const item = servByVal.get(val);
+    if (item) {
+      total += item.preco;
+      duracao += item.duracao;
+      itens.push(item);
+    }
+  });
+  return { itens, total, duracao };
+}
+
 function montarTexto() {
   const lista = lerServicos();
+  const { itens, total, duracao } = calcularResumo(lista);
   const quando = lerRadio('quando');
   const dataTxt = quando === 'Data específica' ? fmtData(lerTexto('dia')) : quando;
+  const horaPref = lerRadio('horaPref');
+  const prefTempo = horaPref && horaPref !== 'A combinar'
+    ? `Preferência: ${dataTxt} · Hora sugerida: ${horaPref} (a confirmar)`
+    : `Preferência: ${dataTxt} · Turno: ${lerTexto('turno')}`;
   const barbaDet = lerRadio('barbaDet');
+
+  const linhasServ = itens.length
+    ? ['Serviços:', ...itens.map(i => `• ${i.titulo} — ${brl(i.preco)} (base)`)]
+    : ['Serviços: A definir com a barbearia'];
+
+  const linhaTotal = itens.length
+    ? [`Duração estimada: ~${duracao} min`, `Total estimado (base): ${brl(total)} (valor final a confirmar)`]
+    : ['Total estimado (base): A confirmar com a barbearia'];
+
   return [
     'Olá, Venício Barber Shop! Quero solicitar um pré-agendamento:',
     `Nome: ${lerTexto('nome') || 'A informar'}`,
-    `Serviços: ${lista.length ? lista.join(', ') : 'A definir'}`,
+    ...linhasServ,
     `Estilo de corte: ${lerRadio('estilo')}`,
     ...(barbaDet && barbaDet !== 'Não se aplica' ? [`Barba: ${barbaDet}`] : []),
-    `Preferência: ${dataTxt} · Turno: ${lerTexto('turno')}`,
-    ...(lerTexto('obs') ? [`Observação: ${lerTexto('obs')}`] : [])
+    prefTempo,
+    ...(lerTexto('obs') ? [`Observação: ${lerTexto('obs')}`] : []),
+    ...linhaTotal
   ].join('\n');
 }
 
+// Dica inteligente para trocar Corte + Barba pelo Combo
+btnCombo.onclick = () => {
+  const c = servMap.get('Corte de cabelo');
+  const b = servMap.get('Barba');
+  const cb = servMap.get('Combo corte + barba');
+  if (c && b && cb) {
+    c.cb.checked = false;
+    b.cb.checked = false;
+    cb.cb.checked = true;
+    atualizar();
+    notificar(`Combo aplicado: ${brl(servByVal.get('Combo corte + barba').preco)}`);
+  }
+};
+
 function atualizar() {
   const marcados = lerServicos();
+  const { itens, total, duracao } = calcularResumo(marcados);
   const estiloAtual = lerRadio('estilo');
   const quando = lerRadio('quando');
-  wrapData.hidden = quando !== 'Data específica';
+  const horaPref = lerRadio('horaPref');
 
-  const txtCount = `${marcados.length} serviço${marcados.length === 1 ? '' : 's'} selecionado${marcados.length === 1 ? '' : 's'}`;
-  statusFicha.textContent = txtCount;
-  mobStatus.textContent = `${marcados.length} serviço${marcados.length === 1 ? '' : 's'} na ficha`;
+  wrapData.hidden = quando !== 'Data específica';
+  wrapTurno.hidden = horaPref !== 'A combinar';
+
+  statusFicha.textContent = `${marcados.length} serviço${marcados.length === 1 ? '' : 's'} selecionado${marcados.length === 1 ? '' : 's'}`;
+  mobStatus.textContent = `${marcados.length} serv. na ficha`;
+  mobTotal.textContent = itens.length ? `Total: ${brl(total)}` : 'Total: R$ 0,00';
   btnLimpar.hidden = marcados.length < 1;
+
+  // Atualizar lista de valores + TOTAL no card da ficha
+  summaryList.replaceChildren();
+  if (!itens.length) {
+    const empty = document.createElement('li');
+    empty.className = 'vb-summary-empty';
+    empty.textContent = 'Nenhum serviço selecionado ainda.';
+    summaryList.append(empty);
+    totalVal.textContent = 'R$ 0,00';
+    totalMeta.textContent = 'Escolha um ou mais serviços';
+  } else {
+    itens.forEach(it => {
+      const li = document.createElement('li');
+      const nome = document.createElement('span');
+      nome.textContent = it.titulo;
+      const preco = document.createElement('span');
+      preco.textContent = brl(it.preco);
+      li.append(nome, preco);
+      summaryList.append(li);
+    });
+    totalVal.textContent = brl(total);
+    totalMeta.textContent = `~${duracao} min · valor final a confirmar`;
+  }
+
+  // Sugerir combo se Corte + Barba estiverem marcados separados
+  const temCorte = marcados.includes('Corte de cabelo');
+  const temBarba = marcados.includes('Barba');
+  const temCombo = marcados.includes('Combo corte + barba');
+  const objCorte = servByVal.get('Corte de cabelo');
+  const objBarba = servByVal.get('Barba');
+  const objCombo = servByVal.get('Combo corte + barba');
+  if (temCorte && temBarba && !temCombo && objCorte && objBarba && objCombo) {
+    const economia = (objCorte.preco + objBarba.preco) - objCombo.preco;
+    if (economia > 0) {
+      comboTipText.textContent = `Dica: no Combo corte + barba sai ${brl(objCombo.preco)} (economia de ${brl(economia)} no valor base).`;
+      comboTip.hidden = false;
+    } else {
+      comboTip.hidden = true;
+    }
+  } else {
+    comboTip.hidden = true;
+  }
 
   servMap.forEach(({ card, btn }, valor) => {
     const ativo = marcados.includes(valor);
