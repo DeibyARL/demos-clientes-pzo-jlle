@@ -965,7 +965,7 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
       <div>
         <span class="cm-kicker"><i></i>Bairro Floresta · Joinville - SC</span>
         <h1>Cuidado odontológico com <em>leveza, clareza</em> e atendimento ágil.</h1>
-        <p class="cm-lead">Escolha o motivo da consulta, defina o turno e o mês ou uma data de preferência — sua mensagem já vai pronta para o WhatsApp da recepção.</p>
+        <p class="cm-lead">Escolha o motivo da consulta e envie sua solicitação — a recepção retorna pelo WhatsApp informando os próximos horários disponíveis.</p>
         <div class="cm-actions">
           <a class="btn sand" href="#agendar"><svg class="icon"><use href="#i-chat"/></svg>Solicitar pré-agendamento</a>
           <a class="btn ghost-light" href="#servicos">Ver tratamentos</a>
@@ -973,7 +973,7 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
         <div class="cm-hero-checks">
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Triagem rápida no celular</span>
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Adulto e odontopediatria</span>
-          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Confirmação pelo WhatsApp</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Disponibilidade pelo WhatsApp</span>
         </div>
       </div>
 
@@ -1008,7 +1008,7 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
   <section class="cm-highlights" aria-label="Facilidades do pré-agendamento">
     <div class="cm-pill-card">
       <strong>Sem filas de perguntas</strong>
-      <span>A recepção já recebe motivo, turno e data preferida logo na primeira mensagem.</span>
+      <span>A recepção já recebe o motivo e a preferência de turno logo na primeira mensagem.</span>
     </div>
     <div class="cm-pill-card">
       <strong>Pensado para o celular</strong>
@@ -1081,38 +1081,14 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
 
         <div class="cm-step-head">
           <span class="cm-num">03</span>
-          <h3>Preferência de data e turno</h3>
+          <h3>Disponibilidade e turno</h3>
         </div>
-        <fieldset class="cm-fieldset">
-          <legend>Quando prefere agendar?</legend>
-          <div class="cm-chips">
-            <label><input type="radio" name="quando" value="O quanto antes" checked><span>O quanto antes</span></label>
-            <label><input type="radio" name="quando" value="Hoje"><span>Hoje</span></label>
-            <label><input type="radio" name="quando" value="Amanhã"><span>Amanhã</span></label>
-            <label><input type="radio" name="quando" value="Escolher mês"><span>Escolher mês</span></label>
-            <label><input type="radio" name="quando" value="Data específica"><span>Data específica</span></label>
-          </div>
-        </fieldset>
-
+        <div class="cm-pill-card" style="margin-bottom:.9rem">
+          <strong>A clínica avisa os horários livres</strong>
+          <span>Você não precisa escolher data: a recepção verifica a agenda e informa a disponibilidade pelo WhatsApp.</span>
+        </div>
         <div class="cm-grid-2">
-          <label class="cm-field" id="wrapMes" hidden>Mês preferido
-            <select name="mes">
-              <option>Janeiro</option>
-              <option>Fevereiro</option>
-              <option>Março</option>
-              <option>Abril</option>
-              <option>Maio</option>
-              <option>Junho</option>
-              <option>Julho</option>
-              <option>Agosto</option>
-              <option>Setembro</option>
-              <option>Outubro</option>
-              <option>Novembro</option>
-              <option>Dezembro</option>
-            </select>
-          </label>
-          <label class="cm-field" id="wrapData" hidden>Data preferida<input name="dia" type="date"></label>
-          <label class="cm-field">Turno preferido
+          <label class="cm-field">Turno preferido (opcional)
             <select name="turno">
               <option>Qualquer turno</option>
               <option>Manhã</option>
@@ -1145,7 +1121,7 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
           <button class="btn" form="f"><svg class="icon"><use href="#i-chat"/></svg>Enviar pelo WhatsApp</button>
           <button type="button" class="btn ghost" id="btnCopiar"><svg class="icon"><use href="#i-copy"/></svg>Copiar mensagem</button>
           <button type="button" class="btn ghost" id="btnLimpar" hidden>Limpar seleção</button>
-          <p class="cm-note">A consulta só fica confirmada após o retorno da recepção pelo WhatsApp. Esta página não salva seus dados.</p>
+          <p class="cm-note">A recepção retorna pelo WhatsApp informando os horários livres para confirmação. Esta página não salva seus dados.</p>
         </div>
       </aside>
     </div>
@@ -1167,8 +1143,8 @@ body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
         </article>
         <article class="cm-step-box">
           <span class="cm-step-badge">02</span>
-          <h3>Informe data e turno</h3>
-          <p>Avise se quer ir o quanto antes, hoje, amanhã, em algum mês ou em uma data específica.</p>
+          <h3>Envie sua solicitação</h3>
+          <p>Informe seu turno preferido (opcional) e aguarde a clínica avisar as opções livres no WhatsApp.</p>
         </article>
         <article class="cm-step-box">
           <span class="cm-step-badge">03</span>
@@ -1279,26 +1255,12 @@ const previa = document.getElementById('previa');
 const statusResumo = document.getElementById('statusResumo');
 const mobStatus = document.getElementById('mobStatus');
 const erroMotivo = document.getElementById('erroMotivo');
-const wrapMes = document.getElementById('wrapMes');
-const wrapData = document.getElementById('wrapData');
 const btnCopiar = document.getElementById('btnCopiar');
 const btnLimpar = document.getElementById('btnLimpar');
 
 const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const notificar = msg => (typeof avisar === 'function' ? avisar(msg) : null);
 const irA = id => document.getElementById(id).scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth' });
-const fmtData = iso => {
-  if (!iso) return 'A combinar';
-  return typeof fechaTexto === 'function' ? fechaTexto(iso) : iso.split('-').reverse().join('/');
-};
-
-// Selecionar mês atual por padrão no seletor
-const mesSelect = form.elements.mes;
-const mesAtualIdx = new Date().getMonth();
-if (mesSelect && mesSelect.options[mesAtualIdx]) {
-  mesSelect.selectedIndex = mesAtualIdx;
-}
-
 // Renderizar chips e cartões sincronizados
 const servMap = new Map();
 SERVICOS.forEach(s => {
@@ -1372,27 +1334,19 @@ const lerMotivos = () =>
 
 function montarTexto() {
   const lista = lerMotivos();
-  const quando = lerRadio('quando');
-  let prefQuando = quando;
-  if (quando === 'Escolher mês') prefQuando = `Mês de ${lerTexto('mes')}`;
-  if (quando === 'Data específica') prefQuando = fmtData(lerTexto('dia'));
-
   return [
     'Olá, Clínica Dentária May! Gostaria de solicitar um pré-agendamento:',
     `Paciente: ${lerTexto('nome') || 'A informar'}`,
     `Primeira consulta: ${lerRadio('primeira')}`,
     `Motivo: ${lista.length ? lista.join(', ') : 'A definir com a recepção'}`,
     ...(lista.includes('Atendimento de urgência') ? ['Prioridade: solicitação de urgência (sujeita à disponibilidade).'] : []),
-    `Preferência: ${prefQuando} · Turno: ${lerTexto('turno')}`,
+    `Disponibilidade: aguardo os próximos horários disponíveis (Turno preferido: ${lerTexto('turno')}).`,
     ...(lerTexto('obs') ? [`Observação: ${lerTexto('obs')}`] : [])
   ].join('\n');
 }
 
 function atualizar() {
   const marcados = lerMotivos();
-  const quando = lerRadio('quando');
-  wrapMes.hidden = quando !== 'Escolher mês';
-  wrapData.hidden = quando !== 'Data específica';
 
   statusResumo.textContent = `${marcados.length} motivo${marcados.length === 1 ? '' : 's'} selecionado${marcados.length === 1 ? '' : 's'}`;
   mobStatus.textContent = `${marcados.length} motivo${marcados.length === 1 ? '' : 's'} na prévia`;
