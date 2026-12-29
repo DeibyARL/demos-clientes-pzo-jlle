@@ -4,152 +4,1053 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Venício Cabeleireiro And Barber Shop | Joinville</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<title>Venício Barber Shop | Pré-agendamento em Joinville</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="../../assets/demo.css" rel="stylesheet">
 <style>
 :root {
   color-scheme: light;
   --bg: #f3ede2;
   --fg: #191614;
-  --card: #fffdf8;
-  --line: #cfc3ae;
+  --fg-muted: #50463f;
+  --card: #faf6ee;
+  --line: #d4c8b4;
   --accent: #7b1e2b;
-  --accent-fg: #ffffff;
-  --soft: #ead9cf;
-  --radius: .35rem;
-  --pill: .25rem;
+  --accent-hi: #962636;
+  --accent-fg: #f3ede2;
+  --gold: #c29b50;
+  --gold-soft: #ede2c9;
+  --soft: #efe5d8;
+  --radius: .95rem;
+  --pill: 2.5rem;
   --display: "Bebas Neue", Impact, sans-serif;
-  --body: Lato, system-ui, sans-serif;
+  --serif: "Playfair Display", Georgia, serif;
+  --body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
 }
-.poste {
-  height: .45rem;
-  background: repeating-linear-gradient(125deg, #7b1e2b 0 18px, #f3ede2 18px 32px, #1d3557 32px 50px, #f3ede2 50px 64px);
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(#1916140d 1px, transparent 1px),
+    linear-gradient(180deg, #f3ede2 0%, #ede4d5 100%);
+  background-size: 24px 24px, 100% 100%;
+  color: var(--fg);
+  font-family: var(--body);
 }
+
+/* ---------- FAIXA SUPERIOR BARBER POLE ---------- */
+.vb-stripe {
+  height: .42rem;
+  background: repeating-linear-gradient(
+    -55deg,
+    #7b1e2b 0px, #7b1e2b 16px,
+    #f3ede2 16px, #f3ede2 26px,
+    #191614 26px, #191614 40px,
+    #f3ede2 40px, #f3ede2 48px,
+    #c29b50 48px, #c29b50 54px,
+    #f3ede2 54px, #f3ede2 60px
+  );
+  border-bottom: 1px solid #191614;
+}
+
+/* ---------- CABEÇALHO ---------- */
 header {
-  background: #161412;
+  background: #191614f5;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid #3c322b;
   color: #f3ede2;
-  border-bottom: 2px solid #b8924a;
+  position: sticky;
+  top: 0;
+  z-index: 40;
 }
-header .btn {
-  background: #c29b50;
-  border-color: #c29b50;
-  color: #161412;
+header .marca {
+  color: #f3ede2;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  text-decoration: none;
 }
-h1, h2 {
-  letter-spacing: .04em;
+.vb-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: .95;
+}
+.vb-wordmark b {
+  font-family: var(--display);
+  font-size: 1.55rem;
+  letter-spacing: .07em;
+  color: #f3ede2;
   font-weight: 400;
 }
-h1 {
-  font-size: clamp(3rem, 9.5vw, 5.4rem);
-  line-height: .96;
+.vb-wordmark small {
+  font-family: var(--mono);
+  font-size: .58rem;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: .08rem;
 }
-.hero figure {
-  padding: .9rem;
-  background: #161412;
-  color: #d8cebd;
-  border: 2px solid #b8924a;
-  box-shadow: 0 1.2rem 2.4rem #16141226;
+header nav a {
+  color: #dfd4c2;
+  font-weight: 600;
+  font-size: .9rem;
 }
-.hero figure figcaption {
-  margin-top: .6rem;
-}
-.menu-barba {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-top: 5px solid #161412;
-  border-bottom: 3px double #b8924a;
-  padding: .5rem 1.25rem;
-}
-label.s {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin: 0;
-  padding: 1rem 0;
-  border-bottom: 1px solid #e5dccb;
+header nav a:hover { color: var(--gold); }
+header .btn {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #191614;
   font-weight: 700;
-  cursor: pointer;
 }
-label.s:last-of-type {
-  border-bottom: 0;
+header .btn:hover {
+  background: #d4b068;
+  border-color: #d4b068;
 }
-label.s input[type="checkbox"] {
-  display: inline-block;
-  width: 1.25rem;
-  height: 1.25rem;
+
+/* Botões com contraste >= 6:1 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+  background: var(--accent);
+  border: 1.5px solid var(--accent);
+  color: #f3ede2;
+  font-family: var(--body);
+  font-weight: 700;
+  border-radius: .55rem;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.btn:hover {
+  background: var(--accent-hi);
+  border-color: var(--accent-hi);
+  transform: translateY(-1px);
+  box-shadow: 0 .4rem 1.1rem #7b1e2b33;
+}
+.btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.btn.gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #191614;
+}
+.btn.gold:hover {
+  background: #d5b26a;
+  border-color: #d5b26a;
+  box-shadow: 0 .4rem 1.1rem #c29b5038;
+}
+.btn.ghost {
+  background: transparent;
+  border-color: #b7a68c;
+  color: var(--fg);
+}
+.btn.ghost:hover {
+  background: #e9dfd0;
+  border-color: var(--fg);
+}
+.btn.ghost-dark {
+  background: transparent;
+  border-color: #7c6d5c;
+  color: #f3ede2;
+}
+.btn.ghost-dark:hover {
+  background: #2b2521;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ---------- HERO EDITORIAL ESCURO ---------- */
+main section.vb-hero-band {
+  max-width: none;
+  width: 100%;
   margin: 0;
-  flex: none;
-  accent-color: var(--accent);
+  padding: clamp(2.1rem, 5vw, 3.9rem) clamp(1rem, 4vw, 2rem);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(194, 155, 80, .04) 0px,
+      rgba(194, 155, 80, .04) 1px,
+      transparent 1px,
+      transparent 38px
+    ),
+    radial-gradient(circle at 82% 28%, rgba(123, 30, 43, .32) 0%, transparent 48%),
+    radial-gradient(circle at 12% 90%, rgba(194, 155, 80, .12) 0%, transparent 42%),
+    #191614;
+  border-bottom: 2px solid var(--gold);
+  color: #f3ede2;
 }
-label.s .nome-s {
-  font-size: 1.05rem;
+.vb-hero-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 2.4rem;
+  align-items: center;
 }
-label.s .traco {
-  flex: 1;
-  border-bottom: 2px dotted #b7aa94;
-  min-width: 1rem;
+.vb-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .34rem .88rem;
+  border-radius: .4rem;
+  background: rgba(123, 30, 43, .35);
+  border: 1px solid #a63445;
+  color: #f3ede2;
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: 1rem;
 }
-label.s em {
-  font-style: normal;
-  font-size: .82rem;
-  color: #5d5246;
-  white-space: nowrap;
+.vb-kicker i {
+  width: .46rem;
+  height: .46rem;
+  border-radius: 50%;
+  background: var(--gold);
+  display: inline-block;
+  box-shadow: 0 0 0 3px rgba(194, 155, 80, .28);
 }
-label.s:has(:checked) {
-  color: var(--accent);
+.vb-hero-inner h1 {
+  font-family: var(--display);
+  font-size: clamp(2.85rem, 6.2vw, 4.9rem);
+  font-weight: 400;
+  line-height: .96;
+  letter-spacing: .025em;
+  color: #f3ede2;
+  margin: 0 0 1.05rem;
 }
-label.s:has(:checked) em {
-  color: var(--accent);
-  font-weight: 900;
+.vb-hero-inner h1 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: .78em;
+  letter-spacing: -.01em;
+  color: var(--gold);
+  display: inline-block;
 }
-.painel-cont {
+.vb-lead {
+  color: #d6cbb9;
+  font-size: 1.03rem;
+  line-height: 1.62;
+  max-width: 46ch;
+  margin: 0 0 1.55rem;
+}
+.vb-hero-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.3rem;
+  margin-top: 1.65rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed #4a3f36;
+  font-family: var(--mono);
+  font-size: .74rem;
+  color: #dfd4c2;
+}
+.vb-hero-checks span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.vb-hero-checks svg {
+  width: .92rem;
+  height: .92rem;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 2.3;
+}
+
+/* Vitrine com poste de barbeiro animado */
+.vb-showcase {
+  margin: 0 auto;
+  max-width: 28rem;
+  width: 100%;
+  background: linear-gradient(160deg, #241f1c 0%, #171412 100%);
+  border: 1.5px solid #4e4135;
+  border-radius: 1rem;
+  padding: 1.15rem;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .48), inset 0 0 0 1px rgba(194, 155, 80, .18);
+  position: relative;
+  transition: box-shadow .35s ease, border-color .35s ease;
+}
+.vb-showcase.is-lit {
+  border-color: var(--gold);
+  box-shadow:
+    0 1.5rem 3.2rem rgba(0, 0, 0, .5),
+    0 0 2.6rem rgba(194, 155, 80, .24),
+    inset 0 0 2.2rem rgba(194, 155, 80, .1);
+}
+.vb-showcase-top {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.15rem;
+  align-items: center;
+  padding: .95rem;
+  border-radius: .72rem;
+  background: radial-gradient(circle at 30% 45%, #2b231e 0%, #13100e 100%);
+  border: 1px solid #3c322a;
+}
+.vb-showcase.is-lit .vb-showcase-top {
+  background:
+    radial-gradient(circle at 28% 48%, rgba(194, 155, 80, .24) 0%, transparent 55%),
+    radial-gradient(circle at 75% 40%, rgba(123, 30, 43, .28) 0%, transparent 60%),
+    #14110f;
+}
+.vb-pole-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.vb-pole-svg {
+  width: 56px;
+  height: 196px;
+  display: block;
+  filter: drop-shadow(0 .4rem .8rem rgba(0, 0, 0, .65));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vb-pole-scroll {
+    animation: vbPoleSpin 3.4s linear infinite;
+  }
+  .vb-showcase.is-paused .vb-pole-scroll {
+    animation-play-state: paused;
+  }
+}
+@keyframes vbPoleSpin {
+  from { transform: translateY(0); }
+  to { transform: translateY(-56px); }
+}
+
+.vb-crest-box {
+  text-align: center;
+  border: 1px solid rgba(194, 155, 80, .42);
+  outline: 1px solid rgba(194, 155, 80, .18);
+  outline-offset: -5px;
+  border-radius: .65rem;
+  padding: 1rem .75rem;
+  background: rgba(25, 22, 20, .75);
+}
+.vb-crest-box svg {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto .35rem;
+  display: block;
+}
+.vb-crest-tag {
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+}
+.vb-crest-name {
+  font-family: var(--display);
+  font-size: 2rem;
+  letter-spacing: .06em;
+  line-height: 1;
+  color: #f3ede2;
+  margin: .2rem 0 .12rem;
+  display: block;
+}
+.vb-crest-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: .92rem;
+  color: #d6cbb9;
+  display: block;
+  margin-bottom: .75rem;
+}
+.vb-crest-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: .45rem 0 .6rem;
+}
+.vb-crest-loc {
+  font-family: var(--mono);
+  font-size: .64rem;
+  color: #c8bba8;
+  letter-spacing: .08em;
+}
+
+.vb-showcase-ctrl {
+  margin-top: .85rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: .75rem;
-  margin-top: 1rem;
+  gap: .5rem;
 }
-#erro {
+.vb-toggle {
+  border: 1px solid #594b3e;
+  background: #231e1b;
+  color: #f3ede2;
+  font-family: var(--mono);
+  font-size: .7rem;
+  font-weight: 600;
+  padding: .42rem .75rem;
+  border-radius: .45rem;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.vb-toggle:hover { border-color: var(--gold); color: var(--gold); }
+.vb-toggle[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: #a63445;
+  color: #f3ede2;
+}
+.vb-showcase-ctrl span {
+  font-family: var(--mono);
+  font-size: .68rem;
+  color: #bfb3a1;
+  margin-left: auto;
+}
+
+/* ---------- FAIXA VINHO ---------- */
+.vb-ribbon {
+  background: var(--accent);
+  color: #f3ede2;
+  overflow: hidden;
+  padding: .7rem 0;
+  border-bottom: 1.5px solid #191614;
+}
+.vb-marquee {
+  display: flex;
+  width: max-content;
+  gap: 2.1rem;
+  font-family: var(--display);
+  font-size: 1.08rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding-inline: 1rem;
+}
+.vb-marquee b { color: var(--gold); font-family: var(--body); font-size: .78rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .vb-marquee { animation: vbScroll 28s linear infinite; }
+  .vb-ribbon:hover .vb-marquee { animation-play-state: paused; }
+}
+@keyframes vbScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- CABEÇALHOS ---------- */
+.vb-sec-head {
+  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto 1.75rem;
+}
+.vb-eyebrow {
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .16em;
   color: var(--accent);
-  font-weight: 900;
-  margin: .5rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: .35rem;
 }
-.campos {
+.vb-eyebrow::before, .vb-eyebrow::after {
+  content: "";
+  width: 1.25rem;
+  height: 1px;
+  background: var(--gold);
+}
+.vb-sec-head h2 {
+  font-family: var(--display);
+  font-size: clamp(2.15rem, 4.4vw, 3.1rem);
+  font-weight: 400;
+  letter-spacing: .03em;
+  color: var(--fg);
+  margin: 0 0 .42rem;
+  line-height: 1.02;
+}
+.vb-sec-head p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: .98rem;
+  line-height: 1.55;
+}
+
+/* ---------- QUADRO DE SERVIÇOS ---------- */
+.vb-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .48rem;
+  margin-bottom: 1.55rem;
+}
+button.vb-filter {
+  padding: .48rem 1rem;
+  border-radius: .45rem;
+  border: 1.5px solid #c9bba4;
+  background: var(--card);
+  color: var(--fg);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+button.vb-filter:hover { border-color: var(--accent); color: var(--accent); }
+button.vb-filter[aria-pressed="true"] {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--gold);
+}
+
+.vb-board {
   display: grid;
-  gap: 0 .8rem;
+  gap: 1.05rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+}
+.vb-card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-top: 3.5px solid var(--fg);
+  border-radius: .75rem;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  position: relative;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.vb-card:hover {
+  transform: translateY(-2px);
+  border-top-color: var(--accent);
+  box-shadow: 0 .8rem 1.8rem rgba(25, 22, 20, .1);
+}
+.vb-card.is-selected {
+  border-color: var(--accent);
+  border-top-color: var(--accent);
+  background: #fbf3eb;
+  box-shadow: 0 0 0 2px rgba(123, 30, 43, .22), 0 .85rem 1.8rem rgba(25, 22, 20, .1);
+}
+.vb-card[hidden] { display: none; }
+
+.vb-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.vb-icon-box {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: .6rem;
+  background: #191614;
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.vb-icon-box svg {
+  width: 2.3rem;
+  height: 2.3rem;
+  display: block;
+}
+.vb-cat-tag {
+  font-family: var(--mono);
+  font-size: .66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  padding: .22rem .55rem;
+  border-radius: .3rem;
+  background: var(--gold-soft);
+  color: #4f3a12;
+  border: 1px solid #d4bd89;
+}
+.vb-card h3 {
+  font-family: var(--display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: .03em;
+  color: var(--fg);
+  margin: .1rem 0 .25rem;
+  line-height: 1.05;
+}
+.vb-card p {
+  margin: 0;
+  font-size: .88rem;
+  color: var(--fg-muted);
+  line-height: 1.5;
+}
+.vb-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  margin-top: auto;
+  padding-top: .72rem;
+  border-top: 1px dashed #c8baa3;
+}
+.vb-card-foot small {
+  font-family: var(--mono);
+  font-size: .7rem;
+  color: var(--fg-muted);
+}
+.vb-card-foot .btn {
+  padding: .46rem .9rem;
+  font-size: .82rem;
+}
+.vb-card.is-selected .vb-card-foot .btn {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--gold);
+}
+
+/* ---------- GUIA RÁPIDO DE ESTILOS ---------- */
+.vb-styles-grid {
+  display: grid;
+  gap: .95rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(13.5rem, 100%), 1fr));
+}
+button.vb-style-btn {
+  text-align: left;
+  background: #191614;
+  color: #f3ede2;
+  border: 1.5px solid #3c322b;
+  border-radius: .85rem;
+  padding: .85rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  font: inherit;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+button.vb-style-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: 0 .85rem 1.8rem rgba(25, 22, 20, .24);
+}
+button.vb-style-btn.is-active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--accent), 0 .85rem 1.8rem rgba(25, 22, 20, .24);
+}
+.vb-style-art {
+  background: #241f1c;
+  border: 1px solid #3f352d;
+  border-radius: .55rem;
+  padding: .4rem;
+}
+.vb-style-art svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  display: block;
+}
+button.vb-style-btn strong {
+  font-family: var(--display);
+  font-size: 1.32rem;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--gold);
+  display: block;
+}
+button.vb-style-btn small {
+  color: #d6cbb9;
+  font-size: .8rem;
+  line-height: 1.4;
+  display: block;
+}
+
+/* ---------- FORMULÁRIO + COMANDA DA CADEIRA ---------- */
+.vb-builder {
+  display: grid;
+  gap: 1.6rem;
+  align-items: start;
+}
+.vb-form-card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: .95rem;
+  padding: clamp(1.2rem, 3vw, 1.9rem);
+  box-shadow: 0 .85rem 2.2rem rgba(25, 22, 20, .08);
+}
+.vb-step-head {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 .9rem;
+}
+.vb-num {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: .35rem;
+  background: var(--fg);
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: .8rem;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid var(--gold);
+}
+.vb-step-head h3 {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--fg);
+  margin: 0;
+}
+.vb-sep {
+  border: 0;
+  border-top: 1px dashed #c8bba3;
+  margin: 1.35rem 0;
+}
+.vb-grid-2 {
+  display: grid;
+  gap: .3rem .85rem;
   grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
 }
-.ficha-barba {
-  border-style: solid;
-  border-color: #161412;
-  border-top: 6px solid var(--accent);
-  box-shadow: 0 .8rem 2rem #16141214;
+.vb-form-card label {
+  color: var(--fg);
+  font-weight: 600;
+  font-size: .87rem;
 }
-.ficha-barba pre {
-  padding: 1rem;
-  background: #f8f3ea;
-  border: 1px dashed #a89982;
-  margin: .75rem 0 1rem;
+.vb-form-card input:not([type="radio"]):not([type="checkbox"]),
+.vb-form-card select,
+.vb-form-card textarea {
+  border: 1.5px solid #c9bba4;
+  border-radius: .5rem;
+  background: #f6f0e6;
+  color: var(--fg);
 }
-.ficha-barba .btn {
-  width: 100%;
-  margin-top: .6rem;
+.vb-form-card input:focus,
+.vb-form-card select:focus,
+.vb-form-card textarea:focus {
+  border-color: var(--accent);
+  background: #ffffff;
+  outline: none;
 }
-.faixa-editorial {
-  display: grid;
-  gap: 1.5rem;
-  padding: 2rem 1.5rem;
-  background: #161412;
+.vb-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+  min-width: 0;
+}
+.vb-fieldset legend {
+  color: var(--fg);
+  font-weight: 700;
+  font-size: .86rem;
+  margin-bottom: .5rem;
+}
+.vb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.vb-chips label {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+.vb-chips input[type="radio"],
+.vb-chips input[type="checkbox"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  margin: 0;
+}
+.vb-chips span {
+  display: inline-flex;
+  align-items: center;
+  padding: .46rem .88rem;
+  border-radius: .42rem;
+  border: 1.5px solid #c5b69f;
+  background: #f3ede2;
+  color: var(--fg);
+  font-size: .83rem;
+  font-weight: 600;
+  transition: all .14s ease;
+}
+.vb-chips label:hover span { border-color: var(--accent); color: var(--accent); }
+.vb-chips input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
   color: #f3ede2;
-  border-left: 5px solid #b8924a;
 }
-.faixa-editorial .icon {
-  color: #c29b50;
+.vb-chips input:focus-visible + span {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
 }
-@media (min-width: 800px) {
-  .faixa-editorial { grid-template-columns: repeat(3, 1fr); }
+#erroServ {
+  margin: .4rem 0 0;
+  padding: .65rem .85rem;
+  border-left: 3.5px solid var(--accent);
+  border-radius: .35rem;
+  background: #f6e7e9;
+  color: #5b141e;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+/* Ficha serrilhada de barbearia */
+.vb-ticket-wrap {
+  filter: drop-shadow(0 1.2rem 2.2rem rgba(25, 22, 20, .2));
+}
+.vb-ticket {
+  background: #faf6ee;
+  color: var(--fg);
+  border: 1.5px solid #c3b297;
+  border-bottom: 0;
+  border-radius: .8rem .8rem 0 0;
+  overflow: hidden;
+}
+.vb-ticket-head {
+  background: var(--fg);
+  color: #f3ede2;
+  padding: 1.15rem 1.25rem;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+}
+.vb-ticket-head small {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+}
+.vb-ticket-head h3 {
+  font-family: var(--display);
+  font-size: 1.85rem;
+  font-weight: 400;
+  letter-spacing: .06em;
+  margin: .1rem 0 .2rem;
+  color: #f3ede2;
+}
+.vb-ticket-head span {
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: #d6cbb9;
+}
+.vb-ticket-body {
+  padding: 1.2rem 1.25rem 1.15rem;
+}
+.vb-preview {
+  background: #f0e8da;
+  border: 1px dashed #b4a285;
+  border-radius: .5rem;
+  padding: .92rem;
+  margin-bottom: .9rem;
+}
+.vb-preview pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: .87rem;
+  line-height: 1.55;
+  color: var(--fg);
+}
+.vb-ticket-body .btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: .5rem;
+}
+.vb-ticket-body .nota {
+  margin: .8rem 0 0;
+  font-size: .76rem;
+  color: var(--fg-muted);
+  text-align: center;
+  line-height: 1.45;
+}
+.vb-zigzag {
+  height: 14px;
+  background:
+    linear-gradient(-45deg, transparent 7px, #faf6ee 0) 0 0 / 14px 14px repeat-x,
+    linear-gradient(45deg, transparent 7px, #faf6ee 0) 0 0 / 14px 14px repeat-x;
+  transform: rotate(180deg);
+}
+
+/* ---------- 3 PASSOS EM CARVÃO ---------- */
+.vb-story {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(123, 30, 43, .3) 0%, transparent 45%),
+    #191614;
+  color: #f3ede2;
+  border-radius: 1.15rem;
+  padding: clamp(1.75rem, 4vw, 2.8rem);
+  border: 1.5px solid #4e4135;
+  box-shadow: 0 1.2rem 2.6rem rgba(25, 22, 20, .2);
+}
+.vb-story-grid {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  margin-top: 1.55rem;
+}
+.vb-step-card {
+  background: #231f1c;
+  border: 1px solid #453a31;
+  border-top: 3.5px solid var(--gold);
+  border-radius: .7rem;
+  padding: 1.3rem;
+}
+.vb-step-n {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 600;
+  padding: .25rem .6rem;
+  border-radius: .3rem;
+  background: var(--accent);
+  color: #f3ede2;
+  margin-bottom: .65rem;
+}
+.vb-step-card h3 {
+  font-family: var(--display);
+  font-size: 1.48rem;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: #f3ede2;
+  margin: 0 0 .35rem;
+}
+.vb-step-card p {
+  margin: 0;
+  color: #d6cbb9;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+/* ---------- CONTATO & DÚVIDAS ---------- */
+.vb-info-card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: .8rem;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: .58rem;
+}
+.vb-info-card .icon { color: var(--accent); }
+.vb-info-card h3 {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: .03em;
+  color: var(--fg);
+  margin: 0;
+}
+.vb-info-card p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.vb-info-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.vb-faq details {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: .65rem;
+  padding: .9rem 1.15rem;
+  margin-bottom: .65rem;
+}
+.vb-faq summary {
+  color: var(--fg);
+  font-weight: 700;
+  cursor: pointer;
+}
+.vb-faq details p {
+  color: var(--fg-muted);
+  margin: .5rem 0 0;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+
+footer.wrap {
+  color: var(--fg-muted);
+  border-top: 1px solid #cbbeaa;
+  padding-top: 1.5rem;
+}
+#toast {
+  background: var(--fg);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  font-weight: 700;
+}
+
+/* Barra fixa móvel thumb-friendly */
+.vb-mobile-bar {
+  position: fixed;
+  left: max(.65rem, env(safe-area-inset-left, 0px));
+  right: max(.65rem, env(safe-area-inset-right, 0px));
+  bottom: calc(.65rem + env(safe-area-inset-bottom, 0px));
+  background: #191614;
+  color: #f3ede2;
+  border: 1.5px solid var(--gold);
+  border-radius: .75rem;
+  padding: .48rem .52rem .48rem .95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  z-index: 45;
+  box-shadow: 0 .85rem 2rem rgba(0, 0, 0, .42);
+}
+.vb-mobile-bar span {
+  font-family: var(--mono);
+  font-size: .74rem;
+  color: #e5d9c7;
+}
+.vb-mobile-bar .btn {
+  padding: .48rem .92rem;
+  font-size: .82rem;
+}
+a.btn.wa { display: none !important; }
+body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
+
+@media (max-width: 520px) {
+  .vb-showcase-top {
+    grid-template-columns: 3.6rem 1fr;
+    gap: .8rem;
+    padding: .75rem;
+  }
+  .vb-pole-svg { width: 46px; height: 162px; }
+  .vb-crest-name { font-size: 1.65rem; }
+  .vb-ticket-wrap { position: static !important; }
+}
+@media (max-width: 720px) {
+  .vb-filters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: .1rem .2rem .45rem;
+    scroll-snap-type: x proximity;
+  }
+  .vb-filters::-webkit-scrollbar { display: none; }
+  button.vb-filter { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
+  .vb-ticket-wrap { position: static; }
+}
+@media (min-width: 860px) {
+  body { padding-bottom: 0; }
+  .vb-mobile-bar { display: none; }
+  .vb-hero-inner { grid-template-columns: 1.08fr .92fr; }
+  .vb-builder { grid-template-columns: 1.15fr .85fr; }
+  .vb-ticket-wrap { position: sticky; top: 5.4rem; }
 }
 </style>
 <link href="../../assets/mobile.css" rel="stylesheet">
@@ -157,223 +1058,632 @@ label.s:has(:checked) em {
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 </svg>
 
-<div class="poste" aria-hidden="true"></div>
+<div class="vb-stripe" aria-hidden="true"></div>
 <header>
   <div class="wrap">
-    <span class="marca">
-      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
-        <rect x="2" y="2" width="38" height="38" fill="#7b1e2b" stroke="#c29b50" stroke-width="2"/>
-        <text x="21" y="28" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="16" fill="#f3ede2">VB</text>
+    <a class="marca" href="#inicio">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="7" fill="#7b1e2b" stroke="#c29b50" stroke-width="1.8"/>
+        <path d="M12 12l16 16M28 12 12 28" stroke="#f3ede2" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="11" cy="29" r="3.4" fill="none" stroke="#c29b50" stroke-width="2"/>
+        <circle cx="29" cy="29" r="3.4" fill="none" stroke="#c29b50" stroke-width="2"/>
       </svg>
-      Venício Barber Shop
-    </span>
+      <span class="vb-wordmark">
+        <b>Venício</b>
+        <small>Barber Shop</small>
+      </span>
+    </a>
     <nav>
       <a href="#servicos">Serviços</a>
+      <a href="#estilos">Estilos</a>
       <a href="#agendar">Agendar</a>
-      <a href="#localizacao">Localização</a>
+      <a href="#contato">Contato</a>
     </nav>
-    <a class="btn" href="#agendar">Marcar horário</a>
+    <a class="btn" href="#agendar">Reservar</a>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div>
-      <span class="badge">Jardim Iririú, Joinville - SC</span>
-      <h1>Corte, barba e horário combinado sem enrolação.</h1>
-      <p>Selecione os serviços, o dia e o turno que preferir. Seu pedido já chega organizado no WhatsApp para a barbearia confirmar na hora.</p>
-      <div class="acciones">
-        <a class="btn" href="#agendar"><svg class="icon"><use href="#i-chat"/></svg>Marcar pelo WhatsApp</a>
-        <a class="btn ghost" href="#servicos">Ver serviços</a>
+<main id="inicio">
+  <!-- HERO -->
+  <section class="vb-hero-band">
+    <div class="vb-hero-inner">
+      <div>
+        <span class="vb-kicker"><i></i>Jardim Iririú · Joinville - SC</span>
+        <h1>Corte firme, barba alinhada e <em>acabamento de respeito.</em></h1>
+        <p class="vb-lead">Escolha seus serviços, indique o estilo desejado e mande tudo pronto direto para o WhatsApp da barbearia — sem precisar explicar do zero na mensagem.</p>
+        <div class="acciones">
+          <a class="btn gold" href="#agendar"><svg class="icon"><use href="#i-chat"/></svg>Montar pré-agendamento</a>
+          <a class="btn ghost-dark" href="#servicos">Ver serviços</a>
+        </div>
+        <div class="vb-hero-checks">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Adulto e infantil</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Combo corte + barba</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Confirmação no WhatsApp</span>
+        </div>
       </div>
+
+      <!-- Vitrine com poste clássico animado -->
+      <figure class="vb-showcase is-lit" id="vbShowcase">
+        <div class="vb-showcase-top">
+          <div class="vb-pole-wrap" aria-hidden="true">
+            <svg class="vb-pole-svg" viewBox="0 0 56 196">
+              <defs>
+                <pattern id="vb-stripes" width="56" height="56" patternUnits="userSpaceOnUse">
+                  <rect width="56" height="56" fill="#f3ede2"/>
+                  <g stroke-linecap="square">
+                    <line x1="-28" y1="42" x2="42" y2="-28" stroke="#7b1e2b" stroke-width="13"/>
+                    <line x1="0" y1="70" x2="70" y2="0" stroke="#7b1e2b" stroke-width="13"/>
+                    <line x1="-14" y1="42" x2="42" y2="-14" stroke="#c29b50" stroke-width="3"/>
+                    <line x1="14" y1="70" x2="70" y2="14" stroke="#c29b50" stroke-width="3"/>
+                    <line x1="-42" y1="30" x2="30" y2="-42" stroke="#191614" stroke-width="10"/>
+                    <line x1="-14" y1="58" x2="58" y2="-14" stroke="#191614" stroke-width="10"/>
+                    <line x1="28" y1="72" x2="72" y2="28" stroke="#191614" stroke-width="10"/>
+                  </g>
+                </pattern>
+                <linearGradient id="vb-glass" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#000000" stop-opacity=".42"/>
+                  <stop offset="22%" stop-color="#ffffff" stop-opacity=".3"/>
+                  <stop offset="42%" stop-color="#ffffff" stop-opacity="0"/>
+                  <stop offset="78%" stop-color="#000000" stop-opacity=".18"/>
+                  <stop offset="100%" stop-color="#000000" stop-opacity=".5"/>
+                </linearGradient>
+                <linearGradient id="vb-brass" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#7a5e27"/>
+                  <stop offset="45%" stop-color="#e1be74"/>
+                  <stop offset="100%" stop-color="#694f1e"/>
+                </linearGradient>
+                <clipPath id="vb-clip"><rect x="10" y="28" width="36" height="140"/></clipPath>
+              </defs>
+              <!-- Topo em latão -->
+              <circle cx="28" cy="12" r="8" fill="url(#vb-brass)"/>
+              <rect x="6" y="18" width="44" height="10" rx="4" fill="url(#vb-brass)"/>
+              <!-- Cilindro com listras giratórias -->
+              <g clip-path="url(#vb-clip)">
+                <g class="vb-pole-scroll">
+                  <rect x="10" y="0" width="36" height="252" fill="url(#vb-stripes)"/>
+                </g>
+                <rect x="10" y="28" width="36" height="140" fill="url(#vb-glass)"/>
+              </g>
+              <rect x="10" y="28" width="36" height="140" fill="none" stroke="#c29b50" stroke-width="1"/>
+              <!-- Base em latão -->
+              <rect x="6" y="168" width="44" height="10" rx="4" fill="url(#vb-brass)"/>
+              <path d="M18 178h20l-6 12h-8z" fill="url(#vb-brass)"/>
+            </svg>
+          </div>
+
+          <div class="vb-crest-box">
+            <svg viewBox="0 0 80 80" role="img" aria-label="Brasão clássico com tesoura e navalha da Venício Barber Shop">
+              <circle cx="40" cy="40" r="35" fill="#7b1e2b" stroke="#c29b50" stroke-width="2"/>
+              <circle cx="40" cy="40" r="29" fill="none" stroke="#f3ede2" stroke-width=".9" stroke-dasharray="2 3" opacity=".7"/>
+              <path d="M24 24l32 32M56 24 24 56" stroke="#f3ede2" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="23" cy="57" r="6" fill="none" stroke="#c29b50" stroke-width="2.5"/>
+              <circle cx="57" cy="57" r="6" fill="none" stroke="#c29b50" stroke-width="2.5"/>
+              <polygon points="40,14 43,21 37,21" fill="#c29b50"/>
+            </svg>
+            <span class="vb-crest-tag">Estilo &amp; Precisão</span>
+            <strong class="vb-crest-name">Venício</strong>
+            <span class="vb-crest-sub">Barber Shop</span>
+            <div class="vb-crest-line"></div>
+            <span class="vb-crest-loc">JARDIM IRIRIÚ · SC</span>
+          </div>
+        </div>
+
+        <figcaption class="vb-showcase-ctrl">
+          <button type="button" class="vb-toggle" id="btnSpin" aria-pressed="true">Poste: Girando</button>
+          <button type="button" class="vb-toggle" id="btnLight" aria-pressed="true">Vitrine: Acesa</button>
+          <span>Ilustração demo</span>
+        </figcaption>
+      </figure>
     </div>
-    <figure>
-      <svg viewBox="0 0 380 340" role="img" aria-label="Ilustração editorial clássica de barbearia com poste listrado e tesoura">
-        <rect width="380" height="340" fill="#1d1917"/>
-        <rect x="14" y="14" width="352" height="312" fill="none" stroke="#c29b50" stroke-width="1.5"/>
-        <rect x="22" y="22" width="336" height="296" fill="none" stroke="#5f4e32" stroke-width="1"/>
-        <!-- Arco central -->
-        <path d="M108 262V144a82 82 0 0 1 164 0v118z" fill="#292320" stroke="#c29b50" stroke-width="2"/>
-        <!-- Poste de barbearia estilizado -->
-        <rect x="172" y="92" width="36" height="128" rx="18" fill="#f3ede2" stroke="#161412" stroke-width="2"/>
-        <clipPath id="cp-poste"><rect x="174" y="94" width="32" height="124" rx="16"/></clipPath>
-        <g clip-path="url(#cp-poste)">
-          <path d="M150 110l72-24M150 144l72-24M150 178l72-24M150 212l72-24" stroke="#7b1e2b" stroke-width="14"/>
-          <path d="M150 127l72-24M150 161l72-24M150 195l72-24M150 229l72-24" stroke="#1d3557" stroke-width="10"/>
-        </g>
-        <rect x="166" y="84" width="48" height="10" rx="5" fill="#c29b50"/>
-        <rect x="166" y="218" width="48" height="10" rx="5" fill="#c29b50"/>
-        <!-- Tesoura lateral -->
-        <g fill="none" stroke="#c29b50" stroke-width="2.5" stroke-linecap="round">
-          <circle cx="80" cy="212" r="10"/><circle cx="80" cy="238" r="10"/>
-          <path d="M89 216l34 22M89 234l34-22"/>
-        </g>
-        <!-- Texto editorial -->
-        <text x="190" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="#c29b50">BARBEARIA • JOINVILLE</text>
-        <text x="190" y="294" text-anchor="middle" font-family="sans-serif" font-size="11.5" letter-spacing="2" fill="#f3ede2">VENÍCIO CABELEIREIRO &amp; BARBER</text>
-      </svg>
-      <figcaption>Foto ilustrativa — substituível pelas suas fotos reais</figcaption>
-    </figure>
   </section>
 
-  <section>
-    <h2>Como funciona em 3 passos</h2>
-    <div class="grid">
-      <div class="card"><svg class="icon"><use href="#i-scissors"/></svg><h3>1. Escolha os serviços</h3><p>Marque corte, barba, acabamento ou combine mais de um.</p></div>
-      <div class="card"><svg class="icon"><use href="#i-clock"/></svg><h3>2. Escolha dia e turno</h3><p>Indique a data e se prefere manhã ou tarde.</p></div>
-      <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>3. Confirme direto</h3><p>Envie pronto no WhatsApp e aguarde a confirmação do horário.</p></div>
+  <!-- FAIXA VINHO -->
+  <div class="vb-ribbon" aria-hidden="true">
+    <div class="vb-marquee">
+      <span>Corte de cabelo <b>◆</b></span>
+      <span>Barba alinhada <b>◆</b></span>
+      <span>Combo corte + barba <b>◆</b></span>
+      <span>Acabamento na navalha <b>◆</b></span>
+      <span>Sobrancelha <b>◆</b></span>
+      <span>Corte infantil <b>◆</b></span>
+      <span>Jardim Iririú · Joinville <b>◆</b></span>
+      <span>Corte de cabelo <b>◆</b></span>
+      <span>Barba alinhada <b>◆</b></span>
+      <span>Combo corte + barba <b>◆</b></span>
+      <span>Acabamento na navalha <b>◆</b></span>
+      <span>Sobrancelha <b>◆</b></span>
+      <span>Corte infantil <b>◆</b></span>
+      <span>Jardim Iririú · Joinville <b>◆</b></span>
     </div>
-  </section>
+  </div>
 
+  <!-- QUADRO DE SERVIÇOS -->
   <section id="servicos">
-    <h2>Carta de serviços (exemplo)</h2>
-    <p>Lista ilustrativa com valores a confirmar. Marque um ou mais itens para montar seu agendamento.</p>
-    <div class="menu-barba" id="lista-servicos">
-      <label class="s"><input type="checkbox" name="servico" value="Corte de cabelo"><span class="nome-s">Corte de cabelo</span><span class="traco"></span><em>A confirmar</em></label>
-      <label class="s"><input type="checkbox" name="servico" value="Barba"><span class="nome-s">Barba</span><span class="traco"></span><em>A confirmar</em></label>
-      <label class="s"><input type="checkbox" name="servico" value="Acabamento / pezinho"><span class="nome-s">Acabamento / pezinho</span><span class="traco"></span><em>A confirmar</em></label>
-      <label class="s"><input type="checkbox" name="servico" value="Sobrancelha"><span class="nome-s">Sobrancelha</span><span class="traco"></span><em>A confirmar</em></label>
-      <label class="s"><input type="checkbox" name="servico" value="Corte infantil"><span class="nome-s">Corte infantil</span><span class="traco"></span><em>A confirmar</em></label>
-      <label class="s"><input type="checkbox" name="servico" value="Combo corte + barba"><span class="nome-s">Combo corte + barba</span><span class="traco"></span><em>A confirmar</em></label>
+    <div class="vb-sec-head">
+      <span class="vb-eyebrow">Cardápio ilustrativo</span>
+      <h2>Quadro de serviços</h2>
+      <p>Toque em <strong>Selecionar</strong> para adicionar direto na sua ficha de pré-agendamento.</p>
     </div>
-    <div class="painel-cont">
-      <p role="status" style="margin:0"><strong>Serviços selecionados: <span id="tot">0</span></strong></p>
-      <a class="btn ghost" href="#agendar">Ir para o horário</a>
+
+    <div class="vb-filters" id="filtros" role="group" aria-label="Filtrar serviços">
+      <button type="button" class="vb-filter" data-f="Todos" aria-pressed="true">Todos</button>
+      <button type="button" class="vb-filter" data-f="Cabelo" aria-pressed="false">Cabelo</button>
+      <button type="button" class="vb-filter" data-f="Barba" aria-pressed="false">Barba</button>
+      <button type="button" class="vb-filter" data-f="Combos" aria-pressed="false">Combos</button>
+      <button type="button" class="vb-filter" data-f="Detalhes" aria-pressed="false">Detalhes</button>
     </div>
-    <p id="erro" role="alert"></p>
+
+    <div class="vb-board" id="servGrid"></div>
   </section>
 
+  <!-- GUIA RÁPIDO DE ESTILOS -->
+  <section id="estilos">
+    <div class="vb-sec-head">
+      <span class="vb-eyebrow">Referência rápida</span>
+      <h2>Qual é o seu estilo?</h2>
+      <p>Escolha uma referência para já preencher a preferência no seu pedido.</p>
+    </div>
+    <div class="vb-styles-grid" id="estilosGrid"></div>
+  </section>
+
+  <!-- FORMULÁRIO + FICHA DE RESERVA -->
   <section id="agendar">
-    <h2>Escolha seu dia e turno</h2>
-    <div class="dos">
-      <form id="f">
-        <label>Seu nome<input name="nome" required pattern=".*\S.*" autocomplete="name"></label>
-        <div class="campos">
-          <label>Dia preferido<input name="dia" type="date" required></label>
+    <div class="vb-sec-head">
+      <span class="vb-eyebrow">Pré-agendamento rápido</span>
+      <h2>Monte sua ficha</h2>
+      <p>A mensagem já fica pronta e organizada para enviar ao WhatsApp da Venício Barber Shop.</p>
+    </div>
+
+    <div class="vb-builder">
+      <form id="f" class="vb-form-card">
+        <div class="vb-step-head">
+          <span class="vb-num">01</span>
+          <h3>Seus dados</h3>
+        </div>
+        <label>Seu nome<input name="nome" required pattern=".*\S.*" autocomplete="name" placeholder="Como podemos chamar você?"></label>
+
+        <hr class="vb-sep">
+
+        <div class="vb-step-head">
+          <span class="vb-num">02</span>
+          <h3>Serviços desejados</h3>
+        </div>
+        <fieldset class="vb-fieldset">
+          <legend>Marque um ou mais itens</legend>
+          <div class="vb-chips">
+            <label><input type="checkbox" name="servico" value="Corte de cabelo"><span>Corte de cabelo</span></label>
+            <label><input type="checkbox" name="servico" value="Barba"><span>Barba</span></label>
+            <label><input type="checkbox" name="servico" value="Combo corte + barba"><span>Combo corte + barba</span></label>
+            <label><input type="checkbox" name="servico" value="Acabamento"><span>Acabamento</span></label>
+            <label><input type="checkbox" name="servico" value="Sobrancelha"><span>Sobrancelha</span></label>
+            <label><input type="checkbox" name="servico" value="Corte infantil"><span>Corte infantil</span></label>
+          </div>
+        </fieldset>
+        <p id="erroServ" role="alert" hidden>Escolha pelo menos um serviço acima ou descreva o que deseja na observação.</p>
+
+        <hr class="vb-sep">
+
+        <div class="vb-step-head">
+          <span class="vb-num">03</span>
+          <h3>Estilo e preferência</h3>
+        </div>
+        <fieldset class="vb-fieldset">
+          <legend>Referência de corte</legend>
+          <div class="vb-chips">
+            <label><input type="radio" name="estilo" value="Degradê / fade" checked><span>Degradê / fade</span></label>
+            <label><input type="radio" name="estilo" value="Social clássico"><span>Social clássico</span></label>
+            <label><input type="radio" name="estilo" value="Navalhado"><span>Navalhado</span></label>
+            <label><input type="radio" name="estilo" value="Tesoura"><span>Tesoura</span></label>
+            <label><input type="radio" name="estilo" value="A decidir na cadeira"><span>Na cadeira</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="vb-fieldset">
+          <legend>Detalhe de barba (opcional)</legend>
+          <div class="vb-chips">
+            <label><input type="radio" name="barbaDet" value="Não se aplica" checked><span>Não se aplica</span></label>
+            <label><input type="radio" name="barbaDet" value="Apenas aparar"><span>Aparar</span></label>
+            <label><input type="radio" name="barbaDet" value="Alinhada na navalha"><span>Navalha</span></label>
+            <label><input type="radio" name="barbaDet" value="Desenhada"><span>Desenhada</span></label>
+          </div>
+        </fieldset>
+
+        <hr class="vb-sep">
+
+        <div class="vb-step-head">
+          <span class="vb-num">04</span>
+          <h3>Dia e turno</h3>
+        </div>
+        <fieldset class="vb-fieldset">
+          <legend>Quando prefere vir?</legend>
+          <div class="vb-chips">
+            <label><input type="radio" name="quando" value="Qualquer dia" checked><span>A combinar</span></label>
+            <label><input type="radio" name="quando" value="Hoje"><span>Hoje</span></label>
+            <label><input type="radio" name="quando" value="Amanhã"><span>Amanhã</span></label>
+            <label><input type="radio" name="quando" value="Data específica"><span>Escolher data</span></label>
+          </div>
+        </fieldset>
+        <div class="vb-grid-2">
+          <label id="wrapData" hidden>Data preferida<input name="dia" type="date"></label>
           <label>Turno preferido
             <select name="turno">
               <option>Qualquer</option>
               <option>Manhã</option>
               <option>Tarde</option>
+              <option>Noite (a confirmar)</option>
             </select>
           </label>
         </div>
-        <label>Observação (opcional)<textarea name="obs" rows="3" placeholder="Ex.: preferência por horário no fim da tarde ou estilo desejado"></textarea></label>
+        <label>Observação (opcional)<textarea name="obs" rows="2" placeholder="Ex.: criança pequena, preferência por navalha, risquinho lateral…"></textarea></label>
       </form>
-      <aside class="ticket ficha-barba">
-        <h3>Resumo do agendamento</h3>
-        <pre id="previa"></pre>
-        <p class="nota">Horários e valores são confirmados diretamente pela barbearia.</p>
-        <button class="btn" form="f"><svg class="icon"><use href="#i-chat"/></svg>Enviar pelo WhatsApp</button>
-        <button type="button" class="btn ghost" id="btnCopiar"><svg class="icon"><use href="#i-copy"/></svg>Copiar pedido</button>
+
+      <aside class="vb-ticket-wrap" id="fichaCard">
+        <div class="vb-ticket">
+          <div class="vb-ticket-head">
+            <small>Jardim Iririú · Joinville</small>
+            <h3>Ficha de Reserva</h3>
+            <span id="statusFicha">0 serviços selecionados</span>
+          </div>
+          <div class="vb-ticket-body">
+            <div class="vb-preview">
+              <pre id="previa"></pre>
+            </div>
+            <button class="btn" form="f"><svg class="icon"><use href="#i-chat"/></svg>Enviar pelo WhatsApp</button>
+            <button type="button" class="btn ghost" id="btnCopiar"><svg class="icon"><use href="#i-copy"/></svg>Copiar resumo</button>
+            <button type="button" class="btn ghost" id="btnLimpar" hidden>Limpar seleção</button>
+            <p class="nota">Horários e valores são confirmados diretamente pela barbearia. Esta página não armazena dados.</p>
+          </div>
+        </div>
+        <div class="vb-zigzag" aria-hidden="true"></div>
       </aside>
     </div>
   </section>
 
+  <!-- 3 PASSOS -->
   <section>
-    <div class="faixa-editorial">
-      <div>
-        <svg class="icon"><use href="#i-chat"/></svg>
-        <h3>Atendimento humano</h3>
-        <p>Sem resposta robótica: a conversa cai direto no WhatsApp da barbearia com tudo anotado.</p>
+    <div class="vb-story">
+      <div class="vb-sec-head" style="margin-bottom:0">
+        <span class="vb-eyebrow" style="color:var(--gold)">Direto ao ponto</span>
+        <h2 style="color:#f3ede2">Da tela até a cadeira em 3 passos</h2>
+        <p style="color:#d6cbb9">Menos troca de mensagens soltas e retorno mais rápido da equipe.</p>
       </div>
-      <div>
-        <svg class="icon"><use href="#i-clock"/></svg>
-        <h3>Menos espera</h3>
-        <p>Dia, turno e serviço já chegam prontos para encaixar melhor na agenda.</p>
-      </div>
-      <div>
-        <svg class="icon"><use href="#i-pin"/></svg>
-        <h3>No Jardim Iririú</h3>
-        <p>Acesso fácil ao endereço no mapa para quem está chegando pela primeira vez.</p>
+      <div class="vb-story-grid">
+        <article class="vb-step-card">
+          <span class="vb-step-n">01</span>
+          <h3>Escolha os serviços</h3>
+          <p>Marque corte, barba, combo, acabamento, sobrancelha ou atendimento infantil.</p>
+        </article>
+        <article class="vb-step-card">
+          <span class="vb-step-n">02</span>
+          <h3>Defina estilo e turno</h3>
+          <p>Avise sua referência e se prefere vir hoje, amanhã ou em outra data.</p>
+        </article>
+        <article class="vb-step-card">
+          <span class="vb-step-n">03</span>
+          <h3>Confirme no WhatsApp</h3>
+          <p>A barbearia responde confirmando horário livre e valor atualizado.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="localizacao" class="grid">
-    <div class="card">
+  <!-- CONTATO -->
+  <section id="contato" class="grid">
+    <div class="vb-info-card">
       <svg class="icon"><use href="#i-pin"/></svg>
       <h3>Onde estamos</h3>
-      <p>Jardim Iririú, Joinville - SC</p>
-      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Venicio+Cabeleireiro+Barber+Shop+Jardim+Iririu+Joinville">Abrir no Google Maps</a>
+      <p>Jardim Iririú, Joinville - SC. Endereço completo e referência de acesso a confirmar com a barbearia.</p>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Venicio+Barber+Shop+Jardim+Iririu+Joinville+SC">Abrir no Google Maps</a>
     </div>
-    <div class="card">
+    <div class="vb-info-card">
+      <svg class="icon"><use href="#i-clock"/></svg>
+      <h3>Horário de atendimento</h3>
+      <p>Horários de funcionamento a confirmar diretamente pelo WhatsApp antes de ir até o local.</p>
+      <a class="btn ghost" href="https://wa.me/5547996346289">Consultar hoje</a>
+    </div>
+    <div class="vb-info-card">
       <svg class="icon"><use href="#i-chat"/></svg>
-      <h3>Fale direto</h3>
-      <p>WhatsApp: (47) 99634-6289. Horários a confirmar.</p>
+      <h3>WhatsApp direto</h3>
+      <p>(47) 99634-6289. Espaço pronto para adicionar fotos reais de cortes, tabela de valores e avaliações do Google.</p>
       <a class="btn" href="https://wa.me/5547996346289"><svg class="icon"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
-    </div>
-    <div class="card">
-      <svg class="icon"><use href="#i-check"/></svg>
-      <h3>Espaço da barbearia</h3>
-      <p>Área pronta para suas avaliações do Google e fotos reais dos cortes.</p>
     </div>
   </section>
 
-  <section>
-    <h2>Dúvidas frequentes</h2>
-    <details><summary>O horário já fica reservado ao enviar?</summary><p>Não. O horário só é confirmado quando a barbearia responde pelo WhatsApp com a disponibilidade.</p></details>
-    <details><summary>Posso marcar mais de um serviço de uma vez?</summary><p>Sim. Marque quantos quiser na carta de serviços; todos saem listados juntos na mensagem.</p></details>
-    <details><summary>Como saber os preços atualizados?</summary><p>Os valores oficiais são confirmados diretamente pela barbearia no WhatsApp.</p></details>
+  <!-- DÚVIDAS -->
+  <section class="vb-faq">
+    <div class="vb-sec-head">
+      <span class="vb-eyebrow">Tire suas dúvidas</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <details><summary>Enviar a ficha já confirma meu horário?</summary><p>Não. O horário só fica reservado após o retorno da barbearia pelo WhatsApp confirmando disponibilidade.</p></details>
+    <details><summary>Os valores aparecem no site?</summary><p>Não. Os valores e combos atuais são informados diretamente pela Venício Barber Shop.</p></details>
+    <details><summary>Vocês guardam meus dados neste site?</summary><p>Não. A página apenas organiza o texto no seu próprio aparelho para abrir no WhatsApp.</p></details>
   </section>
 </main>
 
-<footer class="wrap">Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
-<a class="btn wa" href="https://wa.me/5547996346289" aria-label="Falar pelo WhatsApp"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+<footer class="wrap">Demonstração não oficial criada por Deiby Rangel com dados públicos. Itens ilustrativos. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+
+<div class="vb-mobile-bar" role="region" aria-label="Atalho rápido da ficha">
+  <span id="mobStatus">0 serviços na ficha</span>
+  <a class="btn gold" href="#fichaCard">Ver ficha</a>
+</div>
+
 <div id="toast" role="status"></div>
 
 <script src="../../assets/demo.js"></script>
 <script>
+const SERVICOS = [
+  {
+    valor: 'Corte de cabelo',
+    titulo: 'Corte de cabelo',
+    cat: 'Cabelo',
+    desc: 'Degradê, social, tesoura ou navalhado com atenção à proporção e ao caimento.',
+    svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="10" width="14" height="22" rx="4" fill="#f3ede2" stroke="#c29b50" stroke-width="2"/><rect x="19" y="6" width="10" height="5" rx="1.5" fill="#c29b50"/><path d="M21 32h6v9a3 3 0 0 1-6 0z" fill="#7b1e2b" stroke="#f3ede2" stroke-width="1.5"/><line x1="20" y1="18" x2="28" y2="18" stroke="#191614" stroke-width="2"/></svg>`
+  },
+  {
+    valor: 'Barba',
+    titulo: 'Barba',
+    cat: 'Barba',
+    desc: 'Aparada, alinhada ou desenhada para valorizar o contorno do rosto.',
+    svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 18c0-6 5.5-10 12-10s12 4 12 10c0 9-4 19-12 22-8-3-12-13-12-22z" fill="none" stroke="#f3ede2" stroke-width="2.2"/><path d="M14 25c2 5 6 7 10 7s8-2 10-7c-1 8-5 13-10 15-5-2-9-7-10-15z" fill="#7b1e2b" stroke="#c29b50" stroke-width="1.4"/><path d="M18 22h12" stroke="#c29b50" stroke-width="2.2" stroke-linecap="round"/></svg>`
+  },
+  {
+    valor: 'Combo corte + barba',
+    titulo: 'Combo corte + barba',
+    cat: 'Combos',
+    desc: 'Visual completo em um único atendimento para sair alinhado da cabeça à barba.',
+    svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,5 29,16 41,17 32,25 35,37 24,31 13,37 16,25 7,17 19,16" fill="#7b1e2b" stroke="#c29b50" stroke-width="2"/><path d="M18 18l12 12M30 18 18 30" stroke="#f3ede2" stroke-width="2.2" stroke-linecap="round"/></svg>`
+  },
+  {
+    valor: 'Acabamento',
+    titulo: 'Acabamento',
+    cat: 'Detalhes',
+    desc: 'Contorno, nuca e costeletas limpos para manter o corte alinhado entre visitas.',
+    svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34 26 18l8 8-16 16z" fill="#f3ede2" stroke="#c29b50" stroke-width="2"/><path d="M27 17 36 8l4 4-9 9z" fill="#7b1e2b" stroke="#f3ede2" stroke-width="1.5"/><line x1="12" y1="40" x2="36" y2="40" stroke="#c29b50" stroke-width="2" stroke-dasharray="3 3"/></svg>`
+  },
+  {
+    valor: 'Sobrancelha',
+    titulo: 'Sobrancelha',
+    cat: 'Detalhes',
+    desc: 'Limpeza discreta e natural respeitando o desenho original.',
+    svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22c7-8 21-9 32-3" fill="none" stroke="#c29b50" stroke-width="4" stroke-linecap="round"/><ellipse cx="24" cy="31" rx="11" ry="5.5" fill="none" stroke="#f3ede2" stroke-width="2"/><circle cx="24" cy="31" r="2.8" fill="#7b1e2b"/></svg>`
+  },
+  {
+    valor: 'Corte infantil',
+    titulo: 'Corte infantil',
+    cat: 'Cabelo',
+    desc: 'Atendimento tranquilo e paciente para crianças saírem com estilo.',
+    svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="#f3ede2" stroke-width="2"/><path d="M11 22c3-11 23-11 26 0z" fill="#7b1e2b" stroke="#c29b50" stroke-width="1.8"/><circle cx="19" cy="26" r="1.8" fill="#f3ede2"/><circle cx="29" cy="26" r="1.8" fill="#f3ede2"/><path d="M20 31c2.5 2.5 5.5 2.5 8 0" fill="none" stroke="#c29b50" stroke-width="2" stroke-linecap="round"/></svg>`
+  }
+];
+
+const ESTILOS = [
+  {
+    valor: 'Degradê / fade',
+    titulo: 'Degradê / Fade',
+    desc: 'Transição suave nas laterais com topo sob medida.',
+    svg: `<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="48" r="24" fill="#d6cbb9"/><path d="M36 44c0-17 11-28 24-28s24 11 24 28c-6-6-13-8-24-8s-18 2-24 8z" fill="#191614"/><path d="M36 44c4 6 5 12 4 17l-4-2zM84 44c-4 6-5 12-4 17l4-2z" fill="#7b1e2b" opacity=".8"/><path d="M40 34c8-5 32-5 40 0" stroke="#c29b50" stroke-width="2" fill="none"/></svg>`
+  },
+  {
+    valor: 'Social clássico',
+    titulo: 'Social Clássico',
+    desc: 'Laterais limpas e visual alinhado para o dia a dia.',
+    svg: `<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="48" r="24" fill="#d6cbb9"/><path d="M35 46c0-19 11-29 25-29s25 10 25 29c-4-10-10-13-17-12-10 1-16-2-25 1-3 1-6 5-8 11z" fill="#191614" stroke="#c29b50" stroke-width="1.5"/></svg>`
+  },
+  {
+    valor: 'Navalhado',
+    titulo: 'Navalhado',
+    desc: 'Base marcada na lâmina com contraste nítido.',
+    svg: `<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="48" r="24" fill="#d6cbb9"/><path d="M37 41c2-16 11-25 23-25s21 9 23 25c-7-5-14-6-23-6s-16 1-23 6z" fill="#191614"/><line x1="39" y1="39" x2="81" y2="39" stroke="#7b1e2b" stroke-width="3"/><line x1="40" y1="43" x2="50" y2="43" stroke="#c29b50" stroke-width="2"/></svg>`
+  },
+  {
+    valor: 'Tesoura',
+    titulo: 'Tesoura',
+    desc: 'Textura natural e mais volume no topo e laterais.',
+    svg: `<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="50" r="23" fill="#d6cbb9"/><path d="M32 45c-1-17 12-30 28-30s29 13 28 30c-3-4-6-4-10-2-5-7-12-6-18-2-6-4-13-5-18 2-4-2-7-2-10 2z" fill="#191614" stroke="#c29b50" stroke-width="1.4"/></svg>`
+  }
+];
+
 const form = document.getElementById('f');
-const checks = [...document.querySelectorAll('#lista-servicos input[name="servico"]')];
-const tot = document.getElementById('tot');
-const erro = document.getElementById('erro');
+const servGrid = document.getElementById('servGrid');
+const estilosGrid = document.getElementById('estilosGrid');
+const filtros = document.querySelectorAll('#filtros button');
 const previa = document.getElementById('previa');
+const statusFicha = document.getElementById('statusFicha');
+const mobStatus = document.getElementById('mobStatus');
+const erroServ = document.getElementById('erroServ');
+const wrapData = document.getElementById('wrapData');
 const btnCopiar = document.getElementById('btnCopiar');
-const val = n => form.elements[n].value.trim();
+const btnLimpar = document.getElementById('btnLimpar');
+const vbShowcase = document.getElementById('vbShowcase');
+const btnSpin = document.getElementById('btnSpin');
+const btnLight = document.getElementById('btnLight');
 
-const selecionados = () => checks.filter(c => c.checked).map(c => c.value);
+const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const notificar = msg => (typeof avisar === 'function' ? avisar(msg) : null);
+const irA = id => document.getElementById(id).scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth' });
+const fmtData = iso => {
+  if (!iso) return 'A combinar';
+  return typeof fechaTexto === 'function' ? fechaTexto(iso) : iso.split('-').reverse().join('/');
+};
 
-const montarMensagem = () => [
-  'Olá! Quero marcar um horário na Venício Barber Shop:',
-  `Nome: ${val('nome') || 'A informar'}`,
-  `Serviços: ${selecionados().join(', ') || 'Nenhum selecionado'}`,
-  `Dia preferido: ${fechaTexto(val('dia'))}`,
-  `Turno: ${val('turno')}`,
-  `Observação: ${val('obs') || 'Sem observações'}`
-].join('\n');
+// Controles da vitrine do poste
+btnSpin.onclick = () => {
+  const paused = vbShowcase.classList.toggle('is-paused');
+  btnSpin.setAttribute('aria-pressed', String(!paused));
+  btnSpin.textContent = paused ? 'Poste: Pausado' : 'Poste: Girando';
+};
+btnLight.onclick = () => {
+  const lit = vbShowcase.classList.toggle('is-lit');
+  btnLight.setAttribute('aria-pressed', String(lit));
+  btnLight.textContent = lit ? 'Vitrine: Acesa' : 'Vitrine: Apagada';
+};
 
-function atualizar() {
-  tot.textContent = selecionados().length;
-  previa.textContent = montarMensagem();
-  if (selecionados().length) erro.textContent = '';
+// Renderizar quadro de serviços
+const servMap = new Map();
+SERVICOS.forEach(s => {
+  const card = document.createElement('article');
+  card.className = 'vb-card';
+  card.dataset.cat = s.cat;
+
+  const top = document.createElement('div');
+  top.className = 'vb-card-top';
+  const iconBox = document.createElement('div');
+  iconBox.className = 'vb-icon-box';
+  iconBox.innerHTML = s.svg; // SVG estático controlado
+  const tag = document.createElement('span');
+  tag.className = 'vb-cat-tag';
+  tag.textContent = s.cat;
+  top.append(iconBox, tag);
+
+  const h3 = document.createElement('h3');
+  h3.textContent = s.titulo;
+  const p = document.createElement('p');
+  p.textContent = s.desc;
+
+  const foot = document.createElement('div');
+  foot.className = 'vb-card-foot';
+  const info = document.createElement('small');
+  info.textContent = 'Valor a confirmar';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn';
+  btn.textContent = 'Selecionar';
+  btn.onclick = () => {
+    const cb = [...form.querySelectorAll('input[name="servico"]')].find(c => c.value === s.valor);
+    if (cb) {
+      cb.checked = !cb.checked;
+      atualizar();
+      notificar(cb.checked ? `Adicionado: ${s.titulo}` : `Removido: ${s.titulo}`);
+    }
+  };
+  foot.append(info, btn);
+
+  card.append(top, h3, p, foot);
+  servGrid.append(card);
+  servMap.set(s.valor, { card, btn });
+});
+
+// Filtros do quadro
+filtros.forEach(btn => {
+  btn.onclick = () => {
+    const cat = btn.dataset.f;
+    filtros.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    document.querySelectorAll('.vb-card').forEach(card => {
+      card.hidden = cat !== 'Todos' && card.dataset.cat !== cat;
+    });
+  };
+});
+
+// Renderizar guia rápido de estilos
+const styleBtns = new Map();
+ESTILOS.forEach(e => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'vb-style-btn';
+  const art = document.createElement('div');
+  art.className = 'vb-style-art';
+  art.innerHTML = e.svg; // SVG estático controlado
+  const st = document.createElement('strong');
+  st.textContent = e.titulo;
+  const sm = document.createElement('small');
+  sm.textContent = e.desc;
+  b.append(art, st, sm);
+  b.onclick = () => {
+    const r = [...form.querySelectorAll('input[name="estilo"]')].find(x => x.value === e.valor);
+    if (r) r.checked = true;
+    atualizar();
+    notificar(`Estilo selecionado: ${e.titulo}`);
+    irA('agendar');
+  };
+  estilosGrid.append(b);
+  styleBtns.set(e.valor, b);
+});
+
+const lerTexto = n => (form.elements[n].value || '').trim();
+const lerRadio = n => {
+  const r = form.querySelector(`input[name="${n}"]:checked`);
+  return r ? r.value : '';
+};
+const lerServicos = () =>
+  [...form.querySelectorAll('input[name="servico"]:checked')].map(c => c.value);
+
+function montarTexto() {
+  const lista = lerServicos();
+  const quando = lerRadio('quando');
+  const dataTxt = quando === 'Data específica' ? fmtData(lerTexto('dia')) : quando;
+  const barbaDet = lerRadio('barbaDet');
+  return [
+    'Olá, Venício Barber Shop! Quero solicitar um pré-agendamento:',
+    `Nome: ${lerTexto('nome') || 'A informar'}`,
+    `Serviços: ${lista.length ? lista.join(', ') : 'A definir'}`,
+    `Estilo de corte: ${lerRadio('estilo')}`,
+    ...(barbaDet && barbaDet !== 'Não se aplica' ? [`Barba: ${barbaDet}`] : []),
+    `Preferência: ${dataTxt} · Turno: ${lerTexto('turno')}`,
+    ...(lerTexto('obs') ? [`Observação: ${lerTexto('obs')}`] : [])
+  ].join('\n');
 }
 
-function temServico() {
-  if (selecionados().length) return true;
-  erro.textContent = 'Escolha pelo menos um serviço na lista acima.';
-  avisar('Escolha pelo menos um serviço');
-  document.getElementById('servicos').scrollIntoView();
+function atualizar() {
+  const marcados = lerServicos();
+  const estiloAtual = lerRadio('estilo');
+  const quando = lerRadio('quando');
+  wrapData.hidden = quando !== 'Data específica';
+
+  const txtCount = `${marcados.length} serviço${marcados.length === 1 ? '' : 's'} selecionado${marcados.length === 1 ? '' : 's'}`;
+  statusFicha.textContent = txtCount;
+  mobStatus.textContent = `${marcados.length} serviço${marcados.length === 1 ? '' : 's'} na ficha`;
+  btnLimpar.hidden = marcados.length < 1;
+
+  servMap.forEach(({ card, btn }, valor) => {
+    const ativo = marcados.includes(valor);
+    card.classList.toggle('is-selected', ativo);
+    btn.textContent = ativo ? 'Adicionado ✓' : 'Selecionar';
+  });
+  styleBtns.forEach((b, valor) => {
+    b.classList.toggle('is-active', valor === estiloAtual);
+  });
+
+  if (marcados.length || lerTexto('obs')) erroServ.hidden = true;
+  previa.textContent = montarTexto();
+}
+
+function validarEscolha() {
+  if (lerServicos().length || lerTexto('obs')) return true;
+  erroServ.hidden = false;
+  notificar('Escolha um serviço ou escreva na observação');
+  irA('servicos');
   return false;
 }
 
-checks.forEach(c => c.addEventListener('change', atualizar));
+btnLimpar.onclick = () => {
+  form.querySelectorAll('input[name="servico"]:checked').forEach(c => { c.checked = false; });
+  atualizar();
+  notificar('Seleção limpa');
+};
+
 form.oninput = atualizar;
 form.onchange = atualizar;
 
 form.onsubmit = e => {
   e.preventDefault();
-  if (temServico()) {
-    location.href = 'https://wa.me/5547996346289?text=' + encodeURIComponent(montarMensagem());
-  }
+  if (!validarEscolha()) return;
+  location.href = 'https://wa.me/5547996346289?text=' + encodeURIComponent(montarTexto());
 };
 btnCopiar.onclick = () => {
-  if (temServico() && form.reportValidity()) copiar(montarMensagem(), 'Pedido copiado!');
+  if (!validarEscolha() || !form.reportValidity()) return;
+  const txt = montarTexto();
+  if (typeof copiar === 'function') {
+    copiar(txt, 'Resumo copiado!');
+  } else {
+    navigator.clipboard?.writeText(txt).then(() => notificar('Resumo copiado!'));
+  }
 };
+
 atualizar();
 </script>
 </body>
