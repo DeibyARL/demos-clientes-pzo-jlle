@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clínica Dentária Joinville | Demonstração</title>
+<style>
+:root{color-scheme:light;--i:#3730a3;--li:#eeecff}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1f1d3d;font:1rem/1.6 system-ui,sans-serif}
+header,main,footer{max-width:40rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(2rem,9vw,3rem);line-height:1.1;color:var(--i);margin:0}
+.foto{width:13rem;height:13rem;margin:1rem 0 0 auto;border-radius:50%;background:var(--li);border:.75rem solid #dad6ff;display:flex;align-items:center;text-align:center;padding:1rem;font-size:.75rem}
+form{background:var(--li);padding:1.25rem;border-radius:.5rem}
+.seg{display:flex;background:#fff;border:2px solid var(--i);border-radius:.5rem;overflow:hidden}
+.seg label{flex:1;margin:0;text-align:center;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:.75rem .25rem}
+.seg :checked+span{background:var(--i);color:#fff}
+.seg :focus-visible+span{text-decoration:underline}
+label{display:block;margin-bottom:.8rem;font-weight:600}
+input,select,textarea{font:inherit}
+form>label>*{display:block;width:100%;padding:.7rem;border:1px solid #9b96cf;border-radius:.4rem}
+#alerta{border-left:4px solid #b42318;padding-left:.75rem;color:#8a1c13}
+button{width:100%;font:inherit;font-weight:700;padding:1rem;border:0;border-radius:.4rem;background:var(--i);color:#fff;cursor:pointer}
+a{color:var(--i)}
+footer{font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+<p>Centro, Joinville - SC</p>
+<h1>Clínica Dentária Joinville</h1>
+<p>Escolha o tipo de atendimento e envie sua mensagem pelo WhatsApp.</p>
+<div class="foto">Foto ilustrativa — substituível pelas suas fotos reais</div>
+</header>
+<main>
+<form>
+<p><b>Do que você precisa?</b></p>
+<div class="seg">
+<label><input type="radio" name="tipo" value="Avaliação" checked><span>Avaliação</span></label>
+<label><input type="radio" name="tipo" value="Urgência"><span>Urgência</span></label>
+<label><input type="radio" name="tipo" value="Retorno"><span>Retorno</span></label>
+</div>
+<p id="alerta" role="alert" hidden>Com dificuldade para respirar ou engolir, inchaço que aumenta ou sangramento que não para, procure um pronto-socorro ou ligue 192 (SAMU).</p>
+<p id="dica">Conte o que você gostaria de avaliar.</p>
+<label>Seu nome<input name="nome" required pattern=".*\S.*"></label>
+<label>Motivo<textarea name="motivo" rows="3" required></textarea></label>
+<label>Período preferido<select name="turno"><option>Qualquer</option><option>Manhã</option><option>Tarde</option></select></label>
+<button>Continuar no WhatsApp</button>
+</form>
+<p>Serviços, valores e horários a confirmar.</p>
+<p><a href="https://wa.me/5547988446018">Falar direto no WhatsApp</a></p>
+<p><a href="https://www.instagram.com/clinicadentariajoinville/" target="_blank" rel="noopener">Instagram @clinicadentariajoinville</a></p>
+</main>
+<footer>Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+<script>
+const f=document.querySelector('form');
+const v=n=>f.elements[n].value.trim();
+const dicas={'Avaliação':'Conte o que você gostaria de avaliar.','Urgência':'Conte o que está sentindo e desde quando.','Retorno':'Informe o motivo do retorno e quando foi o último atendimento.'};
+f.onchange=()=>{dica.textContent=dicas[v('tipo')];alerta.hidden=v('tipo')!=='Urgência'};
+f.onsubmit=e=>{e.preventDefault();location.href='https://wa.me/5547988446018?text='+encodeURIComponent(`[${v('tipo')}] Olá! Meu nome é ${v('nome')}.\nMotivo: ${v('motivo')}\nPeríodo preferido: ${v('turno')}`)};
+f.onchange();
+</script>
+</body>
+</html>

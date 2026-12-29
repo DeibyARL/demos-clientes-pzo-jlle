@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Autorrepuestos Angulo | Propuesta</title>
+<style>
+:root{color-scheme:light;--blue:#14307a;--red:#c8102e}
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f7;color:#17203a;font:1rem/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:var(--blue);color:#fff;border-top:.6rem solid var(--red);padding:1.5rem 1rem}
+header div,main,footer{max-width:44rem;margin:auto}
+h1{font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.1;margin:0}
+main,footer{padding:1rem}
+.foto{padding:2rem 1rem;text-align:center;font-size:.8rem;border:1px solid #8b9cc7;background:linear-gradient(#c9d3ea 1px,transparent 1px) 0 0/100% 1.2rem,linear-gradient(90deg,#c9d3ea 1px,transparent 1px) 0 0/1.2rem 100%,#fff}
+form{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));background:#fff;padding:1rem;border-bottom:4px solid var(--blue)}
+label{font-weight:600}
+input,select{display:block;width:100%;font:inherit;padding:.65rem;border:1px solid #8b9cc7;background:#fff}
+button{font:inherit;cursor:pointer;padding:.5rem .9rem;border:1px solid var(--blue);background:#fff;color:var(--blue)}
+form button{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;padding:.8rem}
+li{background:#fff;padding:.75rem;margin-bottom:.4rem}
+li button{margin-left:.75rem}
+aside{margin-top:2rem;border:2px solid var(--blue);padding:1rem;background:#fff}
+a{color:var(--blue)}
+footer{font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>Autorrepuestos Angulo C.A.</h1>
+<p>Av. Principal, local 11-C, Urb. Guayana, Puerto Ordaz</p>
+<p>Propuesta conceptual de cotización rápida</p>
+</div>
+</header>
+<main>
+<div class="foto">Foto ilustrativa — reemplazable por tus fotos reales</div>
+<h2>Arma tu solicitud</h2>
+<form>
+<label>Marca<input name="marca" required pattern=".*\S.*"></label>
+<label>Modelo<input name="modelo" required pattern=".*\S.*"></label>
+<label>Año<input name="anio" type="number" min="1950" max="2027" required></label>
+<label>Pieza<input name="pieza" required pattern=".*\S.*"></label>
+<label>Lado<select name="lado"><option value="">No aplica</option><option>Delantero izquierdo</option><option>Delantero derecho</option><option>Trasero izquierdo</option><option>Trasero derecho</option><option>Izquierdo</option><option>Derecho</option></select></label>
+<button>Agregar al resumen</button>
+</form>
+<p id="aviso" role="status"></p>
+<h2>Resumen (<span id="num">0</span>)</h2>
+<ol id="lista"></ol>
+<p>Demostración: el resumen no se envía ni se guarda. Se borra al recargar. Precios y disponibilidad a confirmar.</p>
+<p><a href="https://autorepuestosangulo.com" target="_blank" rel="noopener">Visitar su sitio web actual</a></p>
+<aside>
+<h2>Revisión básica gratuita, solo con su autorización</h2>
+<p>Si el negocio lo autoriza por escrito, puedo revisar de forma pasiva:</p>
+<ul>
+<li>Si el sitio funciona con HTTPS.</li>
+<li>Qué cabeceras básicas de seguridad envía, como HSTS y X-Content-Type-Options.</li>
+</ul>
+<p>No se prueban contraseñas ni se intenta entrar al sistema. No se ha hecho esta revisión ni se afirma que el sitio tenga fallas.</p>
+</aside>
+</main>
+<footer>Demostración no oficial creada por Deiby Rangel con datos públicos. Imágenes ilustrativas.</footer>
+<script>
+const f=document.querySelector('form');
+let items=[];
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function pintar(){
+num.textContent=items.length;
+lista.replaceChildren(...items.map((it,i)=>{
+const li=document.createElement('li'),b=document.createElement('button');
+li.textContent=it.texto;
+b.type='button';b.textContent='Quitar';
+b.onclick=()=>{items.splice(i,1);aviso.textContent='';pintar()};
+li.append(b);
+return li;
+}));
+}
+f.onsubmit=e=>{
+e.preventDefault();
+const v=['marca','modelo','anio','pieza','lado'].map(n=>f.elements[n].value.trim());
+const clave=v.map(norm).join('|');
+if(items.some(i=>i.clave===clave)){aviso.textContent='Esa pieza ya está en el resumen.';return}
+const [marca,modelo,anio,pieza,lado]=v;
+items.push({clave,texto:`${pieza}${lado?` (${lado})`:''} para ${marca} ${modelo} ${anio}`});
+f.elements.pieza.value=f.elements.lado.value='';
+aviso.textContent='Agregada. Puedes sumar otra pieza del mismo vehículo.';
+pintar();
+};
+</script>
+</body>
+</html>

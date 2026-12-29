@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Repuestos Carimax | Demo</title>
+<style>
+:root{color-scheme:dark;--y:#ffd000}
+*{box-sizing:border-box}
+body{margin:0;background:#141414;color:#fff;font:1rem/1.5 "Roboto Condensed","Arial Narrow",Arial,sans-serif}
+.franja{height:1rem;background:repeating-linear-gradient(135deg,var(--y) 0 14px,#000 14px 28px)}
+header,main,footer{max-width:36rem;margin:auto;padding:1rem}
+h1{font-size:clamp(2.4rem,12vw,4rem);line-height:.95;font-weight:900;color:var(--y);margin:.5rem 0}
+.foto{border:2px dashed #888;padding:2.5rem 1rem;text-align:center;font-size:.8rem;background:repeating-linear-gradient(45deg,#242424 0 10px,#1b1b1b 10px 20px)}
+label{display:block;font-weight:700;margin-bottom:.75rem}
+input,textarea{display:block;width:100%;font:inherit;padding:.75rem;background:#fff;color:#000;border:0;border-left:.5rem solid var(--y)}
+.btn{display:block;width:100%;margin-top:.6rem;padding:1rem;font:inherit;font-weight:900;text-align:center;text-decoration:none;background:var(--y);color:#000;border:2px solid var(--y);cursor:pointer}
+.alt{background:transparent;color:var(--y)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+footer{font-size:.8rem;color:#bbb}
+</style>
+</head>
+<body>
+<div class="franja"></div>
+<header>
+<h1>Repuestos Carimax, C.A.</h1>
+<p>Av. Guarapiche, Puerto Ordaz</p>
+<div class="foto">Foto ilustrativa — reemplazable por tus fotos reales</div>
+</header>
+<main>
+<h2>Pre-cotiza tu repuesto</h2>
+<p>Llena los datos, copia la ficha y envíala por Instagram. También puedes llamar y dictarla.</p>
+<form>
+<label>Marca<input name="marca" required pattern=".*\S.*"></label>
+<label>Modelo<input name="modelo" required pattern=".*\S.*"></label>
+<label>Año<input name="anio" type="number" min="1950" max="2027" required></label>
+<label>Pieza que necesitas<input name="pieza" required pattern=".*\S.*"></label>
+<label>Lado o referencia (opcional)<input name="ref"></label>
+<button class="btn">Generar ficha</button>
+</form>
+<section id="ficha" hidden>
+<h2>Tu ficha</h2>
+<textarea id="txt" rows="7" readonly aria-label="Ficha de cotización"></textarea>
+<button type="button" class="btn" id="copiar">Copiar ficha</button>
+<p id="estado" role="status"></p>
+</section>
+<a class="btn alt" href="https://www.instagram.com/repuestos.carimax/" target="_blank" rel="noopener">Abrir Instagram @repuestos.carimax</a>
+<a class="btn alt" href="tel:+582869518584">Llamar al 0286-9518584</a>
+<p>Precio y disponibilidad a confirmar.</p>
+</main>
+<footer>Demostración no oficial creada por Deiby Rangel con datos públicos. Imágenes ilustrativas. Esta página no guarda ni envía datos.</footer>
+<script>
+const f=document.querySelector('form');
+f.oninput=()=>ficha.hidden=true;
+f.onsubmit=e=>{
+e.preventDefault();
+const v=n=>f.elements[n].value.trim();
+txt.value=`Solicitud de cotización\nMarca: ${v('marca')}\nModelo: ${v('modelo')}\nAño: ${v('anio')}\nPieza: ${v('pieza')}\nLado/referencia: ${v('ref')||'No indicado'}`;
+estado.textContent='';
+ficha.hidden=false;
+ficha.scrollIntoView({behavior:'smooth'});
+};
+copiar.onclick=async()=>{
+let ok=false;
+try{await navigator.clipboard.writeText(txt.value);ok=true}
+catch{txt.focus();txt.select();ok=document.execCommand('copy')}
+estado.textContent=ok?'Ficha copiada. Pégala en un mensaje de Instagram.':'No se pudo copiar. Selecciona el texto de la ficha y cópialo a mano.';
+};
+</script>
+</body>
+</html>

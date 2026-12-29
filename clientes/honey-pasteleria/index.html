@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Honey Pastelería | Demo</title>
+<style>
+:root{color-scheme:light;--cocoa:#2e1a0e;--honey:#f2b632}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--cocoa);font:1rem/1.5 Georgia,serif}
+header{background:var(--honey);padding:2.5rem 1rem;text-align:center}
+h1{font-size:clamp(2.2rem,10vw,3.5rem);font-weight:400;line-height:1.05;margin:0}
+main,footer{max-width:40rem;margin:auto;padding:1rem}
+#cat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .75rem;text-align:center}
+.hex{aspect-ratio:1.15;background:linear-gradient(150deg,#ffe3a1,#c97f0a);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+h3{font-size:1rem;margin:.5rem 0 0}
+article p{margin:0}
+small{display:block;font-size:.7rem}
+article button{width:2.75rem;height:2.75rem;border:2px solid var(--cocoa);border-radius:50%;background:#fff;color:inherit;font-size:1.3rem;cursor:pointer}
+output{display:inline-block;min-width:2.5rem}
+label{display:block;margin-bottom:.8rem}
+input,textarea{display:block;width:100%;font:inherit;padding:.7rem;border:1px solid #9a7a55}
+#res{white-space:pre-line;border-left:4px solid var(--honey);padding-left:1rem}
+.ok,.bar{display:block;width:100%;font:inherit;padding:1rem;border:0;background:var(--cocoa);color:#fff;text-align:center;text-decoration:none;cursor:pointer}
+.bar{position:sticky;bottom:0}
+footer{font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Honey Pastelería</h1>
+<p>Plaza Oro, C.C. Orinokia Mall, Puerto Ordaz</p>
+</header>
+<main>
+<h2>Arma tu encargo</h2>
+<p>Catálogo de ejemplo.</p>
+<div id="cat"></div>
+<form id="pedido">
+<h2>Tu pedido</h2>
+<p id="res" aria-live="polite"></p>
+<label>Tu nombre<input name="n" required></label>
+<label>Fecha deseada<input name="dia" type="date" required></label>
+<label>Sabores, mensaje o detalles<textarea name="d" rows="2"></textarea></label>
+<button class="ok">Enviar pedido por WhatsApp</button>
+<p>Precio y disponibilidad por confirmar. <a href="https://wa.me/584148640046">Escribir directo al 0414-8640046</a></p>
+</form>
+</main>
+<a class="bar" href="#pedido">Ver mi pedido (<span id="tot">0</span>)</a>
+<footer>Demostración no oficial creada por Deiby Rangel con datos públicos. Productos e imágenes de ejemplo. Esta página no guarda datos.</footer>
+<script>
+const items=['Torta de cumpleaños','Torta personalizada','Ponquesitos','Mesa dulce'],q=items.map(()=>0);
+const f=document.querySelector('form');
+cat.innerHTML=items.map((n,i)=>`<article><div class="hex"></div><small>Foto ilustrativa — reemplazable por tus fotos reales</small><h3>${n}</h3><p>Precio a confirmar</p><button type="button" data-i="${i}" data-s="-1" aria-label="Quitar ${n}">−</button><output id="c${i}">0</output><button type="button" data-i="${i}" data-s="1" aria-label="Agregar ${n}">+</button></article>`).join('');
+const lineas=()=>items.flatMap((n,i)=>q[i]?[`• ${q[i]} x ${n}`]:[]);
+function pintar(){
+q.forEach((v,i)=>document.getElementById('c'+i).textContent=v);
+res.textContent=lineas().join('\n')||'Aún no has agregado productos.';
+tot.textContent=q.reduce((a,b)=>a+b,0);
+}
+cat.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,q[i]+Number(b.dataset.s));pintar()};
+const hoy=new Date();hoy.setMinutes(hoy.getMinutes()-hoy.getTimezoneOffset());
+f.dia.min=hoy.toISOString().slice(0,10);
+f.onsubmit=e=>{
+e.preventDefault();
+if(!lineas().length){res.textContent='Agrega al menos un producto con el botón +.';res.scrollIntoView();return}
+location.href='https://wa.me/584148640046?text='+encodeURIComponent(`Hola, Honey Pastelería. Quiero encargar:\n${lineas().join('\n')}\nNombre: ${f.n.value}\nFecha: ${f.dia.value.split('-').reverse().join('/')}\nDetalles: ${f.d.value||'Sin detalles'}`);
+};
+pintar();
+</script>
+</body>
+</html>

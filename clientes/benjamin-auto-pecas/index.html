@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Benjamin Auto Peças | Demonstração</title>
+<style>
+:root{color-scheme:light;--g:#23282e;--o:#b84a07}
+*{box-sizing:border-box}
+body{margin:0;background:#d9dde2;color:var(--g);font:1rem/1.5 "Trebuchet MS",system-ui,sans-serif}
+header{padding:2rem 1rem;color:#fff;background:linear-gradient(115deg,#23282e 40%,#68727d 52%,#23282e 64%);border-bottom:.5rem solid var(--o)}
+header div,main,footer{max-width:36rem;margin:auto}
+h1{font-size:clamp(2rem,9vw,3rem);line-height:1.05;font-style:italic;margin:0}
+main,footer{padding:1rem}
+.foto{padding:2.5rem 1rem;text-align:center;font-size:.8rem;border-radius:2rem .3rem;background:linear-gradient(135deg,#f6f7f8,#aeb6bf,#eef0f2)}
+form{margin-top:1.5rem;background:#fff;padding:1rem;border:2px solid var(--g);border-radius:1rem}
+form::before{content:"";display:block;width:1.2rem;height:1.2rem;margin:auto;border-radius:50%;background:#d9dde2;border:2px solid var(--g)}
+label{display:block;font-weight:700;margin-bottom:.75rem}
+input,select{display:block;width:100%;font:inherit;padding:.65rem;border:0;border-bottom:2px dashed #68727d;background:#f1f3f5}
+.btn{display:block;width:100%;margin-top:.75rem;padding:1rem;font:inherit;font-weight:700;text-align:center;text-decoration:none;border:2px solid var(--o);border-radius:.4rem;background:var(--o);color:#fff;cursor:pointer}
+.alt{background:#fff;color:var(--g);border-color:var(--g)}
+footer{font-size:.8rem}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Benjamin Auto Peças</h1>
+<p>Lataria e acabamentos · Itaum, Joinville - SC</p>
+</div></header>
+<main>
+<div class="foto">Foto ilustrativa — substituível pelas suas fotos reais</div>
+<form>
+<h2>Pré-orçamento de peça</h2>
+<label>Seu nome<input name="nome" required pattern=".*\S.*"></label>
+<label>Marca do carro<input name="marca" required pattern=".*\S.*"></label>
+<label>Modelo<input name="modelo" required pattern=".*\S.*"></label>
+<label>Ano<input name="ano" type="number" min="1950" max="2027" required></label>
+<label>Peça desejada<input name="peca" required pattern=".*\S.*"></label>
+<label>Lado<select name="lado"><option>Não se aplica</option><option>Dianteiro esquerdo</option><option>Dianteiro direito</option><option>Traseiro esquerdo</option><option>Traseiro direito</option><option>Esquerdo</option><option>Direito</option></select></label>
+<label>Cor ou referência (opcional)<input name="cor"></label>
+<button class="btn">Enviar pelo WhatsApp</button>
+<p>Valores e disponibilidade a confirmar.</p>
+</form>
+<a class="btn alt" href="https://wa.me/5547991967350">Chamar no WhatsApp</a>
+<a class="btn alt" href="tel:+554730264577">Ligar para (47) 3026-4577</a>
+</main>
+<footer>Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+<script>
+const f=document.querySelector('form');
+const v=n=>f.elements[n].value.trim();
+f.onsubmit=e=>{e.preventDefault();location.href='https://wa.me/5547991967350?text='+encodeURIComponent(`Olá! Gostaria de um pré-orçamento.\nNome: ${v('nome')}\nCarro: ${v('marca')} ${v('modelo')} ${v('ano')}\nPeça: ${v('peca')}\nLado: ${v('lado')}\nCor/referência: ${v('cor')||'Não informada'}`)};
+</script>
+</body>
+</html>

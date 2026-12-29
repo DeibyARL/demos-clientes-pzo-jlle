@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mecânica DW | Demonstração</title>
+<style>
+:root{color-scheme:light;--v:#12382c;--l:#ff8a1f}
+*{box-sizing:border-box}
+body{margin:0;background:#e9ecea;color:#14211d;font:1rem/1.5 Verdana,system-ui,sans-serif}
+header{background:var(--v);color:#fff;padding:2rem 1rem}
+header div,main,footer{max-width:38rem;margin:auto}
+h1{font-size:clamp(2.2rem,11vw,3.6rem);line-height:1;margin:0 0 1rem}
+header a{display:inline-block;background:var(--l);color:#14211d;font-weight:700;padding:.8rem 1.2rem;text-decoration:none}
+main,footer{padding:1rem}
+.foto{padding:3rem 1rem;text-align:center;font-size:.8rem;border-bottom:.5rem solid var(--l);background:radial-gradient(circle,#9fb1aa 2px,transparent 3px) 0 0/1.2rem 1.2rem,#cbd5d1}
+fieldset{border:0;border-top:3px solid var(--v);padding:.75rem 0;margin:1.5rem 0 0;min-width:0}
+legend{font-weight:700;font-size:1.2rem;padding-right:.5rem}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.op label{background:#fff;padding:.8rem;margin:0;cursor:pointer}
+.op label:has(:checked){background:var(--v);color:#fff}
+label{display:block;margin-bottom:.75rem}
+input:not([type=radio]),select,textarea{display:block;width:100%;font:inherit;padding:.7rem;border:1px solid #6f8780;background:#fff}
+button{width:100%;font:inherit;font-weight:700;padding:1rem;border:0;background:var(--l);color:#14211d;cursor:pointer}
+footer{font-size:.75rem}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Mecânica DW</h1>
+<p>Oficina mecânica em Boehmerwald, Joinville - SC</p>
+<a href="#pedido">Pedir orçamento ou agendar</a>
+</div></header>
+<main>
+<div class="foto">Foto ilustrativa — substituível pelas suas fotos reais</div>
+<form id="pedido">
+<fieldset>
+<legend>1. O serviço</legend>
+<p>Lista de exemplo, serviços a confirmar.</p>
+<div class="op">
+<label><input type="radio" name="servico" value="Revisão" required> Revisão</label>
+<label><input type="radio" name="servico" value="Freios"> Freios</label>
+<label><input type="radio" name="servico" value="Suspensão"> Suspensão</label>
+<label><input type="radio" name="servico" value="Motor"> Motor</label>
+<label><input type="radio" name="servico" value="Troca de óleo"> Troca de óleo</label>
+<label><input type="radio" name="servico" value="Outro"> Outro</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>2. O carro</legend>
+<label>Marca e modelo<input name="carro" required pattern=".*\S.*"></label>
+<label>Ano<input name="ano" type="number" min="1950" max="2027" required></label>
+<label>O que está acontecendo?<textarea name="desc" rows="3" required></textarea></label>
+</fieldset>
+<fieldset>
+<legend>3. O contato</legend>
+<label>Seu nome<input name="nome" required pattern=".*\S.*"></label>
+<label>Quero<select name="tipo"><option>Pré-orçamento</option><option>Agendamento</option></select></label>
+<label>Turno preferido<select name="turno"><option>Qualquer</option><option>Manhã</option><option>Tarde</option></select></label>
+<button>Enviar pelo WhatsApp</button>
+</fieldset>
+</form>
+<p>Valores e horários a confirmar. <a href="https://wa.me/5547996002691">Falar direto no WhatsApp</a></p>
+</main>
+<footer>Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+<script>
+const f=document.querySelector('form');
+const v=n=>f.elements[n].value.trim();
+f.onsubmit=e=>{e.preventDefault();location.href='https://wa.me/5547996002691?text='+encodeURIComponent(`Olá! Quero: ${v('tipo')}\nNome: ${v('nome')}\nServiço: ${v('servico')}\nCarro: ${v('carro')} ${v('ano')}\nDescrição: ${v('desc')}\nTurno preferido: ${v('turno')}`)};
+</script>
+</body>
+</html>

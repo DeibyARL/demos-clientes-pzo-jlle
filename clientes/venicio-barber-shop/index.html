@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Venício Barber Shop | Demonstração</title>
+<style>
+:root{color-scheme:light;--k:#191919;--v:#7b1e2b}
+*{box-sizing:border-box}
+body{margin:0;background:#e6e4e1;color:var(--k);font:1rem/1.5 Futura,"Century Gothic",system-ui,sans-serif}
+.poste{height:.9rem;background:repeating-linear-gradient(60deg,var(--v) 0 16px,#fff 16px 32px,#1d3557 32px 48px,#fff 48px 64px)}
+header{background:var(--k);color:#fff;padding:2rem 1rem}
+header div,main,footer{max-width:36rem;margin:auto}
+h1{font-size:clamp(1.9rem,8vw,3rem);line-height:1.1;margin:0}
+main,footer{padding:1rem}
+.foto{padding:3rem 1rem;text-align:center;font-size:.8rem;border:1px solid var(--k);outline:4px double var(--k);outline-offset:-10px}
+fieldset{border:0;border-top:3px solid var(--k);margin:1.5rem 0 0;padding:.5rem 0;min-width:0}
+legend{font-size:1.3rem;font-weight:700;padding-right:.5rem}
+.s{display:flex;align-items:baseline;gap:.6rem;padding:.7rem 0;cursor:pointer}
+.s i{flex:1;border-bottom:2px dotted #777}
+.s em{font-style:normal;font-size:.85rem}
+.s input{width:1.2rem;height:1.2rem;accent-color:var(--v)}
+.s:has(:checked){color:var(--v);font-weight:700}
+.campo{display:block;margin-bottom:.8rem}
+.campo>*{display:block;width:100%;font:inherit;padding:.7rem;border:1px solid #777;background:#fff}
+#erro{color:var(--v);font-weight:700}
+button{width:100%;font:inherit;font-weight:700;padding:1rem;border:0;background:var(--v);color:#fff;cursor:pointer}
+a{color:var(--v)}
+footer{font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="poste"></div>
+<header><div>
+<h1>Venício Cabeleireiro And Barber Shop</h1>
+<p>Jardim Iririú, Joinville - SC</p>
+</div></header>
+<main>
+<div class="foto">Foto ilustrativa — substituível pelas suas fotos reais</div>
+<form>
+<fieldset>
+<legend>Escolha os serviços</legend>
+<p>Lista de exemplo, serviços a confirmar.</p>
+<label class="s"><input type="checkbox" name="servico" value="Corte de cabelo">Corte de cabelo<i></i><em>A confirmar</em></label>
+<label class="s"><input type="checkbox" name="servico" value="Barba">Barba<i></i><em>A confirmar</em></label>
+<label class="s"><input type="checkbox" name="servico" value="Acabamento">Acabamento<i></i><em>A confirmar</em></label>
+<label class="s"><input type="checkbox" name="servico" value="Sobrancelha">Sobrancelha<i></i><em>A confirmar</em></label>
+<label class="s"><input type="checkbox" name="servico" value="Corte infantil">Corte infantil<i></i><em>A confirmar</em></label>
+<p role="status">Serviços selecionados: <span id="tot">0</span></p>
+<p id="erro" role="alert"></p>
+</fieldset>
+<fieldset>
+<legend>Quando você prefere?</legend>
+<label class="campo">Seu nome<input name="nome" required pattern=".*\S.*"></label>
+<label class="campo">Dia<input name="dia" type="date" required></label>
+<label class="campo">Turno<select name="turno"><option>Qualquer</option><option>Manhã</option><option>Tarde</option></select></label>
+<button>Enviar pelo WhatsApp</button>
+<p>O horário é confirmado pela barbearia.</p>
+</fieldset>
+</form>
+<p><a href="https://wa.me/5547996346289">Falar direto no WhatsApp</a></p>
+</main>
+<footer>Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+<script>
+const f=document.querySelector('form');
+const v=n=>f.elements[n].value.trim();
+const sel=()=>[...f.querySelectorAll('[name=servico]:checked')].map(c=>c.value);
+f.onchange=()=>{tot.textContent=sel().length;erro.textContent=''};
+const hoje=new Date();hoje.setMinutes(hoje.getMinutes()-hoje.getTimezoneOffset());
+f.elements.dia.min=hoje.toISOString().slice(0,10);
+f.onsubmit=e=>{
+e.preventDefault();
+if(!sel().length){erro.textContent='Escolha pelo menos um serviço.';erro.scrollIntoView({block:'center'});return}
+location.href='https://wa.me/5547996346289?text='+encodeURIComponent(`Olá! Quero marcar um horário.\nNome: ${v('nome')}\nServiços: ${sel().join(', ')}\nDia preferido: ${v('dia').split('-').reverse().join('/')}\nTurno: ${v('turno')}`);
+};
+</script>
+</body>
+</html>

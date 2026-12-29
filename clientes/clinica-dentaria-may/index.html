@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clínica Dentária May | Demonstração</title>
+<style>
+:root{color-scheme:light;--r:#96294e}
+*{box-sizing:border-box}
+body{margin:0;background:#fff3f0;color:#33202a;font:1rem/1.6 "Palatino Linotype",Palatino,serif}
+header,main,footer{max-width:36rem;margin:auto;padding:1.25rem}
+header{text-align:center}
+h1{font-size:clamp(2rem,9vw,3rem);line-height:1.1;font-weight:400;color:var(--r);margin:0}
+.foto{margin-top:1rem;padding:2rem 2rem 3.5rem;font-size:.8rem;background:#f8d3d0;border-radius:1rem 1rem 50% 50%/1rem 1rem 45% 45%}
+form{background:#fff;padding:1.25rem;border-top:.75rem solid var(--r);box-shadow:0 0 0 1px #e8c4c8}
+fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}
+legend,label{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips label{position:relative;font-weight:400;cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:.5rem .9rem;border:1px solid var(--r);border-radius:2rem}
+.chips :checked+span{background:var(--r);color:#fff}
+.chips :focus-visible+span{outline:3px solid #33202a;outline-offset:2px}
+.campo{display:block;margin-bottom:1rem}
+.campo>*{display:block;width:100%;font:inherit;padding:.5rem 0;border:0;border-bottom:1px solid #a97b88;background:#fff}
+#alerta{color:#8a1c13;border-left:4px solid #b42318;padding-left:.75rem}
+button{width:100%;font:inherit;font-weight:700;padding:1rem;border:0;background:var(--r);color:#fff;cursor:pointer}
+a{color:var(--r)}
+footer{font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Clínica Dentária May</h1>
+<p>Floresta, Joinville - SC</p>
+<div class="foto">Foto ilustrativa — substituível pelas suas fotos reais</div>
+</header>
+<main>
+<form>
+<h2>Pré-agendamento</h2>
+<fieldset>
+<legend>Motivo</legend>
+<div class="chips">
+<label><input type="radio" name="motivo" value="Avaliação" checked><span>Avaliação</span></label>
+<label><input type="radio" name="motivo" value="Limpeza"><span>Limpeza</span></label>
+<label><input type="radio" name="motivo" value="Dor ou urgência"><span>Dor ou urgência</span></label>
+<label><input type="radio" name="motivo" value="Outro"><span>Outro</span></label>
+</div>
+</fieldset>
+<p id="alerta" role="alert" hidden>Com dificuldade para respirar ou engolir, inchaço que aumenta ou sangramento que não para, procure um pronto-socorro ou ligue 192 (SAMU).</p>
+<label class="campo">Seu nome<input name="nome" required pattern=".*\S.*"></label>
+<fieldset>
+<legend>Dia preferido</legend>
+<div class="chips">
+<label><input type="radio" name="dia" value="Qualquer dia" checked><span>Qualquer dia</span></label>
+<label><input type="radio" name="dia" value="Segunda-feira"><span>Segunda</span></label>
+<label><input type="radio" name="dia" value="Terça-feira"><span>Terça</span></label>
+<label><input type="radio" name="dia" value="Quarta-feira"><span>Quarta</span></label>
+<label><input type="radio" name="dia" value="Quinta-feira"><span>Quinta</span></label>
+<label><input type="radio" name="dia" value="Sexta-feira"><span>Sexta</span></label>
+</div>
+</fieldset>
+<label class="campo">Turno preferido<select name="turno"><option>Qualquer</option><option>Manhã</option><option>Tarde</option></select></label>
+<label class="campo">Observação (opcional)<textarea name="obs" rows="2"></textarea></label>
+<button>Enviar pelo WhatsApp</button>
+<p>Opções de exemplo. Serviços, dias e horários a confirmar.</p>
+</form>
+<p><a href="https://wa.me/5547988176563">Falar direto no WhatsApp</a></p>
+</main>
+<footer>Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+<script>
+const f=document.querySelector('form');
+const v=n=>f.elements[n].value.trim();
+f.onchange=()=>alerta.hidden=v('motivo')!=='Dor ou urgência';
+f.onsubmit=e=>{e.preventDefault();location.href='https://wa.me/5547988176563?text='+encodeURIComponent(`Olá! Gostaria de fazer um pré-agendamento.\nNome: ${v('nome')}\nMotivo: ${v('motivo')}\nDia preferido: ${v('dia')}\nTurno: ${v('turno')}\nObservação: ${v('obs')||'Nenhuma'}`)};
+</script>
+</body>
+</html>
