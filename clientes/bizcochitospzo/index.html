@@ -2,180 +2,1362 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Bizcochitospzo | Repostería por encargo en Puerto Ordaz</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<title>Bizcochitospzo | Bizcochos y postres artesanales en Puerto Ordaz</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="../../assets/demo.css" rel="stylesheet">
 <style>
 :root {
-  --bg: #fff3e6;
-  --fg: #4a1c33;
-  --card: #fffdf9;
-  --line: #efc9b2;
-  --accent: #b81f55;
-  --accent-fg: #fff;
-  --soft: #ffd59e;
-  --radius: 1.4rem;
+  color-scheme: light;
+  --bg: #fbf4e8;
+  --fg: #2a1810;
+  --card: #fffaf2;
+  --line: #e4d1b9;
+  --accent: #b0461e;
+  --accent-fg: #ffffff;
+  --soft: #f7e4cf;
+  --cocoa: #2a1810;
+  --cocoa-mid: #4a2a1c;
+  --honey: #f0be5b;
+  --radius: 1.15rem;
   --pill: 3rem;
-  --display: Fredoka, system-ui, sans-serif;
-  --body: Nunito, system-ui, sans-serif;
+  --display: "Playfair Display", Georgia, serif;
+  --script: "Caveat", cursive;
+  --body: "Plus Jakarta Sans", system-ui, sans-serif;
 }
-.dulce {
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(#d8bfa055 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--fg);
+}
+
+/* ---------- TOLDO DE PASTELERÍA + HEADER ---------- */
+.bz-awning {
+  height: .55rem;
+  background: repeating-linear-gradient(
+    90deg,
+    #b0461e 0 28px,
+    #fffaf2 28px 56px,
+    #e7a93c 56px 84px,
+    #fffaf2 84px 112px
+  );
+  border-bottom: 1px solid #d9bf9f;
+}
+
+header {
+  background: #fbf4e8eb;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+header .marca {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.18rem;
+  letter-spacing: -.01em;
+}
+header .btn {
+  background: var(--cocoa);
+  border-color: var(--cocoa);
+  color: #fffaf2;
+}
+header .btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.bz-script {
+  font-family: var(--script);
+  color: var(--accent);
+  font-size: 1.55rem;
+  line-height: 1;
+  display: inline-block;
+}
+
+/* ---------- HERO EDITORIAL ARTESANAL ---------- */
+.bz-hero {
+  display: grid;
+  gap: 2.25rem;
+  align-items: center;
+  padding-top: clamp(1.75rem, 4vw, 3.2rem);
+  padding-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+.bz-stamp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .35rem .9rem;
+  border-radius: 3rem;
+  background: #fffaf2;
+  border: 1.5px dashed #c89d74;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: .9rem;
+}
+.bz-stamp-pill i {
+  width: .48rem;
+  height: .48rem;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+.bz-hero h1 {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 5.6vw, 4rem);
+  line-height: 1.04;
+  margin: 0 0 1rem;
+  color: var(--cocoa);
+  letter-spacing: -.02em;
+}
+.bz-hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 600;
+}
+.bz-hero p.bz-lead {
+  font-size: 1.06rem;
+  line-height: 1.62;
+  color: #543728;
+  max-width: 46ch;
+  margin: 0 0 1.45rem;
+}
+.bz-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed #d6bc9c;
+  font-size: .88rem;
+  font-weight: 600;
+  color: #4f3122;
+}
+.bz-hero-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+}
+.bz-hero-pills svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 2.2;
+}
+
+/* Polaroid ilustrada */
+.bz-polaroid {
+  position: relative;
+  margin: 0 auto;
+  max-width: 26rem;
+  width: 100%;
+  background: #fffdf9;
+  padding: .95rem .95rem 1.15rem;
+  border-radius: 1.1rem;
+  border: 1px solid #e3cdb3;
+  box-shadow: 0 1.4rem 2.8rem #2a18101c, 0 .35rem .7rem #2a18100d;
+  transform: rotate(1.3deg);
+  transition: transform .3s ease;
+}
+.bz-polaroid:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+.bz-polaroid svg.bz-art {
   display: block;
   width: 100%;
-  height: 7rem;
-  border-radius: 1rem;
-  background: #ffe3e9;
+  height: auto;
+  border-radius: .75rem;
+  background: #fae8d0;
 }
-#catalogo .card:nth-child(even) .dulce { background: #ffedc7; }
+.bz-polaroid figcaption {
+  margin-top: .7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  font-size: .8rem;
+  color: #6b4c3b;
+}
+.bz-polaroid figcaption .bz-script {
+  font-size: 1.35rem;
+}
+.bz-seal {
+  position: absolute;
+  top: -1rem;
+  right: -.65rem;
+  width: 5.2rem;
+  height: 5.2rem;
+  border-radius: 50%;
+  background: var(--cocoa);
+  color: var(--honey);
+  border: 2px dashed var(--honey);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--script);
+  font-size: 1.08rem;
+  line-height: 1;
+  transform: rotate(-11deg);
+  box-shadow: 0 .6rem 1.4rem #2a18102e;
+  padding: .35rem;
+}
+
+/* ---------- CINTA CHOCOLATE ---------- */
+.bz-ribbon {
+  background: var(--cocoa);
+  color: #fcebd4;
+  overflow: hidden;
+  padding: .78rem 0;
+  border-top: 2px solid var(--honey);
+  border-bottom: 2px solid var(--honey);
+  margin: .75rem 0 1.25rem;
+}
+.bz-marquee {
+  display: flex;
+  width: max-content;
+  gap: 2rem;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  padding-inline: 1rem;
+}
+.bz-marquee b {
+  color: var(--honey);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bz-marquee {
+    animation: bzScroll 28s linear infinite;
+  }
+  .bz-ribbon:hover .bz-marquee {
+    animation-play-state: paused;
+  }
+}
+@keyframes bzScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- ENCABEZADOS DE SECCIÓN ---------- */
+.bz-sec-head {
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto 1.6rem;
+}
+.bz-sec-head h2 {
+  font-family: var(--display);
+  font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+  margin: .2rem 0 .45rem;
+  line-height: 1.1;
+}
+.bz-sec-head p {
+  margin: 0;
+  color: #5d3e2e;
+  font-size: .98rem;
+}
+
+/* ---------- FILTROS Y VITRINA ---------- */
+.bz-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .55rem;
+  margin-bottom: 1.6rem;
+}
+button.bz-filter {
+  padding: .48rem 1.05rem;
+  border-radius: 3rem;
+  border: 1.5px solid #d5b999;
+  background: #fffaf2;
+  color: var(--cocoa);
+  font: inherit;
+  font-weight: 600;
+  font-size: .88rem;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+button.bz-filter:hover {
+  border-color: var(--cocoa);
+}
+button.bz-filter[aria-pressed="true"] {
+  background: var(--cocoa);
+  border-color: var(--cocoa);
+  color: #fffaf2;
+}
+
+.bz-vitrina {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(16.5rem, 100%), 1fr));
+}
+.bz-item {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: .9rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.bz-item:hover {
+  transform: translateY(-3px);
+  border-color: #c79a6b;
+  box-shadow: 0 .85rem 1.8rem #2a181014;
+}
+.bz-item.is-selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #b0461e26, 0 .85rem 1.8rem #2a181014;
+  background: #fffcf6;
+}
+.bz-item[hidden] {
+  display: none;
+}
+.bz-item-thumb {
+  border-radius: .85rem;
+  background: linear-gradient(155deg, #f8e8d3 0%, #f1d6b8 100%);
+  border: 1px solid #ead4b7;
+  padding: .55rem;
+  position: relative;
+}
+.bz-item-thumb svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+.bz-porc {
+  position: absolute;
+  top: .55rem;
+  right: .55rem;
+  padding: .22rem .58rem;
+  border-radius: 2rem;
+  background: #2a1810dc;
+  color: #fffaf2;
+  font-size: .7rem;
+  font-weight: 700;
+}
+.bz-item-body {
+  padding-inline: .2rem;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  flex: 1;
+}
+.bz-item-body h3 {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  margin: 0;
+  color: var(--cocoa);
+}
+.bz-item-body p {
+  margin: 0;
+  font-size: .89rem;
+  color: #5b3d2d;
+  line-height: 1.48;
+}
+.bz-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: .2rem;
+}
+.bz-tags span {
+  font-size: .72rem;
+  font-weight: 600;
+  padding: .18rem .55rem;
+  border-radius: 2rem;
+  background: var(--soft);
+  color: #6b341b;
+}
+.bz-item-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  margin-top: auto;
+  padding-top: .7rem;
+  border-top: 1px dashed #e1cbb1;
+}
+.bz-item-price {
+  font-size: .78rem;
+  font-weight: 700;
+  color: #6b4936;
+}
+.bz-item-foot .btn {
+  padding: .48rem .95rem;
+  font-size: .85rem;
+}
+
+/* ---------- PERSONALIZADOR + RECIBO ---------- */
+.bz-builder {
+  display: grid;
+  gap: 1.75rem;
+  align-items: start;
+}
+.bz-form-card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 1.3rem;
+  padding: clamp(1.3rem, 3vw, 2rem);
+  box-shadow: 0 .8rem 2.2rem #2a18100d;
+}
+.bz-step-head {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 .85rem;
+}
+.bz-num {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--cocoa);
+  color: var(--honey);
+  font-weight: 700;
+  font-size: .84rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.bz-step-head h3 {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  margin: 0;
+}
+.bz-sep {
+  border: 0;
+  border-top: 1px dashed #d8be9e;
+  margin: 1.4rem 0;
+}
+.bz-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+  min-width: 0;
+}
+.bz-fieldset legend {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--cocoa);
+  margin-bottom: .5rem;
+}
+.bz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.bz-chips label {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+.bz-chips input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  margin: 0;
+}
+.bz-chips span {
+  display: inline-block;
+  padding: .44rem .88rem;
+  border-radius: 2rem;
+  border: 1.5px solid #dec5a8;
+  background: #fff;
+  color: var(--cocoa);
+  font-size: .85rem;
+  font-weight: 600;
+  transition: all .16s ease;
+}
+.bz-chips label:hover span {
+  border-color: var(--accent);
+}
+.bz-chips input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.bz-chips input:focus-visible + span {
+  outline: 3px solid var(--cocoa);
+  outline-offset: 2px;
+}
+.bz-row-2 {
+  display: grid;
+  gap: .25rem .9rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+}
+.bz-form-card input:not([type="radio"]),
+.bz-form-card select,
+.bz-form-card textarea {
+  border: 1.5px solid #dec5a8;
+  border-radius: .75rem;
+  background: #fff;
+}
+.bz-form-card input:focus,
+.bz-form-card select:focus,
+.bz-form-card textarea:focus {
+  border-color: var(--accent);
+}
+.bz-add-box {
+  width: 100%;
+  margin-top: .35rem;
+  border-style: dashed;
+  border-color: #b0461e;
+  color: var(--accent);
+  background: #fff7ef;
+}
+.bz-add-box:hover {
+  background: #f7e4cf;
+}
+
+/* Recibo de pastelería con borde dentado */
+.bz-receipt-wrap {
+  filter: drop-shadow(0 1rem 1.8rem #2a18101c);
+}
+.bz-receipt {
+  background: #fffdf8;
+  color: var(--cocoa);
+  border: 1px solid #e0cab0;
+  border-bottom: 0;
+  border-radius: .95rem .95rem 0 0;
+  padding: 1.5rem 1.4rem 1.25rem;
+}
+.bz-zigzag {
+  height: 14px;
+  background:
+    linear-gradient(-45deg, transparent 7px, #fffdf8 0) 0 0 / 14px 14px repeat-x,
+    linear-gradient(45deg, transparent 7px, #fffdf8 0) 0 0 / 14px 14px repeat-x;
+  transform: rotate(180deg);
+}
+.bz-receipt-top {
+  text-align: center;
+  padding-bottom: .9rem;
+  border-bottom: 1.5px dashed #d3b490;
+  margin-bottom: 1rem;
+}
+.bz-receipt-top .bz-script {
+  font-size: 1.55rem;
+}
+.bz-receipt-top h3 {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  margin: .15rem 0;
+  letter-spacing: .02em;
+}
+.bz-receipt-top small {
+  color: #6b4c3b;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-weight: 700;
+}
+.bz-box-list {
+  margin: 0 0 .9rem;
+  padding: .75rem;
+  border-radius: .7rem;
+  background: #f8eddc;
+  border: 1px solid #e6cda9;
+}
+.bz-box-list h4 {
+  margin: 0 0 .45rem;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--accent);
+}
+.bz-box-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: .4rem;
+}
+.bz-box-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .5rem;
+  font-size: .82rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px dotted #d7b892;
+}
+.bz-box-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+button.bz-del {
+  background: transparent;
+  border: 1px solid #c99974;
+  border-radius: .4rem;
+  color: #7d361d;
+  font-size: .7rem;
+  font-weight: 700;
+  padding: .15rem .45rem;
+  cursor: pointer;
+  flex: none;
+}
+button.bz-del:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.bz-preview-box {
+  background: #fbf4e8;
+  border: 1px solid #e4d1b9;
+  border-radius: .7rem;
+  padding: .9rem;
+  margin-bottom: .9rem;
+}
+.bz-preview-box pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: .86rem;
+  line-height: 1.5;
+  color: #3a2216;
+}
+.bz-receipt .btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: .55rem;
+}
+.bz-receipt .nota {
+  margin: .85rem 0 0;
+  font-size: .78rem;
+  color: #6b4c3b;
+  text-align: center;
+}
+
+/* ---------- CÓMO TRABAJAMOS ---------- */
+.bz-story {
+  background: var(--cocoa);
+  color: #fdf2e3;
+  border-radius: 1.5rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border: 2px solid #4f2f20;
+  box-shadow: 0 1.2rem 2.6rem #2a181024;
+}
+.bz-story-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  margin-top: 1.5rem;
+}
+.bz-note-card {
+  background: #fffaf2;
+  color: var(--cocoa);
+  padding: 1.35rem;
+  border-radius: 1rem;
+  border-top: 5px solid var(--honey);
+}
+.bz-note-card .bz-script {
+  font-size: 1.9rem;
+  margin-bottom: .35rem;
+}
+.bz-note-card h3 {
+  font-family: var(--display);
+  margin: 0 0 .35rem;
+  font-size: 1.2rem;
+}
+.bz-note-card p {
+  margin: 0;
+  font-size: .9rem;
+  color: #543728;
+}
+
+/* ---------- UBICACIÓN Y FAQ ---------- */
+.bz-info-card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.bz-info-card h3 {
+  font-family: var(--display);
+  margin: 0;
+}
+.bz-info-card p {
+  margin: 0;
+  color: #5b3d2d;
+  font-size: .93rem;
+}
+.bz-info-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.bz-faq details {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: .9rem;
+  padding: .95rem 1.2rem;
+  margin-bottom: .65rem;
+}
+.bz-faq summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.bz-faq details p {
+  margin: .55rem 0 0;
+  color: #5b3d2d;
+}
+
+@media (min-width: 860px) {
+  .bz-hero { grid-template-columns: 1.08fr .92fr; }
+  .bz-builder { grid-template-columns: 1.18fr .82fr; }
+  .bz-receipt-wrap { position: sticky; top: 5.5rem; }
+}
 </style>
+<link href="../../assets/mobile.css" rel="stylesheet">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="torta" viewBox="0 0 64 64"><path fill="#f783ac" d="M10 34h44v20H10z"/><path fill="#fff" d="M10 34h44v6q-5 8-11 0-5 8-11 0-5 8-11 0-5 8-11 0z"/><path stroke="#4a1c33" stroke-width="3" d="M32 34V22"/><circle cx="32" cy="17" r="4" fill="#f59f00"/></symbol>
-  <symbol id="bizcocho" viewBox="0 0 64 64"><rect x="10" y="24" width="44" height="28" rx="8" fill="#e8a14a"/><path fill="#7a3b1d" d="M10 32q0-8 8-8h28q8 0 8 8-6 8-11 1-6 9-11 0-6 9-11 0-5 6-11-1z"/></symbol>
-  <symbol id="ponque" viewBox="0 0 64 64"><path fill="#c2703d" d="M18 36h28l-4 20H22z"/><path fill="#f783ac" d="M16 36q-4-10 9-12 0-11 13-8 10 1 9 9 9 3 1 11z"/><circle cx="33" cy="12" r="5" fill="#b81f55"/></symbol>
-  <symbol id="vaso" viewBox="0 0 64 64"><path fill="#fff" stroke="#4a1c33" stroke-width="2" d="M18 18h28l-5 38H23z"/><path fill="#f59f00" d="M21 40h22l-2 14H23z"/><path fill="#f783ac" d="M19 28h26l-2 12H21z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </svg>
 
+<div class="bz-awning" aria-hidden="true"></div>
 <header>
   <div class="wrap">
     <span class="marca">
-      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#b81f55"/><text x="21" y="27" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#fff">bz</text></svg>
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <circle cx="21" cy="21" r="20" fill="#2a1810"/>
+        <circle cx="21" cy="21" r="16.5" fill="none" stroke="#f0be5b" stroke-width="1.3" stroke-dasharray="2.5 2"/>
+        <text x="21" y="26.5" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="14.5" fill="#fffaf2">BP</text>
+        <circle cx="21" cy="9.5" r="2" fill="#e7a93c"/>
+      </svg>
       Bizcochitospzo
     </span>
     <nav>
-      <a href="#dulces">Dulces</a>
-      <a href="#encargo">Encargo</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#vitrina">Vitrina</a>
+      <a href="#pedido">Armar pedido</a>
+      <a href="#ubicacion">Contacto</a>
     </nav>
-    <a class="btn" href="#encargo">Encargar</a>
+    <a class="btn" href="#pedido">Encargar</a>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <!-- HERO -->
+  <section class="bz-hero">
     <div>
-      <span class="badge">Puerto Ordaz</span>
-      <h1>Tu antojo, encargado sin enredos.</h1>
-      <p>Elige el dulce, indica la fecha y envía todo en un solo mensaje. Te responde una persona.</p>
+      <span class="bz-stamp-pill"><i></i>Puerto Ordaz · Por encargo</span>
+      <h1>Bizcochos esponjosos que <em>saben a celebración</em>.</h1>
+      <p class="bz-lead">Elige tu postre en la vitrina, personaliza sabor, relleno y tamaño, y manda el pedido ya ordenado directo por WhatsApp — sin listas eternas ni mensajes sueltos.</p>
       <div class="acciones">
-        <a class="btn" href="#encargo"><svg class="icon"><use href="#i-chat"/></svg>Armar encargo</a>
-        <a class="btn ghost" href="#dulces">Ver dulces</a>
+        <a class="btn" href="#pedido"><svg class="icon"><use href="#i-chat"/></svg>Armar mi pedido</a>
+        <a class="btn ghost" href="#vitrina">Explorar la vitrina</a>
+      </div>
+      <div class="bz-hero-pills">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Hecho por encargo</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sabores a tu gusto</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Atención humana</span>
       </div>
     </div>
-    <figure>
-      <svg viewBox="0 0 400 340" role="img" aria-label="Ilustración de una torta de dos pisos">
-        <circle cx="200" cy="170" r="165" fill="#ffd59e"/>
-        <ellipse cx="200" cy="288" rx="145" ry="18" fill="#fff"/>
-        <rect x="88" y="196" width="224" height="88" rx="16" fill="#f783ac"/>
-        <path fill="#b81f55" d="M88 212q0-16 16-16h192q16 0 16 16-14 34-28 2-16 40-34 0-14 26-28 0-18 44-36 0-14 24-28 0-16 36-34 0-18 26-36-2z"/>
-        <rect x="122" y="128" width="156" height="68" rx="14" fill="#fff1c9"/>
-        <path fill="#fff" d="M122 142q0-14 14-14h128q14 0 14 14-12 26-26 1-13 30-26 0-13 20-26 0-13 30-26 0-13 20-26 0-12 24-26-1z"/>
-        <path stroke="#4a1c33" stroke-width="7" d="M165 128V92M200 128V80M235 128V92"/>
-        <g fill="#f59f00"><circle cx="165" cy="80" r="9"/><circle cx="200" cy="68" r="9"/><circle cx="235" cy="80" r="9"/></g>
-        <path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M120 250l12 6M165 265l4-12M215 248l12-4M262 268l8-10M55 110l14 8M335 100l-10 12M340 220h14"/>
+
+    <figure class="bz-polaroid">
+      <div class="bz-seal" aria-hidden="true">100%<br>artesanal</div>
+      <svg class="bz-art" viewBox="0 0 420 350" role="img" aria-label="Ilustración artesanal de un bizcocho de dos pisos decorado con glaseado de chocolate, fresas y estrellas doradas">
+        <!-- Arco cálido -->
+        <path d="M62 318 V152 A148 148 0 0 1 358 152 V318 Z" fill="#f3d8b4"/>
+        <circle cx="210" cy="180" r="118" fill="none" stroke="#e4bc8a" stroke-width="1.5" stroke-dasharray="5 6"/>
+
+        <!-- Base pedestal -->
+        <rect x="172" y="294" width="76" height="16" rx="5" fill="#7d4a2d"/>
+        <ellipse cx="210" cy="312" rx="68" ry="11" fill="#5e341e"/>
+        <ellipse cx="210" cy="288" rx="134" ry="20" fill="#fffaf2" stroke="#d5b694" stroke-width="2"/>
+        <ellipse cx="210" cy="285" rx="116" ry="14" fill="none" stroke="#e8cfb0" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+        <!-- Piso inferior (bizcocho vainilla + ganache) -->
+        <rect x="114" y="200" width="192" height="84" rx="14" fill="#efc68d" stroke="#c89352" stroke-width="2"/>
+        <rect x="114" y="238" width="192" height="12" fill="#fff4e3"/>
+        <!-- Drip chocolate inferior -->
+        <path d="M114 202 Q128 190 210 190 Q292 190 306 202 L306 220 Q297 236 287 218 Q277 204 268 230 Q258 248 248 220 Q239 204 228 226 Q216 242 206 218 Q194 202 184 228 Q172 246 162 218 Q151 203 141 224 Q129 240 120 218 L114 220 Z" fill="#4f2614"/>
+        <!-- Perlas doradas -->
+        <g fill="#f0be5b">
+          <circle cx="136" cy="264" r="3.5"/><circle cx="166" cy="268" r="3.5"/>
+          <circle cx="204" cy="270" r="3.5"/><circle cx="242" cy="268" r="3.5"/>
+          <circle cx="278" cy="264" r="3.5"/>
+        </g>
+
+        <!-- Piso superior (crema + caramelo terracota) -->
+        <rect x="148" y="132" width="124" height="66" rx="12" fill="#fff6e9" stroke="#d9bc99" stroke-width="2"/>
+        <!-- Drip caramelo -->
+        <path d="M148 134 Q162 124 210 124 Q258 124 272 134 L272 148 Q263 164 254 146 Q244 134 235 158 Q225 170 216 146 Q206 132 196 154 Q185 166 176 144 Q165 134 156 152 L148 150 Z" fill="#b84a20"/>
+        <!-- Rosetones de crema -->
+        <g fill="#fffdf8" stroke="#e4cbb0" stroke-width="1.3">
+          <circle cx="152" cy="196" r="9"/><circle cx="171" cy="198" r="9"/><circle cx="191" cy="199" r="9"/>
+          <circle cx="211" cy="199" r="9"/><circle cx="231" cy="199" r="9"/><circle cx="251" cy="198" r="9"/>
+          <circle cx="268" cy="196" r="9"/>
+        </g>
+
+        <!-- Fresas arriba -->
+        <g transform="translate(182 96)">
+          <path d="M18 32 C4 28 0 12 10 4 C16 0 22 0 28 4 C38 12 34 28 18 32 Z" fill="#c7352c"/>
+          <path d="M18 4 C13 -2 6 0 8 7 C12 4 15 6 18 9 C21 6 24 4 28 7 C30 0 23 -2 18 4 Z" fill="#4b7b3b"/>
+          <circle cx="14" cy="16" r="1.3" fill="#ffd9a0"/><circle cx="22" cy="15" r="1.3" fill="#ffd9a0"/><circle cx="18" cy="23" r="1.3" fill="#ffd9a0"/>
+        </g>
+        <g transform="translate(212 100) rotate(16)">
+          <path d="M14 26 C3 22 0 10 8 3 C12 0 17 0 21 3 C29 10 26 22 14 26 Z" fill="#d94436"/>
+          <path d="M14 3 C10 -2 4 0 6 6 C9 3 12 5 14 7 C16 5 19 3 22 6 C24 0 18 -2 14 3 Z" fill="#4b7b3b"/>
+          <circle cx="11" cy="14" r="1.2" fill="#ffd9a0"/><circle cx="18" cy="13" r="1.2" fill="#ffd9a0"/>
+        </g>
+        <!-- Barquillo -->
+        <rect x="238" y="84" width="11" height="46" rx="4" transform="rotate(24 242 106)" fill="#d69c56" stroke="#8a5424" stroke-width="1.5"/>
+
+        <!-- Destellos dorados -->
+        <g fill="#e7a93c">
+          <path d="M88 122 l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path d="M332 108 l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/>
+          <path d="M326 218 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+          <circle cx="96" cy="212" r="4.5" fill="#b0461e" opacity=".75"/>
+          <circle cx="118" cy="84" r="4" fill="#d94436" opacity=".75"/>
+          <circle cx="300" cy="74" r="5" fill="#4f2614" opacity=".55"/>
+        </g>
       </svg>
-      <figcaption>Foto ilustrativa — reemplazable por tus fotos reales</figcaption>
+      <figcaption>
+        <span class="bz-script">Recién salido del horno</span>
+        <span>Imagen ilustrativa</span>
+      </figcaption>
     </figure>
   </section>
 
-  <section>
-    <h2>Tres pasos y listo</h2>
-    <div class="grid">
-      <div class="card"><svg class="icon"><use href="#i-list"/></svg><h3>1. Elige</h3><p>Escoge el dulce que quieres.</p></div>
-      <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>2. Completa</h3><p>Porciones, fecha y detalles.</p></div>
-      <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>3. Coordina</h3><p>Envía y recibe precio y disponibilidad.</p></div>
+  <!-- CINTA -->
+  <div class="bz-ribbon" aria-hidden="true">
+    <div class="bz-marquee">
+      <span>Bizcochos esponjosos <b>✦</b></span>
+      <span>Tortas de celebración <b>✦</b></span>
+      <span>Postres por encargo <b>✦</b></span>
+      <span>Puerto Ordaz <b>✦</b></span>
+      <span>Sabores a tu gusto <b>✦</b></span>
+      <span>Bizcochos esponjosos <b>✦</b></span>
+      <span>Tortas de celebración <b>✦</b></span>
+      <span>Postres por encargo <b>✦</b></span>
+      <span>Puerto Ordaz <b>✦</b></span>
+      <span>Sabores a tu gusto <b>✦</b></span>
     </div>
+  </div>
+
+  <!-- VITRINA INTERACTIVA -->
+  <section id="vitrina">
+    <div class="bz-sec-head">
+      <span class="bz-script">Menú de ejemplo</span>
+      <h2>La vitrina de la casa</h2>
+      <p>Opciones ilustrativas para que veas cómo luce tu catálogo. Toca <strong>Elegir</strong> en cualquier postre para cargarlo al pedido.</p>
+    </div>
+
+    <div class="bz-filters" id="filtros" role="group" aria-label="Filtrar vitrina">
+      <button type="button" class="bz-filter" data-f="Todos" aria-pressed="true">Todos</button>
+      <button type="button" class="bz-filter" data-f="Bizcochos" aria-pressed="false">Bizcochos</button>
+      <button type="button" class="bz-filter" data-f="Celebraciones" aria-pressed="false">Celebraciones</button>
+      <button type="button" class="bz-filter" data-f="Compartir" aria-pressed="false">Para compartir</button>
+    </div>
+
+    <div class="bz-vitrina" id="vitrinaGrid"></div>
   </section>
 
-  <section id="dulces">
-    <h2>¿Qué se te antoja?</h2>
-    <p>Catálogo de ejemplo. Toca un dulce para sumarlo a tu ticket.</p>
-    <div class="grid" id="catalogo">
-      <button type="button" class="card" data-p="Torta de celebración"><svg class="dulce"><use href="#torta"/></svg><h3>Torta de celebración</h3><p>Para tus fechas especiales.</p><span class="badge">Precio a confirmar</span></button>
-      <button type="button" class="card" data-p="Bizcochitos"><svg class="dulce"><use href="#bizcocho"/></svg><h3>Bizcochitos</h3><p>Para la merienda o regalar.</p><span class="badge">Precio a confirmar</span></button>
-      <button type="button" class="card" data-p="Ponquesitos"><svg class="dulce"><use href="#ponque"/></svg><h3>Ponquesitos</h3><p>Porciones individuales.</p><span class="badge">Precio a confirmar</span></button>
-      <button type="button" class="card" data-p="Postre para compartir"><svg class="dulce"><use href="#vaso"/></svg><h3>Postre para compartir</h3><p>Para reuniones.</p><span class="badge">Precio a confirmar</span></button>
+  <!-- PERSONALIZADOR + RECIBO -->
+  <section id="pedido">
+    <div class="bz-sec-head">
+      <span class="bz-script">Hecho a tu medida</span>
+      <h2>Arma tu encargo en segundos</h2>
+      <p>Personaliza sabor, relleno y fecha. ¿Quieres pedir más de un postre? Súmalo a tu cajita.</p>
     </div>
-    <p class="nota">Foto ilustrativa — reemplazable por tus fotos reales</p>
-  </section>
 
-  <section id="encargo">
-    <h2>Arma tu ticket</h2>
-    <div class="dos">
-      <form id="f">
-        <label>Tu nombre<input name="nombre" required pattern=".*\S.*" autocomplete="name"></label>
-        <label>Producto<select name="producto"><option>Torta de celebración</option><option>Bizcochitos</option><option>Ponquesitos</option><option>Postre para compartir</option></select></label>
-        <label>Porciones o unidades<input name="porciones" type="number" min="1" required></label>
-        <label>Fecha deseada<input name="fecha" type="date" required></label>
-        <label>Sabor o detalles<textarea name="detalles" rows="3"></textarea></label>
-        <button class="btn"><svg class="icon"><use href="#i-chat"/></svg>Enviar por WhatsApp</button>
+    <div class="bz-builder">
+      <form id="f" class="bz-form-card">
+        <div class="bz-step-head">
+          <span class="bz-num">1</span>
+          <h3>Elige tu postre</h3>
+        </div>
+        <div class="bz-row-2">
+          <label>Postre o bizcocho
+            <select name="producto" id="selProducto"></select>
+          </label>
+          <label>Cantidad
+            <input name="cantidad" type="number" min="1" max="50" value="1" required>
+          </label>
+        </div>
+
+        <hr class="bz-sep">
+
+        <div class="bz-step-head">
+          <span class="bz-num">2</span>
+          <h3>Sabor, relleno y tamaño</h3>
+        </div>
+        <fieldset class="bz-fieldset">
+          <legend>Sabor base</legend>
+          <div class="bz-chips">
+            <label><input type="radio" name="sabor" value="Vainilla" checked><span>Vainilla</span></label>
+            <label><input type="radio" name="sabor" value="Chocolate"><span>Chocolate</span></label>
+            <label><input type="radio" name="sabor" value="Marmoleado"><span>Marmoleado</span></label>
+            <label><input type="radio" name="sabor" value="Limón"><span>Limón</span></label>
+            <label><input type="radio" name="sabor" value="Naranja"><span>Naranja</span></label>
+            <label><input type="radio" name="sabor" value="Coco"><span>Coco</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="bz-fieldset">
+          <legend>Relleno o cobertura</legend>
+          <div class="bz-chips">
+            <label><input type="radio" name="relleno" value="Arequipe" checked><span>Arequipe</span></label>
+            <label><input type="radio" name="relleno" value="Ganache de chocolate"><span>Ganache choco</span></label>
+            <label><input type="radio" name="relleno" value="Glaseado cítrico"><span>Glaseado cítrico</span></label>
+            <label><input type="radio" name="relleno" value="Crema batida"><span>Crema batida</span></label>
+            <label><input type="radio" name="relleno" value="Sin relleno"><span>Sin relleno</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="bz-fieldset">
+          <legend>Tamaño / presentación</legend>
+          <div class="bz-chips">
+            <label><input type="radio" name="tamano" value="Pequeño (~6 porc.)"><span>Pequeño (~6)</span></label>
+            <label><input type="radio" name="tamano" value="Mediano (~10-12 porc.)" checked><span>Mediano (~10–12)</span></label>
+            <label><input type="radio" name="tamano" value="Grande (~18-20 porc.)"><span>Grande (~18–20)</span></label>
+            <label><input type="radio" name="tamano" value="Caja / bandeja"><span>Caja / bandeja</span></label>
+          </div>
+        </fieldset>
+
+        <button type="button" class="btn ghost bz-add-box" id="btnSumar">
+          <svg class="icon"><use href="#i-plus"/></svg>Sumar otro postre a mi cajita
+        </button>
+
+        <hr class="bz-sep">
+
+        <div class="bz-step-head">
+          <span class="bz-num">3</span>
+          <h3>Tus datos y fecha</h3>
+        </div>
+        <label>Tu nombre<input name="nome" required pattern=".*\S.*" autocomplete="name" placeholder="¿A nombre de quién va el pedido?"></label>
+        <fieldset class="bz-fieldset">
+          <legend>¿Es para una ocasión especial?</legend>
+          <div class="bz-chips">
+            <label><input type="radio" name="ocasion" value="Merienda" checked><span>Merienda</span></label>
+            <label><input type="radio" name="ocasion" value="Cumpleaños"><span>Cumpleaños</span></label>
+            <label><input type="radio" name="ocasion" value="Regalo"><span>Regalo</span></label>
+            <label><input type="radio" name="ocasion" value="Reunión o evento"><span>Reunión</span></label>
+          </div>
+        </fieldset>
+        <div class="bz-row-2">
+          <label>Fecha deseada<input name="fecha" type="date" required></label>
+          <label>Hora aproximada
+            <select name="franja">
+              <option>A coordinar</option>
+              <option>Mañana</option>
+              <option>Mediodía</option>
+              <option>Tarde</option>
+            </select>
+          </label>
+        </div>
+        <label>Dedicatoria o detalle (opcional)<textarea name="obs" rows="2" placeholder="Ej.: «Feliz cumple Camila», sin frutos secos, colores pastel…"></textarea></label>
       </form>
-      <aside class="ticket">
-        <h3>Tu pedido</h3>
-        <pre id="previa"></pre>
-        <button type="button" class="btn ghost" id="btnCopiar">Copiar pedido</button>
+
+      <!-- TICKET TIPO PASTELERÍA -->
+      <aside class="bz-receipt-wrap">
+        <div class="bz-receipt">
+          <div class="bz-receipt-top">
+            <span class="bz-script">Bizcochitospzo</span>
+            <h3>Tu comanda</h3>
+            <small id="estadoComanda">Vista previa · Puerto Ordaz</small>
+          </div>
+
+          <div class="bz-box-list" id="cajitaWrap" hidden>
+            <h4>En tu cajita (<span id="cajitaCount">0</span>)</h4>
+            <ul id="cajitaList"></ul>
+          </div>
+
+          <div class="bz-preview-box">
+            <pre id="previa"></pre>
+          </div>
+
+          <button class="btn" form="f"><svg class="icon"><use href="#i-chat"/></svg>Enviar pedido por WhatsApp</button>
+          <button type="button" class="btn ghost" id="btnCopiar"><svg class="icon"><use href="#i-copy"/></svg>Copiar mensaje</button>
+          <p class="nota">Precios, sabores y disponibilidad se confirman directo por WhatsApp. Esta página no guarda datos.</p>
+        </div>
+        <div class="bz-zigzag" aria-hidden="true"></div>
       </aside>
     </div>
   </section>
 
-  <section id="contacto" class="grid">
-    <div class="card"><svg class="icon"><use href="#i-pin"/></svg><h3>Puerto Ordaz</h3><p>Dirección, retiro y entregas por confirmar.</p><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bizcochitospzo+Puerto+Ordaz">Buscar en Google Maps</a></div>
-    <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>Hablemos</h3><p>Resuelve tus dudas por chat.</p><a class="btn" href="https://wa.me/584120955502">Escribir al 0412-0955502</a></div>
-    <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>Tus clientes, tus fotos</h3><p>Espacio listo para tus reseñas de Google y tu portafolio real.</p></div>
+  <!-- HISTORIA / CÓMO TRABAJAMOS -->
+  <section>
+    <div class="bz-story">
+      <div class="bz-sec-head" style="margin-bottom:0">
+        <span class="bz-script" style="color:var(--honey)">Así cuidamos cada detalle</span>
+        <h2 style="color:#fffaf2">De la idea al WhatsApp en 3 pasos</h2>
+        <p style="color:#e7d2b8">Sin robots ni formularios fríos: la comanda llega clara para confirmar rápido.</p>
+      </div>
+      <div class="bz-story-grid">
+        <article class="bz-note-card">
+          <span class="bz-script">01</span>
+          <h3>Escoges y personalizas</h3>
+          <p>Desde un bizcocho clásico para el café hasta una torta de cumpleaños con dedicatoria.</p>
+        </article>
+        <article class="bz-note-card">
+          <span class="bz-script">02</span>
+          <h3>Confirmamos disponibilidad</h3>
+          <p>El equipo revisa fecha, porciones y sabores reales antes de cerrar el encargo.</p>
+        </article>
+        <article class="bz-note-card">
+          <span class="bz-script">03</span>
+          <h3>Listo para disfrutar</h3>
+          <p>Acuerdan la entrega o retiro directamente en el mismo chat, sin complicaciones.</p>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>Preguntas frecuentes</h2>
-    <details><summary>¿El pedido queda confirmado al enviarlo?</summary><p>No. Se confirma cuando te respondan con precio y disponibilidad.</p></details>
-    <details><summary>¿Con cuánta anticipación debo encargar?</summary><p>Está por confirmar. Indica tu fecha y consulta si hay cupo.</p></details>
-    <details><summary>¿Puedo pedir un sabor o diseño especial?</summary><p>Descríbelo en los detalles. La disponibilidad se confirma por chat.</p></details>
+  <!-- UBICACIÓN -->
+  <section id="ubicacion" class="grid">
+    <div class="bz-info-card">
+      <svg class="icon"><use href="#i-pin"/></svg>
+      <h3>Dónde estamos</h3>
+      <p>Puerto Ordaz, Estado Bolívar. Entrega o retiro a confirmar.</p>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bizcochitospzo+Puerto+Ordaz">Buscar en Google Maps</a>
+    </div>
+    <div class="bz-info-card">
+      <svg class="icon"><use href="#i-chat"/></svg>
+      <h3>WhatsApp directo</h3>
+      <p>+58 412-095-5502. Horarios y precios a confirmar con el negocio.</p>
+      <a class="btn" href="https://wa.me/584120955502"><svg class="icon"><use href="#i-chat"/></svg>Escribir ahora</a>
+    </div>
+    <div class="bz-info-card">
+      <svg class="icon"><use href="#i-heart"/></svg>
+      <h3>Espacio para tu marca</h3>
+      <p>Listo para añadir tus fotos reales, enlace de Instagram y reseñas de clientes.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bz-faq">
+    <div class="bz-sec-head">
+      <span class="bz-script">¿Dudas?</span>
+      <h2>Preguntas frecuentes</h2>
+    </div>
+    <details><summary>¿El precio y la fecha quedan confirmados al enviar el mensaje?</summary><p>No. La página solo prepara tu resumen ordenado; el negocio confirma disponibilidad y presupuesto real por WhatsApp.</p></details>
+    <details><summary>¿Con cuánto tiempo de anticipación debo encargar?</summary><p>Lo ideal es escribir con anticipación, especialmente para fines de semana o tortas decoradas. El plazo exacto se confirma directo con la pastelería.</p></details>
+    <details><summary>¿Puedo pedir varios postres en un solo mensaje?</summary><p>Sí. Configura el primero, pulsa «Sumar otro postre a mi cajita» y repite; al final se envían todos juntos.</p></details>
   </section>
 </main>
 
-<footer class="wrap">Demostración no oficial creada por Deiby Rangel con datos públicos. Productos e imágenes de ejemplo. Esta página no guarda datos.</footer>
+<footer class="wrap">Demostración no oficial creada por Deiby Rangel con datos públicos. Imágenes e ítems ilustrativos. Esta página no almacena datos: solo prepara el mensaje.</footer>
 <a class="btn wa" href="https://wa.me/584120955502" aria-label="Escribir por WhatsApp"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
 <div id="toast" role="status"></div>
 
 <script src="../../assets/demo.js"></script>
 <script>
-const f = document.getElementById('f');
-const v = n => f.elements[n].value.trim();
-const tarjetas = document.querySelectorAll('[data-p]');
+const PRODUCTOS = [
+  {
+    id: 'marmoleado',
+    nombre: 'Bizcocho marmoleado clásico',
+    cat: 'Bizcochos',
+    porc: '8–10 porc.',
+    desc: 'Miga suave que combina vainilla aromática y cacao intenso en cada corte.',
+    tags: ['Clásico', 'Para el café'],
+    sabor: 'Marmoleado', relleno: 'Sin relleno', tamano: 'Mediano (~10-12 porc.)',
+    svg: `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <ellipse cx="80" cy="94" rx="54" ry="12" fill="#e5c8a3"/>
+      <path d="M32 76 C32 42 54 28 80 28 C106 28 128 42 128 76 C128 90 106 96 80 96 C54 96 32 90 32 76 Z" fill="#e6b676" stroke="#b67d3d" stroke-width="2"/>
+      <path d="M52 38 C58 58 68 48 64 78 C62 88 52 90 48 80 C44 66 44 50 52 38 Z" fill="#4f2614" opacity=".88"/>
+      <path d="M90 32 C98 48 84 62 96 82 C102 90 112 84 112 72 C112 52 104 38 90 32 Z" fill="#4f2614" opacity=".85"/>
+      <ellipse cx="80" cy="40" rx="18" ry="8" fill="#f3d8b4" stroke="#b67d3d" stroke-width="1.5"/>
+      <path d="M50 38 Q80 26 110 38" fill="none" stroke="#fff6ea" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="72" cy="28" r="2" fill="#fffaf2"/><circle cx="90" cy="29" r="1.8" fill="#fffaf2"/>
+    </svg>`
+  },
+  {
+    id: 'tres-leches',
+    nombre: 'Bizcocho tres leches',
+    cat: 'Bizcochos',
+    porc: '10–12 porc.',
+    desc: 'Esponjoso, bien húmedo y coronado con crema ligera y un toque de canela.',
+    tags: ['Favorito', 'Frío'],
+    sabor: 'Vainilla', relleno: 'Crema batida', tamano: 'Mediano (~10-12 porc.)',
+    svg: `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <ellipse cx="80" cy="96" rx="56" ry="11" fill="#fffaf2" stroke="#dcc09e" stroke-width="1.5"/>
+      <ellipse cx="80" cy="90" rx="44" ry="8" fill="#f5e6cf"/>
+      <rect x="40" y="54" width="80" height="34" rx="5" fill="#f2cf96" stroke="#c8944f" stroke-width="1.8"/>
+      <rect x="40" y="68" width="80" height="5" fill="#fff8ee"/>
+      <path d="M40 56 C40 42 56 36 66 44 C72 34 88 34 94 44 C104 36 120 42 120 56 Z" fill="#fffdf9" stroke="#e2caa8" stroke-width="1.5"/>
+      <circle cx="80" cy="36" r="7" fill="#c7352c"/>
+      <path d="M80 29 C84 23 89 24 89 28" fill="none" stroke="#4b7b3b" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="60" cy="46" r="1.4" fill="#b0461e"/><circle cx="99" cy="47" r="1.4" fill="#b0461e"/><circle cx="78" cy="45" r="1.4" fill="#b0461e"/>
+    </svg>`
+  },
+  {
+    id: 'limon',
+    nombre: 'Bizcocho de limón glaseado',
+    cat: 'Bizcochos',
+    porc: '8 porc.',
+    desc: 'Equilibrio cítrico, textura tierna y cobertura dulce brillante de limón.',
+    tags: ['Cítrico', 'Fresco'],
+    sabor: 'Limón', relleno: 'Glaseado cítrico', tamano: 'Pequeño (~6 porc.)',
+    svg: `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <ellipse cx="80" cy="96" rx="54" ry="11" fill="#e5c8a3"/>
+      <rect x="34" y="48" width="92" height="44" rx="10" fill="#f4cf6a" stroke="#c6982b" stroke-width="1.8"/>
+      <path d="M34 54 Q48 40 80 40 Q112 40 126 54 L126 62 Q116 74 106 60 Q95 52 86 68 Q76 76 68 60 Q58 50 48 66 L34 62 Z" fill="#fffdf8" stroke="#e4d6bb" stroke-width="1.3"/>
+      <g transform="translate(88 26) rotate(12)">
+        <circle cx="14" cy="14" r="14" fill="#e7be2c" stroke="#c49a16" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="10" fill="#fff7cc"/>
+        <path d="M14 4v20M4 14h20M7 7l14 14M21 7L7 21" stroke="#e7be2c" stroke-width="1.5"/>
+      </g>
+      <circle cx="62" cy="36" r="3" fill="#4b7b3b"/>
+      <ellipse cx="56" cy="34" rx="7" ry="4" transform="rotate(-25 56 34)" fill="#5b8e47"/>
+    </svg>`
+  },
+  {
+    id: 'cumple',
+    nombre: 'Torta decorada de cumpleaños',
+    cat: 'Celebraciones',
+    porc: '12–20 porc.',
+    desc: 'Personalizada con tus colores, relleno preferido y mensaje de dedicatoria.',
+    tags: ['Personalizable', 'Fiesta'],
+    sabor: 'Chocolate', relleno: 'Arequipe', tamano: 'Grande (~18-20 porc.)',
+    svg: `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <ellipse cx="80" cy="96" rx="52" ry="10" fill="#e5c8a3"/>
+      <rect x="44" y="48" width="72" height="44" rx="8" fill="#fff5e6" stroke="#d5b38c" stroke-width="1.8"/>
+      <path d="M44 50 Q56 42 80 42 Q104 42 116 50 L116 62 Q106 72 98 58 Q88 48 80 64 Q72 48 62 60 Q54 70 44 58 Z" fill="#b84a20"/>
+      <rect x="76" y="22" width="8" height="22" rx="2" fill="#f0be5b" stroke="#c88d22" stroke-width="1"/>
+      <path d="M80 9 C85 15 84 21 80 22 C76 21 75 15 80 9 Z" fill="#e85d22"/>
+      <circle cx="58" cy="78" r="2.8" fill="#b0461e"/><circle cx="72" cy="80" r="2.8" fill="#e7a93c"/>
+      <circle cx="88" cy="80" r="2.8" fill="#4f2614"/><circle cx="102" cy="78" r="2.8" fill="#c7352c"/>
+      <circle cx="34" cy="34" r="3" fill="#e7a93c"/><circle cx="126" cy="32" r="3" fill="#b0461e"/>
+    </svg>`
+  },
+  {
+    id: 'cupcakes',
+    nombre: 'Caja de mini bizcochos / cupcakes',
+    cat: 'Compartir',
+    porc: 'Caja x6 / x12',
+    desc: 'Surtido listo para regalar o llevar a la oficina, con copete de crema.',
+    tags: ['Regalo', 'Surtido'],
+    sabor: 'Vainilla', relleno: 'Ganache de chocolate', tamano: 'Caja / bandeja',
+    svg: `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <rect x="22" y="72" width="116" height="28" rx="6" fill="#d9b28a" stroke="#9e6d42" stroke-width="1.6"/>
+      <rect x="22" y="72" width="116" height="8" fill="#c29568"/>
+      <g transform="translate(36 42)">
+        <polygon points="4,30 28,30 25,18 7,18" fill="#b0461e"/>
+        <path d="M4 20 C2 10 12 6 16 10 C20 6 30 10 28 20 Z" fill="#fffaf2" stroke="#dfc7ab" stroke-width="1.2"/>
+        <circle cx="16" cy="6" r="3.5" fill="#c7352c"/>
+      </g>
+      <g transform="translate(64 38)">
+        <polygon points="4,34 28,34 25,20 7,20" fill="#4f2614"/>
+        <path d="M4 22 C2 10 12 6 16 10 C20 6 30 10 28 22 Z" fill="#f0be5b" stroke="#c79532" stroke-width="1.2"/>
+        <circle cx="16" cy="6" r="3.5" fill="#4f2614"/>
+      </g>
+      <g transform="translate(92 42)">
+        <polygon points="4,30 28,30 25,18 7,18" fill="#9e6d42"/>
+        <path d="M4 20 C2 10 12 6 16 10 C20 6 30 10 28 20 Z" fill="#6b3721" stroke="#4a2414" stroke-width="1.2"/>
+        <circle cx="16" cy="6" r="3.5" fill="#f0be5b"/>
+      </g>
+    </svg>`
+  },
+  {
+    id: 'bandeja',
+    nombre: 'Bandeja dulce para reunión',
+    cat: 'Compartir',
+    porc: 'Para compartir',
+    desc: 'Combinación de bocados dulces ideal para meriendas familiares o celebraciones.',
+    tags: ['Eventos', 'Merienda'],
+    sabor: 'Marmoleado', relleno: 'Arequipe', tamano: 'Caja / bandeja',
+    svg: `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <rect x="20" y="74" width="120" height="18" rx="7" fill="#9c6a43" stroke="#6f4627" stroke-width="1.6"/>
+      <rect x="34" y="48" width="28" height="28" rx="4" fill="#542815"/>
+      <rect x="34" y="54" width="28" height="4" fill="#e6b877"/>
+      <circle cx="80" cy="62" r="15" fill="#f0c888" stroke="#b97d3f" stroke-width="1.6"/>
+      <circle cx="80" cy="62" r="5" fill="#fbf4e8"/>
+      <path d="M68 56 Q80 44 92 56" fill="none" stroke="#b84a20" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="104,76 128,76 122,48 110,48" fill="#f4cf96" stroke="#c38e4c" stroke-width="1.5"/>
+      <circle cx="116" cy="46" r="5" fill="#c7352c"/>
+    </svg>`
+  }
+];
 
-const mensaje = () => [
-  '¡Hola! Quiero hacer un encargo.',
-  `Nombre: ${v('nombre') || 'Por indicar'}`,
-  `Producto: ${v('producto')}`,
-  `Porciones/unidades: ${v('porciones') || 'Por indicar'}`,
-  `Fecha: ${fechaTexto(v('fecha'))}`,
-  `Detalles: ${v('detalles') || 'Sin detalles'}`
-].join('\n');
+const form = document.getElementById('f');
+const vitrinaGrid = document.getElementById('vitrinaGrid');
+const selProducto = document.getElementById('selProducto');
+const previa = document.getElementById('previa');
+const btnCopiar = document.getElementById('btnCopiar');
+const btnSumar = document.getElementById('btnSumar');
+const cajitaWrap = document.getElementById('cajitaWrap');
+const cajitaList = document.getElementById('cajitaList');
+const cajitaCount = document.getElementById('cajitaCount');
+const estadoComanda = document.getElementById('estadoComanda');
+const filtros = document.querySelectorAll('#filtros button');
 
-function pintar() {
-  previa.textContent = mensaje();
-  tarjetas.forEach(t => t.setAttribute('aria-pressed', t.dataset.p === v('producto')));
+const val = n => (form.elements[n].value || '').trim();
+let cajita = [];
+
+// Poblar select
+PRODUCTOS.forEach(p => {
+  const opt = document.createElement('option');
+  opt.value = p.nombre;
+  opt.textContent = p.nombre;
+  selProducto.append(opt);
+});
+
+// Poblar vitrina
+PRODUCTOS.forEach(p => {
+  const card = document.createElement('article');
+  card.className = 'bz-item';
+  card.dataset.cat = p.cat;
+  card.dataset.nombre = p.nombre;
+
+  const thumb = document.createElement('div');
+  thumb.className = 'bz-item-thumb';
+  thumb.innerHTML = p.svg; // SVG estático controlado arriba
+  const porc = document.createElement('span');
+  porc.className = 'bz-porc';
+  porc.textContent = p.porc;
+  thumb.append(porc);
+
+  const body = document.createElement('div');
+  body.className = 'bz-item-body';
+  const h3 = document.createElement('h3');
+  h3.textContent = p.nombre;
+  const desc = document.createElement('p');
+  desc.textContent = p.desc;
+  const tags = document.createElement('div');
+  tags.className = 'bz-tags';
+  p.tags.forEach(t => {
+    const sp = document.createElement('span');
+    sp.textContent = t;
+    tags.append(sp);
+  });
+  body.append(h3, desc, tags);
+
+  const foot = document.createElement('div');
+  foot.className = 'bz-item-foot';
+  const price = document.createElement('span');
+  price.className = 'bz-item-price';
+  price.textContent = 'Precio a confirmar';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn';
+  btn.textContent = 'Elegir';
+  btn.onclick = () => {
+    selProducto.value = p.nombre;
+    marcarRadio('sabor', p.sabor);
+    marcarRadio('relleno', p.relleno);
+    marcarRadio('tamano', p.tamano);
+    actualizar();
+    avisar(`Elegiste: ${p.nombre}`);
+    document.getElementById('pedido').scrollIntoView({ behavior: 'smooth' });
+  };
+  foot.append(price, btn);
+
+  card.append(thumb, body, foot);
+  vitrinaGrid.append(card);
+});
+
+function marcarRadio(name, valor) {
+  const el = [...form.elements[name]].find(r => r.value === valor);
+  if (el) el.checked = true;
 }
 
-tarjetas.forEach(t => {
-  t.onclick = () => {
-    f.elements.producto.value = t.dataset.p;
-    pintar();
-    document.getElementById('encargo').scrollIntoView();
+// Filtros
+filtros.forEach(btn => {
+  btn.onclick = () => {
+    const cat = btn.dataset.f;
+    filtros.forEach(b => b.setAttribute('aria-pressed', b === btn));
+    document.querySelectorAll('.bz-item').forEach(card => {
+      card.hidden = cat !== 'Todos' && card.dataset.cat !== cat;
+    });
   };
 });
 
-f.oninput = pintar;
-f.onsubmit = e => {
+function itemActual() {
+  return {
+    producto: val('producto'),
+    cantidad: val('cantidad') || '1',
+    sabor: val('sabor'),
+    relleno: val('relleno'),
+    tamano: val('tamano')
+  };
+}
+
+function textoFecha(iso) {
+  if (!iso) return 'Por definir';
+  return typeof fechaTexto === 'function' ? fechaTexto(iso) : iso;
+}
+
+function montarMensaje() {
+  const lista = cajita.length ? cajita : [itemActual()];
+  const lineasItems = lista.map((it, i) =>
+    `${i + 1}. ${it.cantidad}× ${it.producto} (${it.sabor} · ${it.relleno} · ${it.tamano})`
+  );
+  return [
+    '¡Hola, Bizcochitospzo! Quisiera consultar este pedido:',
+    `Nombre: ${val('nome') || 'Por indicar'}`,
+    `Ocasión: ${val('ocasion')}`,
+    `Fecha deseada: ${textoFecha(val('fecha'))} (${val('franja')})`,
+    '',
+    'Detalle:',
+    ...lineasItems,
+    ...(val('obs') ? ['', `Dedicatoria / nota: ${val('obs')}`] : [])
+  ].join('\n');
+}
+
+function pintarCajita() {
+  cajitaWrap.hidden = !cajita.length;
+  cajitaCount.textContent = cajita.length;
+  estadoComanda.textContent = cajita.length
+    ? `${cajita.length} postre${cajita.length > 1 ? 's' : ''} en tu cajita · Puerto Ordaz`
+    : 'Vista previa · Puerto Ordaz';
+
+  cajitaList.replaceChildren(...cajita.map((it, idx) => {
+    const li = document.createElement('li');
+    const txt = document.createElement('span');
+    txt.textContent = `${it.cantidad}× ${it.producto} (${it.sabor}, ${it.relleno}, ${it.tamano})`;
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'bz-del';
+    del.textContent = 'Quitar';
+    del.setAttribute('aria-label', `Quitar ${it.producto}`);
+    del.onclick = () => {
+      cajita.splice(idx, 1);
+      actualizar();
+    };
+    li.append(txt, del);
+    return li;
+  }));
+}
+
+function actualizar() {
+  const prod = val('producto');
+  document.querySelectorAll('.bz-item').forEach(card => {
+    card.classList.toggle('is-selected', card.dataset.nombre === prod);
+  });
+  pintarCajita();
+  previa.textContent = montarMensaje();
+}
+
+btnSumar.onclick = () => {
+  cajita.push(itemActual());
+  form.elements.cantidad.value = '1';
+  actualizar();
+  avisar('Sumado a tu cajita');
+};
+
+form.oninput = actualizar;
+form.onchange = actualizar;
+form.onsubmit = e => {
   e.preventDefault();
-  location.href = 'https://wa.me/584120955502?text=' + encodeURIComponent(mensaje());
+  location.href = 'https://wa.me/584120955502?text=' + encodeURIComponent(montarMensaje());
 };
 btnCopiar.onclick = () => {
-  if (f.reportValidity()) copiar(mensaje());
+  if (form.reportValidity()) copiar(montarMensaje(), '¡Pedido copiado!');
 };
-pintar();
+
+actualizar();
 </script>
 </body>
 </html>

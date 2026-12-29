@@ -1,0 +1,345 @@
+/* Capa compartida de experiencia móvil (360px - 859px)
+   Se carga después del <style> de cada demo sin alterar desktop ni colores. */
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+
+img, video, canvas, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+svg {
+  max-width: 100%;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+main section[id],
+[id="agendar"],
+[id="pedido"],
+[id="comandaCard"],
+[id="tratamentos"],
+[id="vitrina"],
+[id="ubicacion"],
+[id="localizacao"],
+[id="universo"] {
+  scroll-margin-top: 7rem;
+}
+
+@media (min-width: 761px) {
+  main section[id],
+  [id="comandaCard"] {
+    scroll-margin-top: 5.2rem;
+  }
+}
+
+/* ---------- HEADER COMPACTO + NAV DESLIZABLE ---------- */
+@media (max-width: 760px) {
+  header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .48rem .65rem;
+    padding: .62rem .9rem;
+  }
+
+  header .marca {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  header .wrap > .btn {
+    flex: 0 0 auto;
+    padding: .5rem .92rem;
+    font-size: .82rem;
+    min-height: 2.4rem;
+    white-space: nowrap;
+  }
+
+  header nav {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: .38rem;
+    padding: .15rem 0 .1rem;
+    margin: 0;
+    scroll-snap-type: x proximity;
+  }
+
+  header nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  header nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: .42rem .8rem;
+    border-radius: 2rem;
+    font-size: .8rem;
+    min-height: 2.15rem;
+    display: inline-flex;
+    align-items: center;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- TÁCTIL, FORMULARIOS Y CERO AUTO-ZOOM iOS ---------- */
+@media (max-width: 859px) {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input:not([type="radio"]):not([type="checkbox"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+    max-width: 100%;
+    line-height: 1.35;
+  }
+
+  textarea {
+    min-height: 5.2rem;
+  }
+
+  .btn {
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .btn:active,
+  button:active,
+  .may-chips label:active span,
+  .hy-chips label:active span {
+    transform: scale(.97);
+  }
+
+  .may-chips span,
+  .hy-chips span {
+    padding: .56rem .92rem;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  button.hy-rm {
+    min-height: 36px;
+    padding: .32rem .68rem;
+  }
+
+  button.hy-pour-btn {
+    min-height: 40px;
+    padding: .48rem .95rem;
+  }
+
+  details > summary {
+    list-style: none;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    line-height: 1.32;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details > summary::after {
+    content: "+";
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+    flex: 0 0 auto;
+    opacity: .75;
+  }
+
+  details[open] > summary::after {
+    content: "−";
+  }
+
+  /* Espacio inferior y zonas seguras solo si existe barra/botón fijo */
+  body:has(a.btn.wa),
+  body:has(.hy-mobile-bar) {
+    padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  a.btn.wa {
+    right: max(.9rem, env(safe-area-inset-right, 0px));
+    bottom: calc(.9rem + env(safe-area-inset-bottom, 0px));
+    min-height: 48px;
+    padding: .68rem 1.05rem;
+    box-shadow: 0 .65rem 1.6rem rgba(0, 0, 0, .28);
+  }
+
+  .hy-mobile-bar {
+    bottom: calc(.65rem + env(safe-area-inset-bottom, 0px));
+    left: max(.65rem, env(safe-area-inset-left, 0px));
+    right: max(.65rem, env(safe-area-inset-right, 0px));
+  }
+
+  #toast {
+    bottom: calc(5.1rem + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: calc(100vw - 2rem);
+    text-align: center;
+  }
+}
+
+/* ---------- RITMO DE SECCIONES, FILTROS Y GRIDS EN MÓVIL ---------- */
+@media (max-width: 720px) {
+  .grid > *,
+  .may-builder > *,
+  .hy-builder > *,
+  main section > * {
+    min-width: 0;
+  }
+
+  main section {
+    padding-inline: clamp(.9rem, 4vw, 1.25rem);
+    padding-block: clamp(1.75rem, 6vw, 2.5rem);
+  }
+
+  .may-hero-band,
+  .hy-hero-band {
+    padding-block: clamp(1.6rem, 6vw, 2.4rem) clamp(2rem, 6vw, 2.8rem) !important;
+  }
+
+  .grid,
+  .may-vitrina,
+  .hy-vitrina {
+    grid-template-columns: 1fr !important;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #filtros,
+  .may-filters,
+  .hy-filters,
+  .filtros {
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: .15rem .25rem .45rem;
+    margin-inline: -.25rem;
+    scroll-snap-type: x proximity;
+  }
+
+  #filtros::-webkit-scrollbar,
+  .may-filters::-webkit-scrollbar,
+  .hy-filters::-webkit-scrollbar,
+  .filtros::-webkit-scrollbar {
+    display: none;
+  }
+
+  #filtros button,
+  .may-filters button,
+  .hy-filters button,
+  .filtros button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 42px;
+    scroll-snap-align: start;
+  }
+
+  .may-receipt-wrap,
+  .hy-ticket-wrap {
+    position: static !important;
+  }
+
+  .may-item-foot,
+  .hy-item-foot {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- TELÉFONOS ESTRECHOS (360px - 520px) ---------- */
+@media (max-width: 600px) {
+  .may-showcase {
+    transform: none !important;
+    max-width: 100%;
+  }
+
+  .may-seal {
+    right: .4rem;
+    top: -.65rem;
+    transform: rotate(2deg);
+    font-size: .66rem;
+    padding: .38rem .72rem;
+  }
+
+  .hy-stage-wrap {
+    max-width: 100%;
+  }
+
+  .hy-stage {
+    padding: .65rem .65rem .85rem;
+    border-radius: 1.25rem;
+  }
+
+  .hy-fp-top {
+    left: .35rem;
+    top: -.65rem;
+    font-size: .64rem;
+    padding: .34rem .68rem;
+  }
+
+  .hy-tabs {
+    gap: .25rem;
+    padding: .28rem;
+  }
+
+  button.hy-tab {
+    font-size: .76rem;
+    padding: .58rem .28rem;
+    min-height: 48px;
+  }
+
+  .hy-cake-live {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .65rem;
+    width: 100%;
+  }
+
+  .acciones .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

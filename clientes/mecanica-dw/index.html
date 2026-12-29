@@ -2,186 +2,961 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Mecânica DW | Oficina Mecânica em Joinville</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Mecânica DW | Pré-agendamento em Joinville</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="../../assets/demo.css" rel="stylesheet">
 <style>
 :root {
-  color-scheme: light;
-  --bg: #f4f7f6;
-  --fg: #122923;
-  --card: #ffffff;
-  --line: #c4d3ce;
-  --accent: #0f5c4a;
-  --accent-fg: #ffffff;
-  --soft: #d7ece5;
-  --radius: .9rem;
+  color-scheme: dark;
+  --bg: #09090b;
+  --fg: #ffffff;
+  --fg-muted: #d0d0d8;
+  --card: #131317;
+  --card-2: #19191f;
+  --line: #342f22;
+  --accent: #d4af37;
+  --accent-hi: #f2cf66;
+  --accent-fg: #09090b;
+  --soft: #262115;
+  --radius: 1rem;
   --pill: 3rem;
-  --display: "Space Grotesk", system-ui, sans-serif;
-  --body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --display: "Barlow Condensed", Impact, sans-serif;
+  --body: "Manrope", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
 }
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(#d4af371f 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--fg);
+}
+
+/* ---------- BARRA DOURADA + CABEÇALHO ---------- */
+.dw-stripe {
+  height: .42rem;
+  background: linear-gradient(90deg, #7c5e14 0%, #d4af37 25%, #f5dc82 50%, #d4af37 75%, #7c5e14 100%);
+}
+
 header {
-  background: #f4f7f6f2;
-  backdrop-filter: blur(8px);
+  background: #09090be8;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #42361a;
+  color: #ffffff;
 }
-.hero figure {
-  padding: 1rem;
-  border-radius: 1.2rem;
-  background: linear-gradient(155deg, #0f5c4a, #0a342a);
-  color: #e2f2ec;
-  box-shadow: 0 1.2rem 2.4rem #0f5c4a26;
+header .marca {
+  color: #ffffff;
+  font-family: var(--display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
 }
-.hero figure figcaption {
-  margin-top: .6rem;
+header nav a {
+  color: #e4e4ec;
 }
-#servicos-grid .icon {
-  width: 2.1rem;
-  height: 2.1rem;
-  color: var(--accent);
+header nav a:hover {
+  color: var(--accent-hi);
 }
-.campos {
+header .btn {
+  background: linear-gradient(135deg, #d4af37, #f2cf66);
+  border-color: var(--accent-hi);
+  color: #09090b;
+  font-weight: 700;
+}
+
+/* Botões padrão para tema escuro */
+.btn {
+  background: linear-gradient(135deg, #d4af37 0%, #f0cd63 100%);
+  border-color: #f0cd63;
+  color: #09090b;
+  font-weight: 700;
+}
+.btn:hover {
+  filter: brightness(1.06);
+}
+.btn.ghost {
+  background: #141418;
+  border-color: #a98728;
+  color: #ffffff;
+}
+.btn.ghost:hover {
+  background: #231e12;
+  border-color: var(--accent-hi);
+  color: #ffffff;
+}
+
+/* ---------- HERO PRETO & DOURADO ---------- */
+.dw-hero {
   display: grid;
-  gap: 0 .8rem;
+  gap: 2.3rem;
+  align-items: center;
+  padding-top: clamp(2rem, 4.5vw, 3.5rem);
+  padding-bottom: clamp(1.8rem, 4vw, 3rem);
+}
+.dw-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .36rem .9rem;
+  border-radius: 3rem;
+  background: #1e190f;
+  border: 1px solid #b59129;
+  color: var(--accent-hi);
+  font-family: var(--mono);
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 1rem;
+}
+.dw-kicker i {
+  width: .48rem;
+  height: .48rem;
+  border-radius: 50%;
+  background: var(--accent-hi);
+  display: inline-block;
+  box-shadow: 0 0 8px var(--accent-hi);
+}
+.dw-hero h1 {
+  color: #ffffff;
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 7vw, 4.7rem);
+  line-height: .96;
+  letter-spacing: .015em;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+.dw-hero h1 em {
+  font-style: normal;
+  color: var(--accent-hi);
+}
+.dw-lead {
+  color: #e4e4ec;
+  font-size: 1.05rem;
+  line-height: 1.62;
+  max-width: 47ch;
+  margin: 0 0 1.5rem;
+}
+.dw-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.35rem;
+  margin-top: 1.55rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed #51411d;
+  font-family: var(--mono);
+  font-size: .77rem;
+  color: #f3f3f7;
+}
+.dw-hero-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.dw-hero-pills svg {
+  width: .95rem;
+  height: .95rem;
+  stroke: var(--accent-hi);
+  fill: none;
+  stroke-width: 2.3;
+}
+
+/* Cartão visual flutuante */
+.dw-showcase {
+  position: relative;
+  margin: 0 auto;
+  max-width: 28rem;
+  width: 100%;
+  background: linear-gradient(155deg, #17171c 0%, #0d0d10 100%);
+  padding: .9rem .9rem 1.05rem;
+  border-radius: 1.2rem;
+  border: 1.5px solid #c9a231;
+  box-shadow: 0 1.5rem 3.2rem #00000088, 0 0 2.2rem #d4af3722;
+  transform: rotate(1.1deg);
+  transition: transform .3s ease;
+}
+.dw-showcase:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+.dw-showcase svg.dw-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .8rem;
+}
+.dw-showcase figcaption {
+  margin-top: .65rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  font-family: var(--mono);
+  font-size: .73rem;
+  color: #e4e4ec;
+}
+.dw-showcase figcaption strong {
+  color: var(--accent-hi);
+}
+.dw-seal {
+  position: absolute;
+  top: -1rem;
+  right: -.55rem;
+  padding: .48rem .85rem;
+  border-radius: 2rem;
+  background: #09090b;
+  color: var(--accent-hi);
+  border: 2px dashed var(--accent-hi);
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 600;
+  transform: rotate(-6deg);
+  box-shadow: 0 .6rem 1.4rem #00000080;
+}
+
+/* ---------- FAIXA DOURADA ANIMADA ---------- */
+.dw-ribbon {
+  background: linear-gradient(90deg, #b89122 0%, #e7c55d 50%, #b89122 100%);
+  color: #09090b;
+  overflow: hidden;
+  padding: .72rem 0;
+  margin: .4rem 0 1.4rem;
+}
+.dw-marquee {
+  display: flex;
+  width: max-content;
+  gap: 2.1rem;
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding-inline: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dw-marquee {
+    animation: dwScroll 28s linear infinite;
+  }
+  .dw-ribbon:hover .dw-marquee {
+    animation-play-state: paused;
+  }
+}
+@keyframes dwScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- CABEÇALHOS DE SEÇÃO ---------- */
+.dw-sec-head {
+  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto 1.65rem;
+}
+.dw-eyebrow {
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--accent-hi);
+  display: inline-block;
+  margin-bottom: .3rem;
+}
+.dw-sec-head h2 {
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  color: #ffffff;
+  margin: 0 0 .4rem;
+  line-height: 1;
+}
+.dw-sec-head p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: .97rem;
+}
+
+/* ---------- FILTROS & VITRINE ---------- */
+.dw-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin-bottom: 1.5rem;
+}
+button.dw-filter {
+  padding: .46rem 1rem;
+  border-radius: 3rem;
+  border: 1.5px solid #4c3e20;
+  background: #131317;
+  color: #ffffff;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .16s ease;
+}
+button.dw-filter:hover {
+  border-color: var(--accent-hi);
+}
+button.dw-filter[aria-pressed="true"] {
+  background: linear-gradient(135deg, #d4af37, #f2cf66);
+  border-color: var(--accent-hi);
+  color: #09090b;
+}
+
+.dw-vitrina {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(16.5rem, 100%), 1fr));
+}
+.dw-item {
+  background: var(--card);
+  border: 1.5px solid #302a1d;
+  border-radius: var(--radius);
+  padding: .85rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.dw-item:hover {
+  transform: translateY(-3px);
+  border-color: #c9a231;
+  box-shadow: 0 .9rem 2rem #00000066;
+}
+.dw-item.is-selected {
+  border-color: var(--accent-hi);
+  box-shadow: 0 0 0 2px #d4af3766, 0 .9rem 2rem #00000066;
+  background: #181611;
+}
+.dw-item[hidden] {
+  display: none;
+}
+.dw-thumb {
+  border-radius: .75rem;
+  background: linear-gradient(155deg, #0b0b0e 0%, #1d180e 100%);
+  border: 1px solid #4d3f1d;
+  padding: .45rem;
+  position: relative;
+}
+.dw-thumb svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+.dw-cat-badge {
+  position: absolute;
+  top: .55rem;
+  right: .55rem;
+  padding: .2rem .58rem;
+  border-radius: 2rem;
+  background: #09090be6;
+  border: 1px solid var(--accent-hi);
+  color: var(--accent-hi);
+  font-family: var(--mono);
+  font-size: .68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.dw-item-body {
+  padding-inline: .2rem;
+  display: flex;
+  flex-direction: column;
+  gap: .38rem;
+  flex: 1;
+}
+.dw-item-body h3 {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  margin: 0;
+  color: #ffffff;
+}
+.dw-item-body p {
+  margin: 0;
+  font-size: .89rem;
+  color: var(--fg-muted);
+  line-height: 1.48;
+}
+.dw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: .2rem;
+}
+.dw-tags span {
+  font-family: var(--mono);
+  font-size: .69rem;
+  font-weight: 600;
+  padding: .18rem .52rem;
+  border-radius: 2rem;
+  background: #231e12;
+  border: 1px solid #59471f;
+  color: var(--accent-hi);
+}
+.dw-item-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  margin-top: auto;
+  padding-top: .68rem;
+  border-top: 1px dashed #3d3420;
+}
+.dw-item-foot small {
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: #e4e4ec;
+}
+.dw-item-foot .btn {
+  padding: .46rem .9rem;
+  font-size: .84rem;
+}
+
+/* ---------- PRÉ-AGENDAMENTO & ORDEM DE SERVIÇO ---------- */
+.dw-builder {
+  display: grid;
+  gap: 1.65rem;
+  align-items: start;
+}
+.dw-form-card {
+  background: var(--card);
+  border: 1.5px solid #44371b;
+  border-top: 4px solid var(--accent);
+  border-radius: 1.2rem;
+  padding: clamp(1.25rem, 3vw, 1.95rem);
+  box-shadow: 0 1rem 2.4rem #00000066;
+}
+.dw-step-head {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 .9rem;
+}
+.dw-num {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: .45rem;
+  background: linear-gradient(135deg, #d4af37, #f2cf66);
+  color: #09090b;
+  font-family: var(--mono);
+  font-size: .82rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.dw-step-head h3 {
+  font-family: var(--display);
+  font-size: 1.45rem;
+  text-transform: uppercase;
+  letter-spacing: .025em;
+  color: #ffffff;
+  margin: 0;
+}
+.dw-sep {
+  border: 0;
+  border-top: 1px dashed #42361a;
+  margin: 1.35rem 0;
+}
+.dw-grid-2 {
+  display: grid;
+  gap: .25rem .85rem;
   grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
 }
-.recibo-dw {
-  border-style: solid;
-  border-color: var(--line);
-  border-top: 5px solid var(--accent);
-  border-radius: var(--radius);
-  box-shadow: 0 .7rem 1.8rem #12292312;
-}
-.recibo-dw pre {
-  padding: 1rem;
-  border-radius: .6rem;
-  background: #f0f5f3;
-  border: 1px solid var(--line);
-}
-.recibo-dw .btn {
-  width: 100%;
-  margin-top: .6rem;
-}
-.destaque {
+.dw-grid-3 {
   display: grid;
-  gap: 1.5rem;
-  padding: 2rem 1.5rem;
-  border-radius: 1.2rem;
-  background: #122923;
-  color: #f0f7f4;
+  gap: .25rem .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
 }
-.destaque .icon {
-  color: #6ad3b8;
+.dw-form-card label {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: .88rem;
 }
-@media (min-width: 800px) {
-  .destaque { grid-template-columns: repeat(3, 1fr); }
+.dw-form-card input:not([type="radio"]):not([type="checkbox"]),
+.dw-form-card select,
+.dw-form-card textarea {
+  background: #0d0d11;
+  border: 1.5px solid #443922;
+  color: #ffffff;
+  border-radius: .65rem;
+}
+.dw-form-card input::placeholder,
+.dw-form-card textarea::placeholder {
+  color: #9e9eae;
+}
+.dw-form-card input:focus,
+.dw-form-card select:focus,
+.dw-form-card textarea:focus {
+  border-color: var(--accent-hi);
+  outline: none;
+}
+.dw-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+  min-width: 0;
+}
+.dw-fieldset legend {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: .88rem;
+  margin-bottom: .52rem;
+}
+.dw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.dw-chips label {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+.dw-chips input[type="radio"],
+.dw-chips input[type="checkbox"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  margin: 0;
+}
+.dw-chips span {
+  display: inline-block;
+  padding: .44rem .88rem;
+  border-radius: 2rem;
+  border: 1.5px solid #4a3d22;
+  background: #0d0d11;
+  color: #ffffff;
+  font-size: .84rem;
+  font-weight: 600;
+  transition: all .15s ease;
+}
+.dw-chips label:hover span {
+  border-color: var(--accent-hi);
+}
+.dw-chips input:checked + span {
+  background: linear-gradient(135deg, #d4af37, #f2cf66);
+  border-color: var(--accent-hi);
+  color: #09090b;
+}
+.dw-chips input:focus-visible + span {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+#erroServ {
+  margin: .35rem 0 0;
+  padding: .65rem .85rem;
+  border-left: 3px solid var(--accent-hi);
+  border-radius: .4rem;
+  background: #2b220f;
+  color: #fff3cc;
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+/* Ticket Ordem de Serviço Preto & Dourado */
+.dw-receipt-wrap {
+  filter: drop-shadow(0 1.2rem 2.2rem #00000080);
+}
+.dw-receipt {
+  background: #101014;
+  color: #ffffff;
+  border: 1.5px solid #c9a231;
+  border-top: 5px solid var(--accent-hi);
+  border-bottom: 0;
+  border-radius: 1rem 1rem 0 0;
+  padding: 1.45rem 1.35rem 1.2rem;
+}
+.dw-zigzag {
+  height: 14px;
+  background:
+    linear-gradient(-45deg, transparent 7px, #101014 0) 0 0 / 14px 14px repeat-x,
+    linear-gradient(45deg, transparent 7px, #101014 0) 0 0 / 14px 14px repeat-x;
+  transform: rotate(180deg);
+}
+.dw-receipt-top {
+  text-align: center;
+  padding-bottom: .9rem;
+  border-bottom: 1.5px dashed #635022;
+  margin-bottom: 1rem;
+}
+.dw-receipt-top .dw-eyebrow {
+  margin-bottom: .15rem;
+}
+.dw-receipt-top h3 {
+  font-family: var(--display);
+  font-size: 1.65rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #ffffff;
+  margin: 0 0 .2rem;
+}
+.dw-receipt-top small {
+  color: #f0d788;
+  font-family: var(--mono);
+  font-size: .74rem;
+}
+.dw-preview {
+  background: #08080a;
+  border: 1px solid #3f351f;
+  border-radius: .75rem;
+  padding: .95rem;
+  margin-bottom: .9rem;
+}
+.dw-preview pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: .88rem;
+  line-height: 1.54;
+  color: #ffffff;
+}
+.dw-receipt .btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: .55rem;
+}
+.dw-receipt .nota {
+  margin: .85rem 0 0;
+  font-size: .78rem;
+  color: #d0d0d8;
+  text-align: center;
+}
+
+/* ---------- FAIXA 3 PASSOS ---------- */
+.dw-story {
+  background: linear-gradient(155deg, #16161b 0%, #0d0d10 100%);
+  border: 1.5px solid #9f7e23;
+  border-radius: 1.4rem;
+  padding: clamp(1.75rem, 4vw, 2.8rem);
+  box-shadow: 0 1.2rem 2.6rem #00000066;
+}
+.dw-story-grid {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  margin-top: 1.5rem;
+}
+.dw-step-card {
+  background: #0b0b0e;
+  border: 1px solid #44381c;
+  border-top: 4px solid var(--accent-hi);
+  border-radius: .95rem;
+  padding: 1.35rem;
+}
+.dw-step-n {
+  font-family: var(--mono);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--accent-hi);
+  display: block;
+  margin-bottom: .35rem;
+}
+.dw-step-card h3 {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 .35rem;
+}
+.dw-step-card p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: .9rem;
+}
+
+/* ---------- LOCALIZAÇÃO & DÚVIDAS ---------- */
+.dw-info-card {
+  background: var(--card);
+  border: 1.5px solid #3c321b;
+  border-radius: var(--radius);
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.dw-info-card .icon {
+  color: var(--accent-hi);
+}
+.dw-info-card h3 {
+  font-family: var(--display);
+  font-size: 1.45rem;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+.dw-info-card p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: .93rem;
+}
+.dw-info-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.dw-faq details {
+  background: var(--card);
+  border: 1.5px solid #3c321b;
+  border-radius: .85rem;
+  padding: .95rem 1.2rem;
+  margin-bottom: .65rem;
+}
+.dw-faq summary {
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dw-faq details p {
+  color: var(--fg-muted);
+  margin: .55rem 0 0;
+}
+
+footer.wrap {
+  color: #d0d0d8;
+  border-top: 1px solid #312918;
+  padding-top: 1.5rem;
+}
+#toast {
+  background: #f2cf66;
+  color: #09090b;
+  font-weight: 700;
+}
+
+@media (min-width: 860px) {
+  .dw-hero { grid-template-columns: 1.08fr .92fr; }
+  .dw-builder { grid-template-columns: 1.16fr .84fr; }
+  .dw-receipt-wrap { position: sticky; top: 5.5rem; }
 }
 </style>
+<link href="../../assets/mobile.css" rel="stylesheet">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+</svg>
+
+<div class="dw-stripe" aria-hidden="true"></div>
 <header>
   <div class="wrap">
     <span class="marca">
       <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
-        <rect width="42" height="42" rx="10" fill="#0f5c4a"/>
-        <text x="21" y="27" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="#fff">DW</text>
+        <rect width="42" height="42" rx="9" fill="#09090b" stroke="#f2cf66" stroke-width="2"/>
+        <path d="M8 9h26M8 33h26" stroke="#d4af37" stroke-width="1.5"/>
+        <text x="21" y="26.5" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#ffffff">DW</text>
       </svg>
       Mecânica DW
     </span>
     <nav>
       <a href="#servicos">Serviços</a>
       <a href="#agendar">Agendar</a>
-      <a href="#localizacao">Localização</a>
+      <a href="#localizacao">Contato</a>
     </nav>
     <a class="btn" href="#agendar">Agendar</a>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <!-- HERO -->
+  <section class="dw-hero">
     <div>
-      <span class="badge">Boehmerwald, Joinville - SC</span>
-      <h1>Cuidado claro para o seu carro, sem fila de mensagens.</h1>
-      <p>Conte o serviço ou sintoma e escolha o melhor turno. Seu pedido chega organizado direto para a equipe confirmar no WhatsApp.</p>
+      <span class="dw-kicker"><i></i>Joinville - SC · Atendimento humano</span>
+      <h1>Precisão mecânica com <em>cuidado e transparência</em>.</h1>
+      <p class="dw-lead">Selecione os serviços ou descreva o sintoma do seu carro. O pré-agendamento chega organizado no WhatsApp da oficina para você combinar dia e horário direto com a equipe.</p>
       <div class="acciones">
-        <a class="btn" href="#agendar"><svg class="icon"><use href="#i-chat"/></svg>Pedir pré-orçamento</a>
+        <a class="btn" href="#agendar"><svg class="icon"><use href="#i-chat"/></svg>Montar pré-agendamento</a>
         <a class="btn ghost" href="#servicos">Ver serviços</a>
       </div>
+      <div class="dw-hero-pills">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Orçamento a confirmar</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sem robôs</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Joinville - SC</span>
+      </div>
     </div>
-    <figure>
-      <svg viewBox="0 0 420 310" role="img" aria-label="Ilustração de checklist de revisão e agendamento em oficina mecânica">
-        <!-- Painel claro -->
-        <rect x="16" y="16" width="388" height="278" rx="16" fill="#f7fbf9"/>
-        <rect x="34" y="34" width="160" height="22" rx="11" fill="#d7ece5"/>
-        <text x="48" y="49" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0f5c4a">CHECKLIST DE ENTRADA</text>
-        <!-- Itens -->
-        <g font-family="sans-serif" font-size="13" fill="#122923" font-weight="600">
-          <rect x="34" y="72" width="194" height="44" rx="10" fill="#ffffff" stroke="#c4d3ce"/>
-          <circle cx="56" cy="94" r="10" fill="#0f5c4a"/>
-          <path d="m52 94 3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-          <text x="76" y="99">Revisão preventiva</text>
 
-          <rect x="34" y="126" width="194" height="44" rx="10" fill="#ffffff" stroke="#c4d3ce"/>
-          <circle cx="56" cy="148" r="10" fill="#0f5c4a"/>
-          <path d="m52 148 3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-          <text x="76" y="153">Freios e suspensão</text>
+    <figure class="dw-showcase">
+      <div class="dw-seal" aria-hidden="true">BLACK &amp; GOLD</div>
+      <svg class="dw-art" viewBox="0 0 440 345" role="img" aria-label="Ilustração executiva em preto e dourado de um carro esportivo com insígnia mecânica e indicadores de revisão">
+        <defs>
+          <linearGradient id="dw-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f5dc82"/>
+            <stop offset="55%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#9e7a1f"/>
+          </linearGradient>
+        </defs>
+        <rect width="440" height="345" fill="#09090c"/>
+        <!-- Moldura dourada -->
+        <rect x="14" y="14" width="412" height="317" rx="14" fill="none" stroke="url(#dw-gold)" stroke-width="1.4" stroke-opacity=".75"/>
+        <circle cx="220" cy="148" r="98" fill="none" stroke="#d4af37" stroke-opacity=".18" stroke-width="1.5"/>
+        <circle cx="220" cy="148" r="78" fill="none" stroke="#f2cf66" stroke-opacity=".2" stroke-dasharray="4 6"/>
 
-          <rect x="34" y="180" width="194" height="44" rx="10" fill="#ffffff" stroke="#c4d3ce"/>
-          <circle cx="56" cy="202" r="10" fill="#0f5c4a"/>
-          <path d="m52 202 3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-          <text x="76" y="207">Diagnóstico</text>
+        <text x="220" y="48" text-anchor="middle" fill="#f2cf66" font-family="monospace" font-size="11.5" letter-spacing="2.6">OFICINA · MECÂNICA DW</text>
+
+        <!-- Silhueta esportiva em traço dourado -->
+        <path d="M46 196 C50 172 78 158 128 152 L176 116 C194 103 224 100 256 100 L306 100 C334 100 356 114 374 138 L392 162 C400 168 402 182 400 196 L392 206 L356 206 A28 28 0 0 0 300 206 L160 206 A28 28 0 0 0 104 206 L52 206 Z"
+              fill="#15151a" stroke="url(#dw-gold)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M148 150 L184 121 C198 112 220 109 246 109 L254 109 L254 150 Z" fill="#09090c" stroke="#d4af37" stroke-opacity=".7" stroke-width="1.2"/>
+        <path d="M266 109 L302 109 C322 109 340 118 352 136 L362 150 L266 150 Z" fill="#09090c" stroke="#d4af37" stroke-opacity=".7" stroke-width="1.2"/>
+        <!-- Farol branco -->
+        <path d="M52 178 L86 174 L80 184 L50 186 Z" fill="#ffffff"/>
+        <!-- Rodas -->
+        <circle cx="132" cy="206" r="26" fill="#09090b" stroke="url(#dw-gold)" stroke-width="2.6"/>
+        <circle cx="132" cy="206" r="12" fill="#1b1a16" stroke="#f2cf66" stroke-width="1.5"/>
+        <circle cx="132" cy="206" r="4" fill="#ffffff"/>
+        <circle cx="328" cy="206" r="26" fill="#09090b" stroke="url(#dw-gold)" stroke-width="2.6"/>
+        <circle cx="328" cy="206" r="12" fill="#1b1a16" stroke="#f2cf66" stroke-width="1.5"/>
+        <circle cx="328" cy="206" r="4" fill="#ffffff"/>
+        <line x1="38" y1="236" x2="402" y2="236" stroke="#5b4920" stroke-width="1.4"/>
+
+        <!-- Painel de 3 indicadores -->
+        <g font-family="monospace" font-size="10.5" font-weight="600">
+          <rect x="34" y="256" width="114" height="54" rx="8" fill="#141418" stroke="#8d6f20"/>
+          <text x="91" y="278" text-anchor="middle" fill="#f2cf66">CHECK</text>
+          <text x="91" y="297" text-anchor="middle" fill="#ffffff">PREVENTIVO</text>
+
+          <rect x="163" y="256" width="114" height="54" rx="8" fill="#141418" stroke="#8d6f20"/>
+          <text x="220" y="278" text-anchor="middle" fill="#f2cf66">FREIOS &amp;</text>
+          <text x="220" y="297" text-anchor="middle" fill="#ffffff">SUSPENSÃO</text>
+
+          <rect x="292" y="256" width="114" height="54" rx="8" fill="#141418" stroke="#8d6f20"/>
+          <text x="349" y="278" text-anchor="middle" fill="#f2cf66">INJEÇÃO &amp;</text>
+          <text x="349" y="297" text-anchor="middle" fill="#ffffff">ELÉTRICA</text>
         </g>
-        <!-- Selo de ferramenta -->
-        <rect x="248" y="72" width="136" height="152" rx="14" fill="#0f5c4a"/>
-        <circle cx="316" cy="126" r="34" fill="#1d745f"/>
-        <path d="M306 136l18-18a8 8 0 0 0 9-9l-5 5-5-5 5-5a8 8 0 0 0-9 9l-18 18a4 4 0 0 0 5 5z" fill="none" stroke="#d7ece5" stroke-width="2.6" stroke-linejoin="round"/>
-        <text x="316" y="184" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff">Turno escolhido</text>
-        <text x="316" y="202" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#b8e3d6">Manhã ou tarde</text>
-        <!-- Barra inferior -->
-        <rect x="34" y="242" width="350" height="32" rx="8" fill="#122923"/>
-        <text x="50" y="262" font-family="sans-serif" font-size="12" font-weight="600" fill="#d7ece5">Pedido pronto para confirmar no WhatsApp</text>
       </svg>
-      <figcaption>Foto ilustrativa — substituível pelas suas fotos reais</figcaption>
+      <figcaption>
+        <strong>Diagnóstico claro</strong>
+        <span>Imagem ilustrativa</span>
+      </figcaption>
     </figure>
   </section>
 
-  <section>
-    <h2>Como agendar em 3 passos</h2>
-    <div class="grid">
-      <div class="card"><svg class="icon"><use href="#i-list"/></svg><h3>1. Conte o que precisa</h3><p>Escolha o serviço ou descreva o barulho, alerta ou sintoma.</p></div>
-      <div class="card"><svg class="icon"><use href="#i-check"/></svg><h3>2. Indique carro e turno</h3><p>Assim a oficina já avalia o melhor encaixe na agenda.</p></div>
-      <div class="card"><svg class="icon"><use href="#i-chat"/></svg><h3>3. Confirme direto</h3><p>Receba o retorno humano pelo WhatsApp sem precisar repetir dados.</p></div>
+  <!-- FAIXA DOURADA -->
+  <div class="dw-ribbon" aria-hidden="true">
+    <div class="dw-marquee">
+      <span>Revisão preventiva ◆</span>
+      <span>Troca de óleo e filtros ◆</span>
+      <span>Freios e suspensão ◆</span>
+      <span>Motor e correias ◆</span>
+      <span>Injeção eletrônica ◆</span>
+      <span>Joinville - SC ◆</span>
+      <span>Revisão preventiva ◆</span>
+      <span>Troca de óleo e filtros ◆</span>
+      <span>Freios e suspensão ◆</span>
+      <span>Motor e correias ◆</span>
+      <span>Injeção eletrônica ◆</span>
+      <span>Joinville - SC ◆</span>
     </div>
-  </section>
+  </div>
 
+  <!-- VITRINE INTERATIVA DE SERVIÇOS -->
   <section id="servicos">
-    <h2>Serviços de exemplo</h2>
-    <p>Toque em uma opção para já selecionar no formulário.</p>
-    <div class="grid" id="servicos-grid"></div>
+    <div class="dw-sec-head">
+      <span class="dw-eyebrow">Cardápio de exemplo</span>
+      <h2>Serviços em destaque</h2>
+      <p>Opções ilustrativas para demonstrar o site. Clique em <strong>Selecionar</strong> para marcar direto no seu pré-agendamento.</p>
+    </div>
+
+    <div class="dw-filters" id="filtros" role="group" aria-label="Filtrar serviços">
+      <button type="button" class="dw-filter" data-f="Todos" aria-pressed="true">Todos</button>
+      <button type="button" class="dw-filter" data-f="Revisão" aria-pressed="false">Revisão</button>
+      <button type="button" class="dw-filter" data-f="Freios" aria-pressed="false">Freios &amp; Susp.</button>
+      <button type="button" class="dw-filter" data-f="Motor" aria-pressed="false">Motor</button>
+      <button type="button" class="dw-filter" data-f="Elétrica" aria-pressed="false">Elétrica</button>
+    </div>
+
+    <div class="dw-vitrina" id="vitrinaGrid"></div>
   </section>
 
+  <!-- FORMULÁRIO + ORDEM DE SERVIÇO -->
   <section id="agendar">
-    <h2>Peça seu pré-orçamento ou agendamento</h2>
-    <div class="dos">
-      <form id="f">
-        <label>Seu nome<input name="nome" required pattern=".*\S.*" autocomplete="name"></label>
-        <label>Serviço desejado
-          <select name="servico">
-            <option>Revisão preventiva</option>
-            <option>Freios</option>
-            <option>Suspensão</option>
-            <option>Diagnóstico eletrônico</option>
-            <option>Óleo e filtros</option>
-            <option>Embreagem e motor</option>
-            <option>Outro serviço</option>
-          </select>
-        </label>
-        <div class="campos">
-          <label>Carro (marca e modelo)<input name="carro" required pattern=".*\S.*" placeholder="Ex.: VW Gol"></label>
-          <label>Ano<input name="ano" type="number" min="1950" max="2027" required></label>
+    <div class="dw-sec-head">
+      <span class="dw-eyebrow">Pré-atendimento rápido</span>
+      <h2>Monte sua ordem de serviço</h2>
+      <p>Informe os dados do veículo e os serviços desejados. A prévia fica pronta para enviar no WhatsApp em um clique.</p>
+    </div>
+
+    <div class="dw-builder">
+      <form id="f" class="dw-form-card">
+        <div class="dw-step-head">
+          <span class="dw-num">01</span>
+          <h3>Dados do veículo</h3>
         </div>
-        <div class="campos">
+        <div class="dw-grid-3">
+          <label>Marca e modelo<input name="veiculo" required pattern=".*\S.*" placeholder="Ex.: Onix 1.0 LT"></label>
+          <label>Ano (opcional)<input name="ano" type="number" min="1960" max="2027" placeholder="2021"></label>
+          <label>Km aprox. (opcional)<input name="km" type="number" min="0" placeholder="65000"></label>
+        </div>
+
+        <fieldset class="dw-fieldset" style="margin-top:.85rem">
+          <legend>Câmbio</legend>
+          <div class="dw-chips">
+            <label><input type="radio" name="cambio" value="Manual" checked><span>Manual</span></label>
+            <label><input type="radio" name="cambio" value="Automático"><span>Automático</span></label>
+            <label><input type="radio" name="cambio" value="CVT"><span>CVT</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="dw-fieldset">
+          <legend>Combustível</legend>
+          <div class="dw-chips">
+            <label><input type="radio" name="combustivel" value="Flex" checked><span>Flex</span></label>
+            <label><input type="radio" name="combustivel" value="Gasolina"><span>Gasolina</span></label>
+            <label><input type="radio" name="combustivel" value="Etanol"><span>Etanol</span></label>
+            <label><input type="radio" name="combustivel" value="Diesel"><span>Diesel</span></label>
+            <label><input type="radio" name="combustivel" value="Híbrido"><span>Híbrido</span></label>
+          </div>
+        </fieldset>
+
+        <hr class="dw-sep">
+
+        <div class="dw-step-head">
+          <span class="dw-num">02</span>
+          <h3>Serviços ou sintomas</h3>
+        </div>
+        <fieldset class="dw-fieldset">
+          <legend>Marque um ou mais itens</legend>
+          <div class="dw-chips" id="servChips">
+            <label><input type="checkbox" name="servico" value="Revisão preventiva"><span>Revisão preventiva</span></label>
+            <label><input type="checkbox" name="servico" value="Óleo e filtros"><span>Óleo e filtros</span></label>
+            <label><input type="checkbox" name="servico" value="Freios"><span>Freios</span></label>
+            <label><input type="checkbox" name="servico" value="Suspensão e direção"><span>Suspensão e direção</span></label>
+            <label><input type="checkbox" name="servico" value="Motor e correias"><span>Motor e correias</span></label>
+            <label><input type="checkbox" name="servico" value="Injeção eletrônica / bateria"><span>Injeção / bateria</span></label>
+            <label><input type="checkbox" name="servico" value="Barulho ou vibração"><span>Barulho / vibração</span></label>
+            <label><input type="checkbox" name="servico" value="Outro serviço"><span>Outro</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="dw-fieldset">
+          <legend>Situação atual</legend>
+          <div class="dw-chips">
+            <label><input type="radio" name="situacao" value="Manutenção de rotina" checked><span>Rotina</span></label>
+            <label><input type="radio" name="situacao" value="Luz no painel"><span>Luz no painel</span></label>
+            <label><input type="radio" name="situacao" value="Ruído ou falha"><span>Ruído / falha</span></label>
+            <label><input type="radio" name="situacao" value="Veículo parado / não liga"><span>Não liga</span></label>
+          </div>
+        </fieldset>
+        <p id="erroServ" role="alert" hidden>Escolha pelo menos um serviço acima ou conte sua dúvida na observação.</p>
+
+        <hr class="dw-sep">
+
+        <div class="dw-step-head">
+          <span class="dw-num">03</span>
+          <h3>Seu contato e preferência</h3>
+        </div>
+        <label>Seu nome<input name="nome" required pattern=".*\S.*" autocomplete="name" placeholder="Como podemos chamar você?"></label>
+        <div class="dw-grid-2">
           <label>Dia preferido (opcional)<input name="dia" type="date"></label>
           <label>Turno preferido
             <select name="turno">
@@ -191,128 +966,325 @@ header {
             </select>
           </label>
         </div>
-        <label>Descrição ou sintoma (opcional)<textarea name="desc" rows="3" placeholder="Ex.: barulho na roda dianteira ao frear"></textarea></label>
+        <label>Observação (opcional)<textarea name="obs" rows="2" placeholder="Ex.: barulho ao frear em baixa velocidade, troca agendada para viagem…"></textarea></label>
       </form>
-      <aside class="ticket recibo-dw">
-        <h3>Resumo do pedido</h3>
-        <pre id="previa"></pre>
-        <p class="nota">Horários e valores são confirmados diretamente pela oficina.</p>
-        <button class="btn" form="f"><svg class="icon"><use href="#i-chat"/></svg>Enviar pelo WhatsApp</button>
-        <button type="button" class="btn ghost" id="btnCopiar">Copiar pedido</button>
+
+      <aside class="dw-receipt-wrap">
+        <div class="dw-receipt">
+          <div class="dw-receipt-top">
+            <span class="dw-eyebrow">Mecânica DW</span>
+            <h3>Pré-atendimento</h3>
+            <small id="statusOS">0 serviços selecionados · Joinville - SC</small>
+          </div>
+          <div class="dw-preview">
+            <pre id="previa"></pre>
+          </div>
+          <button class="btn" form="f"><svg class="icon"><use href="#i-chat"/></svg>Enviar pelo WhatsApp</button>
+          <button type="button" class="btn ghost" id="btnCopiar"><svg class="icon"><use href="#i-copy"/></svg>Copiar resumo</button>
+          <p class="nota">Valores, prazos e agenda são confirmados diretamente pela oficina. Esta página não armazena dados.</p>
+        </div>
+        <div class="dw-zigzag" aria-hidden="true"></div>
       </aside>
     </div>
   </section>
 
+  <!-- 3 PASSOS -->
   <section>
-    <div class="destaque">
-      <div>
-        <svg class="icon"><use href="#i-check"/></svg>
-        <h3>Sem bot robótico</h3>
-        <p>O formulário só organiza os dados; a conversa é sempre com quem entende do seu carro.</p>
+    <div class="dw-story">
+      <div class="dw-sec-head" style="margin-bottom:0">
+        <span class="dw-eyebrow">Sem enrolação</span>
+        <h2>Como funciona em 3 passos</h2>
+        <p>Mais agilidade na triagem para você sair com resposta clara e horário combinado.</p>
       </div>
-      <div>
-        <svg class="icon"><use href="#i-list"/></svg>
-        <h3>Orçamento mais rápido</h3>
-        <p>Modelo, ano e sintoma já vão juntos logo na primeira mensagem.</p>
-      </div>
-      <div>
-        <svg class="icon"><use href="#i-pin"/></svg>
-        <h3>Fácil de achar</h3>
-        <p>Atalho direto para o endereço no mapa e para o WhatsApp da oficina.</p>
+      <div class="dw-story-grid">
+        <article class="dw-step-card">
+          <span class="dw-step-n">01</span>
+          <h3>Informe seu veículo</h3>
+          <p>Modelo, ano e câmbio já chegam anotados para adiantar a avaliação inicial.</p>
+        </article>
+        <article class="dw-step-card">
+          <span class="dw-step-n">02</span>
+          <h3>Marque o que precisa</h3>
+          <p>Selecione revisão, freios, motor ou descreva o sintoma com calma.</p>
+        </article>
+        <article class="dw-step-card">
+          <span class="dw-step-n">03</span>
+          <h3>Combine pelo WhatsApp</h3>
+          <p>A equipe responde confirmando agenda e próximos passos sem atendimento automático.</p>
+        </article>
       </div>
     </div>
   </section>
 
+  <!-- CONTATO -->
   <section id="localizacao" class="grid">
-    <div class="card">
+    <div class="dw-info-card">
       <svg class="icon"><use href="#i-pin"/></svg>
       <h3>Onde estamos</h3>
-      <p>Boehmerwald, Joinville - SC</p>
-      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mecanica+DW+Boehmerwald+Joinville">Abrir no Google Maps</a>
+      <p>Joinville - SC. Endereço exato e horários a confirmar diretamente com a oficina.</p>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mecanica+DW+Joinville+SC">Abrir no Google Maps</a>
     </div>
-    <div class="card">
+    <div class="dw-info-card">
       <svg class="icon"><use href="#i-chat"/></svg>
-      <h3>Contato direto</h3>
-      <p>WhatsApp: (47) 99600-2691. Horários a confirmar.</p>
-      <a class="btn" href="https://wa.me/5547996002691"><svg class="icon"><use href="#i-chat"/></svg>Falar no WhatsApp</a>
+      <h3>WhatsApp direto</h3>
+      <p>(47) 99600-2691. Atendimento humano para confirmar disponibilidade e orçamento.</p>
+      <a class="btn" href="https://wa.me/5547996002691"><svg class="icon"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
     </div>
-    <div class="card">
-      <svg class="icon"><use href="#i-check"/></svg>
-      <h3>Reputação da oficina</h3>
-      <p>Espaço pronto para suas avaliações do Google e fotos reais da equipe.</p>
+    <div class="dw-info-card">
+      <svg class="icon"><use href="#i-wrench"/></svg>
+      <h3>Espaço da oficina</h3>
+      <p>Área reservada para suas avaliações do Google, fotos reais da estrutura e redes sociais.</p>
     </div>
   </section>
 
-  <section>
-    <h2>Dúvidas frequentes</h2>
-    <details><summary>Enviar a mensagem já confirma o horário na oficina?</summary><p>Não. O horário fica confirmado quando a equipe da Mecânica DW responder pelo WhatsApp.</p></details>
-    <details><summary>Vocês passam o valor exato antes de olhar o carro?</summary><p>Serviços simples costumam ter estimativa inicial, mas defeitos e ruídos podem precisar de diagnóstico presencial para orçamento exato.</p></details>
-    <details><summary>Não sei o nome do serviço, só o sintoma. Posso enviar mesmo assim?</summary><p>Sim. Selecione "Outro serviço" ou o mais próximo e descreva o barulho, vazamento ou luz acesa no painel.</p></details>
+  <!-- DÚVIDAS -->
+  <section class="dw-faq">
+    <div class="dw-sec-head">
+      <span class="dw-eyebrow">Tire suas dúvidas</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <details><summary>Enviar o pré-agendamento já reserva meu horário?</summary><p>Não. O horário só fica confirmado após o retorno da equipe pelo WhatsApp.</p></details>
+    <details><summary>Não sei exatamente qual é o defeito do carro. Posso enviar assim mesmo?</summary><p>Sim. Marque «Barulho ou vibração» ou «Outro» e descreva o que você notou no campo de observação.</p></details>
+    <details><summary>O site calcula o orçamento automaticamente?</summary><p>Não. O orçamento depende da avaliação do veículo e é confirmado diretamente pela oficina.</p></details>
   </section>
 </main>
 
-<footer class="wrap">Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens ilustrativas. Esta página não armazena dados: apenas prepara a mensagem.</footer>
+<footer class="wrap">Demonstração não oficial criada por Deiby Rangel com dados públicos. Imagens e itens ilustrativos. Esta página não armazena dados: apenas prepara a mensagem.</footer>
 <a class="btn wa" href="https://wa.me/5547996002691" aria-label="Falar pelo WhatsApp"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
 <div id="toast" role="status"></div>
 
 <script src="../../assets/demo.js"></script>
 <script>
-const servicos = [
-  { nome: 'Revisão preventiva', detalhe: 'Checagem completa de rotina.', desenho: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>' },
-  { nome: 'Freios', detalhe: 'Pastilhas, discos e fluido.', desenho: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 6v.01M12 18v.01M6 12v.01M18 12v.01"/>' },
-  { nome: 'Suspensão', detalhe: 'Estabilidade, ruídos e conforto.', desenho: '<path d="M12 2v3M8 6l8 2-8 3 8 3-8 3 8 2M12 19v3"/>' },
-  { nome: 'Diagnóstico eletrônico', detalhe: 'Leitura de falhas e alertas.', desenho: '<path d="M4 12h4l2-5 4 10 2-5h4"/>' },
-  { nome: 'Óleo e filtros', detalhe: 'Troca periódica para proteger o motor.', desenho: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>' },
-  { nome: 'Embreagem e motor', detalhe: 'Avaliação de desempenho e desgaste.', desenho: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>' }
+const SERVICOS = [
+  {
+    id: 'revisao',
+    valor: 'Revisão preventiva',
+    titulo: 'Revisão preventiva',
+    cat: 'Revisão',
+    desc: 'Checklist completo antes de viagens ou manutenção periódica por quilometragem.',
+    tags: ['Segurança', 'Checklist'],
+    svg: `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <rect x="44" y="20" width="72" height="82" rx="9" fill="#18181f" stroke="#d4af37" stroke-width="2.2"/>
+      <rect x="64" y="14" width="32" height="12" rx="4" fill="#d4af37"/>
+      <g stroke="#f2cf66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M56 44l4 4 8-8"/><path d="M56 64l4 4 8-8"/><path d="M56 84l4 4 8-8"/>
+      </g>
+      <g stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+        <path d="M76 44h26"/><path d="M76 64h26"/><path d="M76 84h20"/>
+      </g>
+    </svg>`
+  },
+  {
+    id: 'oleo',
+    valor: 'Óleo e filtros',
+    titulo: 'Óleo e filtros',
+    cat: 'Revisão',
+    desc: 'Troca de lubrificante e filtros seguindo a especificação correta do motor.',
+    tags: ['Periódico', 'Motor limpo'],
+    svg: `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <rect x="46" y="34" width="60" height="64" rx="8" fill="#18181f" stroke="#d4af37" stroke-width="2.4"/>
+      <rect x="54" y="22" width="22" height="12" rx="3" fill="#d4af37"/>
+      <path d="M90 34v-8h14" fill="none" stroke="#f2cf66" stroke-width="3" stroke-linecap="round"/>
+      <path d="M76 52 C88 68 88 82 76 82 C64 82 64 68 76 52 Z" fill="#f2cf66"/>
+      <circle cx="72" cy="70" r="2.5" fill="#fff"/>
+    </svg>`
+  },
+  {
+    id: 'freios',
+    valor: 'Freios',
+    titulo: 'Sistema de freios',
+    cat: 'Freios',
+    desc: 'Verificação e troca de pastilhas, discos e fluido para frenagem precisa.',
+    tags: ['Pastilhas', 'Discos'],
+    svg: `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <circle cx="76" cy="60" r="40" fill="#1e1c16" stroke="#d4af37" stroke-width="2.4"/>
+      <circle cx="76" cy="60" r="29" fill="none" stroke="#2f2a1d" stroke-width="11"/>
+      <circle cx="76" cy="60" r="15" fill="#09090b" stroke="#f2cf66" stroke-width="2"/>
+      <g fill="#ffffff"><circle cx="76" cy="50" r="2"/><circle cx="86" cy="60" r="2"/><circle cx="76" cy="70" r="2"/><circle cx="66" cy="60" r="2"/></g>
+      <path d="M100 32 C116 42 122 60 116 80 L96 76 C102 60 98 48 88 38 Z" fill="#d4af37" stroke="#f5dc82" stroke-width="1.8"/>
+    </svg>`
+  },
+  {
+    id: 'suspensao',
+    valor: 'Suspensão e direção',
+    titulo: 'Suspensão e direção',
+    cat: 'Freios',
+    desc: 'Inspeção de amortecedores, buchas e terminais para firmeza e conforto.',
+    tags: ['Estabilidade', 'Conforto'],
+    svg: `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <g transform="translate(80 60) rotate(-22)">
+        <rect x="-8" y="-44" width="16" height="88" rx="4" fill="#2b2b33" stroke="#d4af37" stroke-width="1.8"/>
+        <rect x="-12" y="8" width="24" height="36" rx="4" fill="#0e0e12" stroke="#f2cf66" stroke-width="2"/>
+        <path d="M-17 -30 L17 -22 L-17 -12 L17 -4 L-17 6 L17 14" fill="none" stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="0" cy="-46" r="6" fill="#09090b" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="0" cy="46" r="6" fill="#09090b" stroke="#ffffff" stroke-width="2"/>
+      </g>
+    </svg>`
+  },
+  {
+    id: 'motor',
+    valor: 'Motor e correias',
+    titulo: 'Motor e correias',
+    cat: 'Motor',
+    desc: 'Cuidados com sincronismo, arrefecimento, vedação e desempenho do motor.',
+    tags: ['Correias', 'Diagnóstico'],
+    svg: `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <circle cx="52" cy="60" r="24" fill="#18181f" stroke="#d4af37" stroke-width="2.6"/>
+      <circle cx="52" cy="60" r="9" fill="#09090b" stroke="#ffffff" stroke-width="2"/>
+      <circle cx="110" cy="64" r="17" fill="#18181f" stroke="#d4af37" stroke-width="2.6"/>
+      <circle cx="110" cy="64" r="6" fill="#09090b" stroke="#ffffff" stroke-width="1.8"/>
+      <path d="M50 36 L112 47 A17 17 0 0 1 112 81 L50 84 A24 24 0 0 1 50 36 Z" fill="none" stroke="#f2cf66" stroke-width="4.5"/>
+    </svg>`
+  },
+  {
+    id: 'eletrica',
+    valor: 'Injeção eletrônica / bateria',
+    titulo: 'Injeção e bateria',
+    cat: 'Elétrica',
+    desc: 'Leitura de falhas no painel, sistema de carga, sensores e partida.',
+    tags: ['Scanner', 'Partida'],
+    svg: `<svg viewBox="0 0 160 120" aria-hidden="true">
+      <rect x="34" y="36" width="92" height="58" rx="9" fill="#18181f" stroke="#d4af37" stroke-width="2.4"/>
+      <rect x="48" y="25" width="16" height="11" rx="2" fill="#d4af37"/>
+      <rect x="96" y="25" width="16" height="11" rx="2" fill="#ffffff"/>
+      <path d="M84 48 L72 66 h10 l-4 16 14-20 h-10 Z" fill="#f2cf66"/>
+      <path d="M50 56h12M102 56h8M106 52v8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`
+  }
 ];
 
 const form = document.getElementById('f');
-const grid = document.getElementById('servicos-grid');
+const vitrinaGrid = document.getElementById('vitrinaGrid');
+const filtros = document.querySelectorAll('#filtros button');
 const previa = document.getElementById('previa');
+const statusOS = document.getElementById('statusOS');
+const erroServ = document.getElementById('erroServ');
 const btnCopiar = document.getElementById('btnCopiar');
-const val = n => form.elements[n].value.trim();
+const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const irA = id => document.getElementById(id).scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth' });
 
-grid.innerHTML = servicos.map(s => `
-  <button type="button" class="card" data-s="${s.nome}">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${s.desenho}</svg>
-    <h3>${s.nome}</h3>
-    <p>${s.detalhe}</p>
-    <span class="badge">A confirmar</span>
-  </button>`).join('');
+const lerTexto = n => (form.elements[n].value || '').trim();
+const lerRadio = n => {
+  const r = form.querySelector(`input[name="${n}"]:checked`);
+  return r ? r.value : '';
+};
+const lerServicos = () =>
+  [...form.querySelectorAll('input[name="servico"]:checked')].map(c => c.value);
+const fmtData = iso => {
+  if (!iso) return 'A combinar';
+  return typeof fechaTexto === 'function' ? fechaTexto(iso) : iso.split('-').reverse().join('/');
+};
 
-const cartoes = document.querySelectorAll('[data-s]');
+// Construir vitrina sincronizada com os checkboxes do formulário
+const cardsMap = new Map();
+SERVICOS.forEach(s => {
+  const card = document.createElement('article');
+  card.className = 'dw-item';
+  card.dataset.cat = s.cat;
 
-const textoPedido = () => [
-  'Olá, equipe da Mecânica DW! Quero solicitar um pré-orçamento/agendamento:',
-  `Nome: ${val('nome') || 'A informar'}`,
-  `Serviço: ${val('servico')}`,
-  `Carro: ${val('carro') || 'A informar'}${val('ano') ? ` (${val('ano')})` : ''}`,
-  `Dia preferido: ${fechaTexto(val('dia'))}`,
-  `Turno: ${val('turno')}`,
-  `Descrição: ${val('desc') || 'Sem observações'}`
-].join('\n');
+  const thumb = document.createElement('div');
+  thumb.className = 'dw-thumb';
+  thumb.innerHTML = s.svg; // SVG estático controlado
+  const badge = document.createElement('span');
+  badge.className = 'dw-cat-badge';
+  badge.textContent = s.cat;
+  thumb.append(badge);
 
-function atualizar() {
-  previa.textContent = textoPedido();
-  cartoes.forEach(t => t.setAttribute('aria-pressed', t.dataset.s === val('servico')));
-}
+  const body = document.createElement('div');
+  body.className = 'dw-item-body';
+  const h3 = document.createElement('h3');
+  h3.textContent = s.titulo;
+  const desc = document.createElement('p');
+  desc.textContent = s.desc;
+  const tags = document.createElement('div');
+  tags.className = 'dw-tags';
+  s.tags.forEach(t => {
+    const sp = document.createElement('span');
+    sp.textContent = t;
+    tags.append(sp);
+  });
+  body.append(h3, desc, tags);
 
-cartoes.forEach(t => {
-  t.onclick = () => {
-    form.elements.servico.value = t.dataset.s;
+  const foot = document.createElement('div');
+  foot.className = 'dw-item-foot';
+  const valInfo = document.createElement('small');
+  valInfo.textContent = 'Valor a confirmar';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn';
+  btn.textContent = 'Selecionar';
+  btn.onclick = () => {
+    const cb = [...form.querySelectorAll('input[name="servico"]')].find(c => c.value === s.valor);
+    if (cb) cb.checked = true;
     atualizar();
-    document.getElementById('agendar').scrollIntoView();
+    avisar(`Selecionado: ${s.titulo}`);
+    irA('agendar');
+  };
+  foot.append(valInfo, btn);
+
+  card.append(thumb, body, foot);
+  vitrinaGrid.append(card);
+  cardsMap.set(s.valor, { card, btn });
+});
+
+filtros.forEach(btn => {
+  btn.onclick = () => {
+    const cat = btn.dataset.f;
+    filtros.forEach(b => b.setAttribute('aria-pressed', b === btn));
+    document.querySelectorAll('.dw-item').forEach(card => {
+      card.hidden = cat !== 'Todos' && card.dataset.cat !== cat;
+    });
   };
 });
 
+function montarTexto() {
+  const veic = [lerTexto('veiculo') || 'A informar', lerTexto('ano')].filter(Boolean).join(' ');
+  const kmTxt = lerTexto('km') ? `${lerTexto('km')} km` : 'Não informado';
+  const lista = lerServicos();
+  return [
+    'Olá, Mecânica DW! Gostaria de solicitar um pré-agendamento:',
+    `Nome: ${lerTexto('nome') || 'A informar'}`,
+    `Veículo: ${veic} (${lerRadio('cambio')} · ${lerRadio('combustivel')})`,
+    `Km aproximada: ${kmTxt}`,
+    `Situação: ${lerRadio('situacao')}`,
+    `Serviços: ${lista.length ? lista.join(', ') : 'A avaliar com a oficina'}`,
+    `Dia preferido: ${fmtData(lerTexto('dia'))} (${lerTexto('turno')})`,
+    ...(lerTexto('obs') ? [`Observação: ${lerTexto('obs')}`] : [])
+  ].join('\n');
+}
+
+function atualizar() {
+  const marcados = lerServicos();
+  statusOS.textContent = `${marcados.length} serviço${marcados.length === 1 ? '' : 's'} selecionado${marcados.length === 1 ? '' : 's'} · Joinville - SC`;
+  cardsMap.forEach(({ card, btn }, valor) => {
+    const ativo = marcados.includes(valor);
+    card.classList.toggle('is-selected', ativo);
+    btn.textContent = ativo ? 'Adicionado ✓' : 'Selecionar';
+  });
+  if (marcados.length || lerTexto('obs')) erroServ.hidden = true;
+  previa.textContent = montarTexto();
+}
+
+function validarEscolha() {
+  if (lerServicos().length || lerTexto('obs')) return true;
+  erroServ.hidden = false;
+  avisar('Escolha um serviço ou descreva a dúvida');
+  irA('servicos');
+  return false;
+}
+
 form.oninput = atualizar;
+form.onchange = atualizar;
+
 form.onsubmit = e => {
   e.preventDefault();
-  location.href = 'https://wa.me/5547996002691?text=' + encodeURIComponent(textoPedido());
+  if (!validarEscolha()) return;
+  location.href = 'https://wa.me/5547996002691?text=' + encodeURIComponent(montarTexto());
 };
 btnCopiar.onclick = () => {
-  if (form.reportValidity()) copiar(textoPedido(), 'Pedido copiado!');
+  if (validarEscolha() && form.reportValidity()) copiar(montarTexto(), 'Resumo copiado!');
 };
+
 atualizar();
 </script>
 </body>
